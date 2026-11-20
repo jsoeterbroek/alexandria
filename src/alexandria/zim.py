@@ -62,8 +62,12 @@ class _MediaItem(Item):
         return {Hint.COMPRESS: True}
 
 
-def build_zim(target: Path, book: ParsedBook) -> BuildResult:
-    """Write ``book`` to ``target``; the archive only appears once verified."""
+def build_zim(target: Path, book: ParsedBook, category: str | None = None) -> BuildResult:
+    """Write ``book`` to ``target``; the archive only appears once verified.
+
+    ``category`` overrides the Library-of-Congress shelf label derived from the
+    RDF record, so a book can carry the genre category of its library file.
+    """
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".part")
     partial.unlink(missing_ok=True)
@@ -75,7 +79,7 @@ def build_zim(target: Path, book: ParsedBook) -> BuildResult:
 
     try:
         with creator:
-            _add_metadata(creator, book)
+            _add_metadata(creator, book, category)
             for page in book.pages:
                 creator.add_item(_PageItem(page))
             for asset in book.assets:
@@ -110,7 +114,7 @@ def build_zim(target: Path, book: ParsedBook) -> BuildResult:
     )
 
 
-def _add_metadata(creator: Creator, book: ParsedBook) -> None:
+def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = None) -> None:
     meta = book.meta
     creator.add_metadata(
         "Name",
@@ -124,7 +128,7 @@ def _add_metadata(creator: Creator, book: ParsedBook) -> None:
     creator.add_metadata("Date", meta.issued)
     creator.add_metadata("Scraper", "alexandria")
     creator.add_metadata("Source", meta.source_url)
-    creator.add_metadata("Tags", tags_for_book(book))
+    creator.add_metadata("Tags", tags_for_book(book, category))
     creator.add_metadata("License", "Public domain in the USA.")
     if meta.subjects:
         creator.add_metadata("Keywords", "; ".join(meta.subjects))
@@ -132,14 +136,15 @@ def _add_metadata(creator: Creator, book: ParsedBook) -> None:
         creator.add_metadata("Contributor", "; ".join(meta.contributors))
 
 
-def tags_for_book(book: ParsedBook) -> str:
+def tags_for_book(book: ParsedBook, category: str | None = None) -> str:
     """Kiwix tag string for ``book``: shelf category first, then the flags.
 
     ``tags_for_book`` is the single source of truth for the tag list, so the
-    ZIM metadata and the ``library.xml`` fallback cannot drift apart.
+    ZIM metadata and the ``library.xml`` fallback cannot drift apart. An
+    explicit ``category`` wins; otherwise the book's LCC class is used.
     """
     tags = ["_ftindex:yes", "_pictures:yes", "_videos:no", "_details:yes"]
-    category = category_for(book.meta.lcc)
+    category = category or category_for(book.meta.lcc)
     if category:
         tags.insert(0, f"_category:{category}")
     return ";".join(tags)

@@ -2,8 +2,18 @@
 
 Build a personal [ZIM](https://wiki.openzim.org/wiki/ZIM_file_format) collection
 from Project Gutenberg ebooks. Alexandria downloads the ebook HTML and RDF
-metadata, splits it into chapters, rewrites links and images, and packs
-everything into a searchable ZIM archive with [libzim](https://github.com/openzim/python-libzim).
+metadata, splits it into chapters, rewrites links and images, and packs each
+book into its own searchable ZIM archive with
+[libzim](https://github.com/openzim/python-libzim).
+
+Every book is also assigned to one shelf. The shelf becomes the archive's
+`_category` tag and selects the Kiwix library file that lists the book:
+
+| Shelf              | Library file                   |
+|--------------------|--------------------------------|
+| `classical`        | `output/library-classical.xml` |
+| `literature`       | `output/library-literature.xml` |
+| `gothic_scifi`     | `output/library-gothic-scifi.xml` |
 
 ## Usage
 
@@ -12,9 +22,10 @@ make               # help: every target
 make build         # convert missing books (skips ZIMs that already exist)
 make build_all     # rebuild every book, overwriting existing ZIMs
 make only ID=11    # (re)build one book
-make list          # books in the descriptor
-make library       # refresh output/library.xml
-make serve         # kiwix-serve on :8080, watching output/library.xml
+make collection GENRE=classical  # rebuild every book on one shelf
+make list          # books in the descriptor, with their shelf
+make library       # rewrite the three genre library files
+make serve LIBRARY=classical     # kiwix-serve on :8080 for that shelf
 make verify        # integrity-check output/*.zim
 make check-toc     # audit every archive's table of contents
 make test          # offline test suite
@@ -28,15 +39,17 @@ uv sync
 uv run alexandria              # uses input/input.yaml
 uv run alexandria --list
 uv run alexandria --only 11 --only 28054
+uv run alexandria --collection gothic_scifi
+uv run alexandria --library    # writes the three genre libraries
 uv run alexandria --verify output/*.zim
 ```
 
-ZIM files are written to `output/`, downloads are cached in `cache/`.
+ZIM files are written to `output/`, one per book; downloads are cached in
+`cache/`.
 
 ### Descriptor
 
-`input/input.yaml` lists the books to convert — currently the Project Gutenberg
-top 100 (`input/top_100.txt`), sorted by ebook id:
+`input/input.yaml` lists the books to convert, sorted by ebook id:
 
 ```yaml
 output: output
@@ -64,6 +77,7 @@ Each entry accepts optional keys:
 | `html`     | Use a local HTML file instead of downloading the ebook                       |
 | `rdf`      | Use a local RDF metadata file instead of downloading it                       |
 | `build`    | `false` keeps the entry in the file but skips it (default `true`)             |
+| `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`); overrides the top-level map |
 
 `build: false` entries are not built and are omitted from `--list` output:
 
@@ -80,6 +94,41 @@ display overrides: they replace the RDF values in the archive's `Title` and
 That matters for records whose RDF is wrong or incomplete — ebook #68282 (*The
 call of Cthulhu*) ships a metadata record belonging to a different book, and the
 *Thousand Nights* volumes list Burton only as translator.
+
+### Genres
+
+Every buildable book must belong to exactly one of the three shelves. List the
+ebook ids under the top-level `genres:` map:
+
+```yaml
+genres:
+  classical:
+    - 228     # The Aeneid
+  literature:
+    - 11      # Alice's Adventures in Wonderland
+  gothic_scifi:
+    - 84      # Frankenstein
+```
+
+The split is explicit, not derived from the Library of Congress code: LCC puts
+Shakespeare, Dante and Homer in different subclasses, and the gothic/sci-fi
+shelf cuts across `PR`, `PS` and `PT`. `classical` is the broad canon —
+Greco-Roman antiquity, ancient world literature (Mahabharata, Analects, Eddas,
+Beowulf, *The Art of War*), and canonical works before the 19th century
+(Cervantes, Shakespeare, Dante, Chaucer, *Gulliver*, *Candide*). The
+19th-century novels and modern non-fiction go to `literature`. `gothic_scifi`
+takes gothic horror, ghost stories, weird fiction and science fiction.
+
+`build: false` entries do not need a genre. An ebook listed twice, an unknown
+id, or a buildable book without a genre is a descriptor error.
+
+```bash
+make collection GENRE=classical   # rebuild every book on that shelf
+make only ID=84                   # rebuild one book
+```
+
+`--only` rebuilds that book's ZIM regardless of `build: false`; it does not
+touch the other books on the shelf.
 
 ### Modern English
 
@@ -112,12 +161,12 @@ fairest of women`, `the art of war`, `flowers wilt`, `we wrought iron`,
 `the money is mine`. Markup, attributes, links and proper names are untouched;
 only text nodes change. Spelling and dialect stay as printed.
 
-`--only ID` (and `make only ID=…`) always builds that book: it overrides both
-`build: false` and the skip-if-already-built rule.
+`--only ID` (and `make only ID=…`) always rebuilds that book, overriding the
+skip-if-already-built rule.
 
 CLI flags: `-o/--output`, `-c/--cache`, `--refresh` (ignore the cache),
-`--force` (rebuild existing ZIMs), `--only ID`, `--list`, `--library [XML]`,
-`--verify`, `--check-toc [--offline]`.
+`--force` (rebuild existing ZIMs), `--only ID`, `--collection GENRE`,
+`--list`, `--library [XML]`, `--verify`, `--check-toc [--offline]`.
 
 ### Incremental builds
 
@@ -130,6 +179,9 @@ everything; `make refresh` also re-downloads the cached Gutenberg files.
 ## What ends up in a ZIM
 
 - `index.html` — title page with metadata, subjects and a nested table of contents.
+- `chapter/NNN.html` — one article per chapter; part/book dividers are merged into the following chapter so no article is heading-only.
+- `media/*` — every referenced image, plus the Gutenberg cover.
+- `style.css` — Gutenberg's own stylesheet plus a small reader stylesheet.
 
 ### Table of contents
 
@@ -152,52 +204,24 @@ nesting may not skip a level, and every article has to appear once. Each index
 is then compared entry by entry with the edition currently published on
 gutenberg.org, so a stale cached download cannot hide a wrong structure.
 `--offline` skips that network comparison.
-- `chapter/NNN.html` — one article per chapter; part/book dividers are merged
-  into the following chapter so no article is heading-only.
-- `media/*` — every referenced image, plus the Gutenberg cover.
-- `style.css` — Gutenberg's own stylesheet plus a small reader stylesheet.
 
 Metadata (`Title`, `Creator`, `Language`, `Description`, `Date`, `Keywords`,
-`Source`, `License`, `Contributor`, `Tags`) comes from the RDF record. Full-text
-and title indexes are built with the book's ISO 639-3 language. Each book's own
-cover is stored as a ZIM illustration at 192 px plus a 48 px favicon, which
-Kiwix uses in its catalogue.
+`Source`, `License`, `Contributor`, `Tags`) comes from the RDF record, with
+descriptor overrides applied. Full-text and title indexes use the book's ISO
+639-3 language. Each book's cover is stored as a ZIM illustration at 192 px plus
+a 48 px favicon.
 
-The Library of Congress classification in the RDF record (`PR`, `QA`, `DG`, …)
-becomes a Kiwix shelf category, written as `_category:<name>` in `Tags` and as
-the `category` attribute in `library.xml`. Kiwix's viewer shows those in its
-category dropdown, so a mixed collection can be narrowed to e.g. `science`
-without a text search. The label is one word on purpose: libkiwix indexes the
+A genre descriptor replaces the Library-of-Congress shelf label with the book's
+shelf, so every archive is tagged `_category:classical`,
+`_category:literature` or `_category:gothic_scifi`. Kiwix shows those in its
+category dropdown. The label is one word on purpose: libkiwix indexes the
 category by splitting it on whitespace but filters by the raw string as a single
-Xapian term, so `Natural science` would list in the dropdown and then match
-nothing (a hyphen splits into two terms for the same reason). Every entry in the
-dropdown is therefore guaranteed to match at least one book.
+Xapian term, so a space or hyphen would list in the dropdown and then match
+nothing.
 
-`alexandria/classification.py` labels a book from its primary LCC code — the
-first one that maps, which is Gutenberg's main classification. Top-level classes
-give `history`, `philosophy`, `science`, `political_science`, `technology` and
-so on; `P` is further split by subclass so a fiction-heavy collection does not
-collapse into one bucket:
-
-| Code | Category               | Code | Category                  |
-|------|------------------------|------|---------------------------|
-| `PA` | `classical_literature` | `PN` | `literary_criticism`      |
-| `PC` | `romance_languages`    | `PQ` | `romance_literature`      |
-| `PE` | `english_language`     | `PR` | `english_literature`      |
-| `PG` | `slavic_literature`    | `PS` | `american_literature`     |
-| `PJ` | `middle_eastern_literature` | `PT` | `germanic_literature` |
-| `PL` | `eastern_literature`   | `PZ` | `childrens_literature`    |
-
-Any other `P*` code falls back to `literature`. Adding a label for a code the
-collection uses is a one-line change; re-run `make build_all` afterwards, since
-the category is baked into each ZIM's metadata.
-
-Xapian has no stemmer for some languages (Latin, Ancient Greek, Hebrew, and
-other classical or liturgical languages). Those archives are indexed unstemmed:
-exact words are searchable, inflected forms are not conflated, and libzim's
-"No stemming for language" notice is suppressed by
-`alexandria/archive.py` when the archive is reopened for verification, library
-generation and rebuild decisions.
+A descriptor without a `genres:` map keeps the per-book LCC label from
+`alexandria/classification.py` (`PR` → `english_literature`, `QA` → `science`,
+`PA` → `classical_literature`, and so on).
 
 Downloads are cached per URL (`cache/media/<name>-<digest>.<ext>`): Gutenberg
 reuses filenames such as `images/cover.jpg` across books, so a filename-only
@@ -218,13 +242,19 @@ The archive is written to a `.part` file and only renamed after
 `libzim.Archive.check()` and a main-entry check pass, so a failed build never
 replaces a good file.
 
-## Library file
+## Library files
 
-Every run rewrites `output/library.xml`, a Kiwix library file
-([FeedFormat](https://wiki.kiwix.org/wiki/FeedFormat)) describing all ZIMs in
-the output directory — sorted by title, one `<book>` element each with id,
-title, description, language, creator, publisher, name, tags, category, date,
-`articleCount`, `mediaCount`, `size` and the base64 favicon:
+Every run rewrites three Kiwix library files
+([FeedFormat](https://wiki.kiwix.org/wiki/FeedFormat)):
+
+- `output/library-classical.xml`
+- `output/library-literature.xml`
+- `output/library-gothic-scifi.xml`
+
+Each file lists only the books assigned to that shelf, sorted by title, with one
+`<book>` element per ZIM — id, title, description, language, creator, publisher,
+name, tags, category, date, `articleCount`, `mediaCount`, `size` and the base64
+favicon:
 
 ```xml
 <library version="20110515">
@@ -233,24 +263,24 @@ title, description, language, creator, publisher, name, tags, category, date,
 </library>
 ```
 
-Point Kiwix at it directly:
+Point Kiwix at one shelf at a time:
 
 ```bash
-make library                       # refresh it without rebuilding
-make serve                         # kiwix-serve :8080, --monitorLibrary
-kiwix-serve --library output/library.xml
-uv run alexandria --library        # same thing from the CLI
+make library                              # rewrite the three files without rebuilding
+make serve LIBRARY=classical              # kiwix-serve :8080, --monitorLibrary
+kiwix-serve --library output/library-classical.xml
+uv run alexandria --library               # same three files from the CLI
+uv run alexandria --library all.xml       # one combined library for every ZIM
 ```
 
-Stale ZIMs are included as long as the files exist, so removing a book from the
-descriptor and deleting its ZIM drops it from the library on the next run.
 Unreadable files are skipped rather than aborting the write.
 
 ## Layout
 
 | Module                      | Responsibility                                      |
 |-----------------------------|-----------------------------------------------------|
-| `alexandria/config.py`      | YAML descriptor loading and validation              |
+| `alexandria/config.py`      | YAML descriptor loading, genres and validation      |
+| `alexandria/collections.py` | The three shelves and their library file names      |
 | `alexandria/gutenberg.py`   | RDF metadata, edition discovery, cover lookup        |
 | `alexandria/net.py`         | Cached HTTP fetching with retries                   |
 | `alexandria/document.py`    | Gutenberg HTML → pages, media, table of contents    |
@@ -258,10 +288,10 @@ Unreadable files are skipped rather than aborting the write.
 | `alexandria/archaic.py`     | Archaic English → modern English rewrite            |
 | `alexandria/zim.py`         | libzim writing, metadata, verification              |
 | `alexandria/archive.py`     | Reading ZIMs without libzim's stray stderr notices  |
-| `alexandria/classification.py` | LCC class → Kiwix shelf category               |
+| `alexandria/classification.py` | LCC class → Kiwix shelf category (no genres map) |
 | `alexandria/formats.py`     | PDF/TeX editions converted to parseable HTML         |
 | `alexandria/library.py`     | Kiwix `library.xml` generation                       |
-| `alexandria/workflow.py`    | Per-book orchestration and error isolation          |
+| `alexandria/workflow.py`    | Per-book orchestration, genre libraries, error isolation |
 | `alexandria/cli.py`         | Command line interface                              |
 
 ## Tests
@@ -271,5 +301,5 @@ uv run python -m unittest discover -s tests
 ```
 
 The suite parses synthetic Gutenberg HTML in all three layouts and validates
-the built archive: main entry, metadata, full-text search, media and that every
-internal link resolves.
+the built archives: main entry, metadata, full-text search, media, per-genre
+library files, and that every internal link resolves.

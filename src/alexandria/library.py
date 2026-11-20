@@ -5,7 +5,7 @@ Kiwix Desktop and ``kiwix-manage`` itself
 (see https://wiki.kiwix.org/wiki/FeedFormat)::
 
     <library version="20110515">
-      <book id="…" path="gutenberg-11-….zim" title="…" category="literature" … />
+      <book id="…" path="classical.zim" title="Classical" category="classical" … />
     </library>
 
 ``category`` drives the catalogue's category dropdown. libkiwix reads it from

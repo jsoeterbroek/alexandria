@@ -9,8 +9,9 @@ from dataclasses import replace
 from pathlib import Path
 
 from .archive import open_archive
+from .collections import GENRES
 from .config import ConfigError, load_config
-from .library import LIBRARY_NAME, write_library
+from .library import write_library
 from .net import Fetcher
 from .toc import TocIssue, audit_archive, compare_with_online, entries_from_archive, online_contents
 from .workflow import Workflow
@@ -37,6 +38,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         metavar="ID",
         help="build only these book ids (repeatable)",
+    )
+    parser.add_argument(
+        "--collection",
+        action="append",
+        choices=sorted(GENRES),
+        metavar="GENRE",
+        help=f"rebuild every book on a shelf: {', '.join(sorted(GENRES))} (repeatable)",
     )
     parser.add_argument("--refresh", action="store_true", help="re-download cached resources")
     parser.add_argument(
@@ -97,42 +105,55 @@ def main(argv: list[str] | None = None) -> int:
         config = replace(config, output=args.output)
     if args.cache:
         config = replace(config, cache=args.cache)
-    if args.only:
-        wanted = {book_id.removeprefix("#") for book_id in args.only}
-        missing = wanted - {book.book_id for book in config.books}
+    only_ids = {book_id.removeprefix("#") for book_id in args.only} if args.only else None
+    if only_ids is not None:
+        missing = only_ids - {book.book_id for book in config.books}
         if missing:
             print(
                 f"error: book(s) not in descriptor: {', '.join(sorted(missing))}",
                 file=sys.stderr,
             )
             return 2
-        config = replace(
-            config,
-            books=tuple(
-                replace(book, build=True) if book.book_id in wanted else book
-                for book in config.books
-                if book.book_id in wanted
-            ),
-        )
+
+    only_genres = set(args.collection) if args.collection else None
+    if only_genres is not None and not any(book.genre in only_genres for book in config.books):
+        print(f"error: no books in collection(s) {', '.join(sorted(only_genres))}", file=sys.stderr)
+        return 2
 
     if args.list:
-        books = [book for book in config.books if book.build]
+        books = [
+            book
+            for book in config.books
+            if book.build
+            and (only_ids is None or book.book_id in only_ids)
+            and (only_genres is None or book.genre in only_genres)
+        ]
         width = max((len(book.book_id) for book in books), default=1)
         for book in books:
             title = f"  {book.title}" if book.title else ""
             author = f" — {book.author}" if book.author else ""
-            print(f"{book.book_id:<{width}}{title}{author}")
+            genre = f"  [{book.genre}]" if book.genre else ""
+            print(f"{book.book_id:<{width}}{title}{author}{genre}")
         return 0
 
     if args.library:
-        target = config.output / LIBRARY_NAME if args.library is True else args.library
-        count = write_library(target, sorted(config.output.glob("*.zim")))
-        print(f"wrote {target} ({count} book(s))")
+        if args.library is True:
+            for target in Workflow(config).write_libraries():
+                print(f"wrote {target}")
+        else:
+            count = write_library(args.library, sorted(config.output.glob("*.zim")))
+            print(f"wrote {args.library} ({count} book(s))")
         return 0
 
-    # An explicit --only request always rebuilds, even if the ZIM exists.
-    force = args.force or bool(args.only)
-    reports, failures, skipped = Workflow(config, refresh=args.refresh, force=force).run()
+    # An explicit --only/--collection request always rebuilds, even if the ZIM exists.
+    force = args.force or bool(args.only) or bool(args.collection)
+    reports, failures, skipped = Workflow(
+        config,
+        refresh=args.refresh,
+        force=force,
+        only_ids=only_ids,
+        only_genres=only_genres,
+    ).run()
 
     for book_id, message in failures:
         print(f"error: #{book_id}: {message}", file=sys.stderr)

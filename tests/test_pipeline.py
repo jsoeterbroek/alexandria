@@ -28,6 +28,7 @@ from alexandria.archaic import modernize_soup, modernize_text
 from alexandria.archive import open_archive
 from alexandria.classification import category_for, category_from_tags
 from alexandria.cli import main
+from alexandria.collections import COLLECTIONS
 from alexandria.config import BookSpec, Config, ConfigError, load_config
 from alexandria.document import MAX_ARTICLE_BYTES, ContentsBlock, ContentsEntry, parse_book
 from alexandria.formats import tex_to_html, text_to_html
@@ -318,6 +319,58 @@ class ConfigTest(unittest.TestCase):
             with self.assertRaises(ConfigError):
                 load_config(path)
 
+    def test_genres_map_assigns_one_shelf_per_book(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.yaml"
+            path.write_text(
+                "books:\n"
+                "  - id: 11\n"
+                "  - id: 84\n"
+                "  - id: 345\n"
+                "  - id: 10\n"
+                "    build: false\n"
+                "genres:\n"
+                "  classical: [84]\n"
+                "  literature: [11]\n"
+                "  gothic_scifi: [345]\n",
+                encoding="utf-8",
+            )
+            config = load_config(path)
+        self.assertEqual(
+            {book.book_id: book.genre for book in config.books},
+            {"11": "literature", "84": "classical", "345": "gothic_scifi", "10": None},
+        )
+
+    def test_buildable_book_without_genre_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.yaml"
+            path.write_text(
+                "books:\n  - id: 11\n  - id: 84\ngenres:\n  classical: [84]\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ConfigError):
+                load_config(path)
+
+    def test_genre_for_unknown_book_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.yaml"
+            path.write_text(
+                "books:\n  - id: 11\ngenres:\n  literature: [11, 999]\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ConfigError):
+                load_config(path)
+
+    def test_book_listed_in_two_genres_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.yaml"
+            path.write_text(
+                "books:\n  - id: 11\ngenres:\n  literature: [11]\n  classical: [11]\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ConfigError):
+                load_config(path)
+
 
 class CliTest(unittest.TestCase):
     def test_only_rebuilds_disabled_entry(self) -> None:
@@ -334,9 +387,29 @@ class CliTest(unittest.TestCase):
                     code = main([str(path), "--only", "11"])
             self.assertEqual(code, 0)
             workflow = run.call_args.args[0]
+            self.assertEqual(workflow.only_ids, {"11"})
             self.assertEqual([book.book_id for book in workflow.config.books], ["11"])
-            self.assertTrue(workflow.config.books[0].build)
+            self.assertFalse(workflow.config.books[0].build)
             self.assertTrue(workflow.force, "--only must also override skip-if-built")
+
+    def test_collection_selects_only_that_shelf(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.yaml"
+            path.write_text(
+                f"output: {tmp}/out\ncache: {tmp}/cache\n"
+                "books:\n  - id: 11\n  - id: 84\n"
+                "genres:\n  classical: [84]\n  literature: [11]\n",
+                encoding="utf-8",
+            )
+            with mock.patch.object(Workflow, "run", autospec=True) as run:
+                run.return_value = ([], [], [])
+                with contextlib.redirect_stdout(io.StringIO()):
+                    code = main([str(path), "--collection", "classical"])
+            self.assertEqual(code, 0)
+            workflow = run.call_args.args[0]
+            self.assertEqual(workflow.only_genres, {"classical"})
+            self.assertTrue(workflow.force)
+            self.assertEqual(len(workflow.config.books), 2)
 
     def test_list_shows_titles_and_hides_disabled(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -799,6 +872,57 @@ class ZimTest(unittest.TestCase):
         search = Searcher(archive).search(Query().set_query("unicorn"))
         self.assertEqual(search.get_estimated_matches(), 1)
         self.assertEqual([result.path for result in search.get_results(0, 5)], ["chapter/002.html"])
+
+
+class GenreLibraryTest(unittest.TestCase):
+    def test_each_genre_gets_its_own_library_file(self) -> None:
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        output = root / "out"
+        output.mkdir()
+        payloads = {
+            "https://example.test/images/fig1.png": PNG,
+            "https://example.test/images/cover.jpg": PNG,
+        }
+        specs = []
+        for book_id, title, genre in (
+            ("999", "Classical Tale", "classical"),
+            ("1000", "Modern Tale", "literature"),
+            ("1001", "Gothic Tale", "gothic_scifi"),
+        ):
+            media_dir = root / book_id
+            media_dir.mkdir()
+            book = parse_book(
+                MODERN_HTML,
+                make_meta(book_id=book_id, title=title),
+                "https://example.test/book.html",
+                media_dir,
+                fake_fetch(payloads),
+            )
+            target = output / f"gutenberg-{book_id}-{slugify(title, 50)}.zim"
+            build_zim(target, book, category=genre)
+            specs.append(BookSpec(book_id=book_id, title=title, genre=genre))
+
+        config = Config(
+            books=tuple(specs),
+            output=output,
+            cache=root / "cache",
+            source=root / "input.yaml",
+        )
+        paths = Workflow(config, log=lambda *_: None).write_libraries()
+        self.assertEqual([path.name for path in paths], [collection.library_filename for collection in COLLECTIONS])
+        self.assertFalse((output / LIBRARY_NAME).exists())
+
+        expected = {
+            "classical": "gutenberg-999-classical-tale.zim",
+            "literature": "gutenberg-1000-modern-tale.zim",
+            "gothic_scifi": "gutenberg-1001-gothic-tale.zim",
+        }
+        for collection in COLLECTIONS:
+            tree = ET.parse(output / collection.library_filename)
+            books = tree.findall("book")
+            self.assertEqual([book.get("path") for book in books], [expected[collection.key]])
+            self.assertEqual([book.get("category") for book in books], [collection.key])
+            self.assertTrue((output / expected[collection.key]).is_file())
 
 
 class TocAuditTest(unittest.TestCase):

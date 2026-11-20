@@ -13,6 +13,11 @@ up in the local ZIM collection::
 ``modernize: true`` rewrites archaic English ("thou knowest", "he cometh",
 "quoth", "hath") into present-day English before the book is split and packed.
 
+A top-level ``genres:`` map assigns every buildable book to one of the three
+shelf categories (``classical``, ``literature``, ``gothic_scifi``); a per-book
+``genre`` key overrides it. The category becomes the archive's ``_category``
+tag and selects the library file that lists it.
+
 ``title`` and ``author`` override the RDF values in the ZIM's ``Title`` and
 ``Creator`` metadata and are shown by ``make list``. The ``author`` value is a
 plain display name, not Gutenberg's "Surname, Forename" form.
@@ -26,11 +31,13 @@ An entry may also point at local files instead of the network::
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+from .collections import GENRES
 
 
 class ConfigError(ValueError):
@@ -49,6 +56,7 @@ class BookSpec:
     language: str | None = None
     modernize: bool = False
     build: bool = True
+    genre: str | None = None
 
 
 @dataclass(frozen=True)
@@ -90,6 +98,11 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
         raise ConfigError(f"book #{index + 1}: 'modernize' must be true or false, got {modernize!r}")
     if not isinstance(build, bool):
         raise ConfigError(f"book #{index + 1}: 'build' must be true or false, got {build!r}")
+    genre = raw.get("genre")
+    if genre is not None:
+        genre = str(genre).strip()
+        if genre not in GENRES:
+            raise ConfigError(f"book #{index + 1}: unknown genre {genre!r} (choose from {', '.join(GENRES)})")
     return BookSpec(
         book_id=book_id,
         title=str(title).strip() if title else None,
@@ -99,6 +112,7 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
         language=str(language).strip() if language else None,
         modernize=modernize,
         build=build,
+        genre=genre,
     )
 
 
@@ -139,6 +153,14 @@ def load_config(path: Path) -> Config:
     if not books:
         raise ConfigError("descriptor does not contain any usable books")
 
+    overrides = _genre_overrides(data, books)
+    if overrides:
+        books = [replace(book, genre=book.genre or overrides.get(book.book_id)) for book in books]
+    if overrides or any(book.genre for book in books):
+        missing = [book.book_id for book in books if book.build and not book.genre]
+        if missing:
+            raise ConfigError(f"collection mode: every buildable book needs a genre; missing for {', '.join(missing)}")
+
     output = Path(str(data.get("output") or "output")).expanduser()
     cache = Path(str(data.get("cache") or "cache")).expanduser()
     return Config(
@@ -147,3 +169,31 @@ def load_config(path: Path) -> Config:
         cache=cache,
         source=path,
     )
+
+
+def _genre_overrides(data: dict[str, Any], books: list[BookSpec]) -> dict[str, str]:
+    """Read the top-level ``genres`` mapping (genre -> list of ebook ids)."""
+    raw = data.get("genres")
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ConfigError("'genres' must be a mapping of genre to a list of ebook ids")
+
+    known = {book.book_id for book in books}
+    overrides: dict[str, str] = {}
+    for genre, ids in raw.items():
+        key = str(genre).strip()
+        if key not in GENRES:
+            raise ConfigError(f"unknown genre {key!r} (choose from {', '.join(GENRES)})")
+        if not isinstance(ids, list):
+            raise ConfigError(f"genre {key!r} must list ebook ids")
+        for value in ids:
+            book_id = str(value).strip()
+            if not book_id.isdigit():
+                raise ConfigError(f"genre {key!r}: {book_id!r} is not a numeric ebook id")
+            if book_id not in known:
+                raise ConfigError(f"genre {key!r}: ebook #{book_id} is not in the descriptor")
+            if overrides.get(book_id, key) != key:
+                raise ConfigError(f"ebook #{book_id} is listed under both {overrides[book_id]!r} and {key!r}")
+            overrides[book_id] = key
+    return overrides
