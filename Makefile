@@ -3,10 +3,11 @@ UV ?= uv
 DESCRIPTOR ?= input/input.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
+PDFFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync build build_all list library verify check-toc test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync build build_all list library verify check-toc pdfs pdfs_all test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -40,6 +41,12 @@ verify: sync ## Check the integrity of every built archive
 
 check-toc: sync ## Audit the table of contents of every built archive
 	$(UV) run alexandria --check-toc output/*.zim
+
+pdfs: sync ## Pack TruePrepper PDFs into ZIMs (PDFFLAGS=--force rebuilds)
+	$(UV) run python pdf2zim.py $(PDFFLAGS)
+
+pdfs_all: sync ## Rebuild every TruePrepper ZIM, overwriting existing files
+	$(UV) run python pdf2zim.py --force
 
 test: sync ## Run the offline test suite
 	$(UV) run python -m unittest discover -s tests -v
