@@ -3,7 +3,7 @@
 #
 # Per-book keys:
 #   id        Gutenberg ebook number (required)
-#   title     display title; shown by `make list` and used as the ZIM title
+#   title     display title; shown by `make gutenberg_list` and used as the ZIM title
 #   author    display author; replaces the RDF creator in the ZIM and library
 #   language  override the RDF language (ISO 639-1 or 639-3)
 #   html      use a local HTML file instead of downloading the ebook
@@ -775,7 +775,7 @@ books:
     author: "T. E. Lawrence"
 
 # Genre split: every buildable book lands in exactly one of the three archive
-# shelves built by `make build`. `classical` is the broad canon: Greco-Roman
+# shelves built by `make gutenberg`. `classical` is the broad canon: Greco-Roman
 # antiquity, ancient world literature, and canonical works before the 19th
 # century. `gothic_scifi` is gothic horror, ghost stories, weird fiction and
 # science fiction. Everything else is `literature`.

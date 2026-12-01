@@ -18,18 +18,21 @@ Every book is also assigned to one shelf. The shelf becomes the archive's
 ## Usage
 
 ```bash
-make               # help: every target
-make build         # convert missing books (skips ZIMs that already exist)
-make build_all     # rebuild every book, overwriting existing ZIMs
-make only ID=11    # (re)build one book
-make collection GENRE=classical  # rebuild every book on one shelf
-make list          # books in the descriptor, with their shelf
-make library       # rewrite the three genre library files
-make serve LIBRARY=classical     # kiwix-serve on :8080 for that shelf
-make verify        # integrity-check output/*.zim
-make check-toc     # audit every archive's table of contents
-make test          # offline test suite
-make check         # lint + format check + tests
+make                                # help: every target
+make gutenberg                      # convert missing books (skips ZIMs that already exist)
+make gutenberg_all                  # rebuild every book, overwriting existing ZIMs
+make gutenberg_list                 # books in the descriptor, with their shelf
+make other                          # convert missing scanned works (input/other.yaml)
+make other_all                      # rebuild every scanned work, overwriting existing ZIMs
+make other_list                     # list the scanned works in input/other.yaml
+make only ID=11                     # (re)build one book
+make collection GENRE=classical     # rebuild every book on one shelf
+make library                        # rewrite the three genre library files
+make serve LIBRARY=classical        # kiwix-serve on :8080 for that shelf
+make verify                         # integrity-check output/*.zim
+make check-toc                      # audit every archive's table of contents
+make test                           # offline test suite
+make check                          # lint + format check + tests
 ```
 
 Without make:
@@ -70,7 +73,7 @@ Each entry accepts optional keys:
 | Key        | Meaning                                                                      |
 |------------|------------------------------------------------------------------------------|
 | `id`       | Gutenberg ebook number; required unless the entry has `html`/`pdf` (otherwise slugified from `title`) |
-| `title`    | Display title; used by `make list` and as the archive title (RDF when absent) |
+| `title`    | Display title; used by `make gutenberg_list` and as the archive title (RDF when absent) |
 | `author`   | Display author; replaces the RDF creator in the archive and library (RDF when absent) |
 | `language` | Replace the RDF language (ISO 639-1 or 639-3)                                 |
 | `modernize`| Rewrite archaic English ("thou knowest", "quoth") into modern English (default `false`) |
@@ -83,7 +86,7 @@ Each entry accepts optional keys:
 Entries with `html` or `pdf` may omit `id`; the id is then slugified from
 `title`, and metadata comes from the descriptor instead of RDF. This is how
 `input/other.yaml` builds scanned works that are not on Project Gutenberg
-(`uv run alexandria input/other.yaml`): each PDF is embedded verbatim and
+(`make other`, or `uv run alexandria input/other.yaml`): each PDF is embedded verbatim and
 opened from a one-page index.
 
 `build: false` entries are not built and are omitted from `--list` output:
@@ -94,7 +97,7 @@ opened from a one-page index.
     build: false
 ```
 
-`make list` prints `id  title — author` for every buildable entry, using the
+`make gutenberg_list` prints `id  title — author` for every buildable entry, using the
 descriptor values only — no network lookup. Both `title` and `author` are
 display overrides: they replace the RDF values in the archive's `Title` and
 `Creator` metadata, and the summary in `library.xml` is regenerated from them.
@@ -177,10 +180,10 @@ CLI flags: `-o/--output`, `-c/--cache`, `--refresh` (ignore the cache),
 
 ### Incremental builds
 
-`make build` skips a book when `output/gutenberg-<id>-*.zim` already exists and
+`make gutenberg` skips a book when `output/gutenberg-<id>-*.zim` already exists and
 opens cleanly, so a rerun only converts what is new (a book you disabled with
 `build: false` and later re-enabled is built again). Unreadable or partial
-archives are rebuilt instead of trusted. `make build_all` (`--force`) rebuilds
+archives are rebuilt instead of trusted. `make gutenberg_all` (`--force`) rebuilds
 everything; `make refresh` also re-downloads the cached Gutenberg files.
 
 ## What ends up in a ZIM

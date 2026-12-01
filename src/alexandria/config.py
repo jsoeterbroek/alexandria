@@ -19,7 +19,7 @@ shelf categories (``classical``, ``literature``, ``gothic_scifi``); a per-book
 tag and selects the library file that lists it.
 
 ``title`` and ``author`` override the RDF values in the ZIM's ``Title`` and
-``Creator`` metadata and are shown by ``make list``. The ``author`` value is a
+``Creator`` metadata and are shown by ``make gutenberg_list``. The ``author`` value is a
 plain display name, not Gutenberg's "Surname, Forename" form.
 
 An entry may also point at local files instead of the network::

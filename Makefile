@@ -1,26 +1,33 @@
 # Alexandria workflow. Run `make` (or `make help`) for the target list.
 UV ?= uv
 DESCRIPTOR ?= input/gutenberg.yaml
+OTHER ?= input/other.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
 PDFFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync build build_all list library verify check-toc pdfs pdfs_all test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 sync: ## Create/refresh the uv environment
 	$(UV) sync
 
-build: sync ## Convert missing books (skips ZIMs that already exist)
+gutenberg: sync ## Convert missing books (skips ZIMs that already exist)
 	$(UV) run alexandria $(DESCRIPTOR)
 
-build_all: sync ## Rebuild every book, overwriting existing ZIMs
+gutenberg_all: sync ## Rebuild every book, overwriting existing ZIMs
 	$(UV) run alexandria $(DESCRIPTOR) --force
+
+other: sync ## Convert missing scanned works (input/other.yaml)
+	$(UV) run alexandria $(OTHER)
+
+other_all: sync ## Rebuild every scanned work, overwriting existing ZIMs
+	$(UV) run alexandria $(OTHER) --force
 
 only: sync ## (Re)build one book: make only ID=11
 	@test -n "$(ID)" || { echo "usage: make only ID=<gutenberg-id>" >&2; exit 2; }
@@ -30,8 +37,11 @@ collection: sync ## Rebuild every book on one shelf: make collection GENRE=class
 	@test -n "$(GENRE)" || { echo "usage: make collection GENRE=<classical|literature|gothic_scifi>" >&2; exit 2; }
 	$(UV) run alexandria $(DESCRIPTOR) --collection $(GENRE)
 
-list: sync ## List the books in the descriptor
+gutenberg_list: sync ## List the books in the descriptor
 	$(UV) run alexandria $(DESCRIPTOR) --list
+
+other_list: sync ## List the scanned works in input/other.yaml
+	$(UV) run alexandria $(OTHER) --list
 
 library: sync ## (Re)write the three genre library files
 	$(UV) run alexandria $(DESCRIPTOR) --library
