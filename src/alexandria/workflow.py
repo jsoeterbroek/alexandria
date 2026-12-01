@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html as html_lib
 import tempfile
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -9,13 +10,19 @@ from pathlib import Path
 from .archive import open_archive
 from .collections import COLLECTIONS
 from .config import BookSpec, Config
-from .document import COVER_PATH, parse_book
+from .document import COVER_PATH, INDEX_PATH, ParsedBook, parse_book
 from .gutenberg import COVER_FALLBACK_URL, COVER_URL, describe, fetch_html, fetch_metadata, iso639_3, language_label
 from .library import LIBRARY_NAME, write_library
-from .models import Asset, BookMeta
+from .models import Asset, BookMeta, Page
 from .net import Fetcher
 from .util import human_size, slugify, url_cache_key
 from .zim import build_zim
+
+_PDF_STYLESHEET = """body { font-family: system-ui, sans-serif; line-height: 1.5;
+  margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+h1 { margin-bottom: 0.25rem; }
+p.meta { margin-top: 0; opacity: 0.7; }
+"""
 
 
 @dataclass
@@ -35,8 +42,61 @@ class BookReport:
         )
 
 
-def zim_filename(book_id: str, title: str) -> str:
-    return f"gutenberg-{book_id}-{slugify(title, 50)}.zim"
+def zim_filename(spec: BookSpec, title: str) -> str:
+    """Archive name; only Gutenberg ebooks carry the ``gutenberg-`` prefix."""
+    if spec.book_id.isdigit():
+        return f"gutenberg-{spec.book_id}-{slugify(title, 50)}.zim"
+    return f"{spec.book_id}.zim"
+
+
+def _local_meta(spec: BookSpec) -> BookMeta:
+    """Metadata for a document without a Project Gutenberg RDF record."""
+    title = spec.title or spec.book_id
+    creators = (spec.author,) if spec.author else ()
+    language = spec.language or "en"
+    code3 = iso639_3(language)
+    source = spec.pdf or spec.html
+    byline = f" by {creators[0]}" if creators else ""
+    return BookMeta(
+        book_id=spec.book_id,
+        title=title,
+        creators=creators,
+        contributors=(),
+        subjects=(),
+        languages=(language,),
+        language3=code3,
+        language_label=language_label(code3, language),
+        issued="",
+        rights="",
+        description=f"{title}{byline}.",
+        source_url=source.resolve().as_uri() if source is not None else "",
+    )
+
+
+def _pdf_book(meta: BookMeta, source: Path) -> ParsedBook:
+    """A one-page archive whose only article links to the embedded PDF."""
+    zim_path = f"media/{source.name}"
+    byline = f'<p class="meta">by {html_lib.escape(", ".join(meta.creators))}</p>' if meta.creators else ""
+    body = (
+        "<!DOCTYPE html>\n"
+        '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{html_lib.escape(meta.title)}</title>"
+        '<link rel="stylesheet" href="style.css"></head>\n<body>'
+        f"<h1>{html_lib.escape(meta.title)}</h1>{byline}"
+        f'<p><a href="{html_lib.escape(zim_path)}">Open the PDF</a> ({human_size(source.stat().st_size)})</p>'
+        "</body></html>\n"
+    )
+    return ParsedBook(
+        meta=meta,
+        pages=[Page(path=INDEX_PATH, title=meta.title, body=body)],
+        assets=[Asset(url=meta.source_url, zim_path=zim_path, mimetype="application/pdf", filepath=source)],
+        stylesheet=_PDF_STYLESHEET,
+        index_path=INDEX_PATH,
+        section_count=1,
+        publisher="",
+        license="",
+    )
 
 
 class Workflow:
@@ -96,7 +156,8 @@ class Workflow:
 
     def built_zim(self, spec: BookSpec) -> Path | None:
         """Return the existing, readable ZIM for ``spec`` if there is one."""
-        for candidate in sorted(self.config.output.glob(f"gutenberg-{spec.book_id}-*.zim")):
+        pattern = f"gutenberg-{spec.book_id}-*.zim" if spec.book_id.isdigit() else f"{spec.book_id}.zim"
+        for candidate in sorted(self.config.output.glob(pattern)):
             try:
                 open_archive(candidate)
             except Exception:  # noqa: BLE001 - an unreadable file is rebuilt
@@ -138,6 +199,8 @@ class Workflow:
         return target
 
     def convert(self, spec: BookSpec) -> BookReport:
+        if spec.pdf is not None:
+            return self._convert_pdf(spec)
         meta = self.metadata(spec)
 
         self.log(f"[{spec.book_id}] fetching HTML for {meta.title!r}")
@@ -155,7 +218,7 @@ class Workflow:
                 cover,
                 modernize=spec.modernize,
             )
-            target = self.config.output / zim_filename(spec.book_id, meta.title)
+            target = self.config.output / zim_filename(spec, meta.title)
             self.log(f"[{spec.book_id}] building {target.name} ({book.section_count} sections)")
             result = build_zim(target, book, category=spec.genre)
 
@@ -169,7 +232,29 @@ class Workflow:
             size=result.size,
         )
 
+    def _convert_pdf(self, spec: BookSpec) -> BookReport:
+        """Pack a local PDF verbatim; its pages are images, not text."""
+        source = spec.pdf
+        if source is None or not source.is_file():
+            raise FileNotFoundError(f"local PDF not found: {source}")
+        meta = self.metadata(spec)
+        book = _pdf_book(meta, source)
+        target = self.config.output / zim_filename(spec, meta.title)
+        self.log(f"[{spec.book_id}] building {target.name} from {source.name}")
+        result = build_zim(target, book, category=spec.genre)
+        return BookReport(
+            book_id=spec.book_id,
+            title=meta.title,
+            output=result.path,
+            pages=result.pages,
+            media=result.media,
+            words=0,
+            size=result.size,
+        )
+
     def metadata(self, spec: BookSpec) -> BookMeta:
+        if spec.rdf is None and not spec.book_id.isdigit():
+            return _local_meta(spec)
         self.log(f"[{spec.book_id}] fetching metadata")
         meta, _ = fetch_metadata(self.fetcher, spec.book_id, spec.rdf)
         return _apply_overrides(meta, spec)

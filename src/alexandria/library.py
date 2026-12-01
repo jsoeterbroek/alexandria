@@ -75,7 +75,7 @@ def _book_attributes(archive: Archive, zim: Path, base: Path) -> dict[str, str] 
         "description": _metadata(archive, "Description"),
         "language": _metadata(archive, "Language") or "und",
         "creator": _metadata(archive, "Creator") or "Unknown",
-        "publisher": _metadata(archive, "Publisher") or "Project Gutenberg",
+        "publisher": _metadata(archive, "Publisher"),
         "name": _metadata(archive, "Name") or title,
         "tags": tags,
         "category": category_from_tags(tags),

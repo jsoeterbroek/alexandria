@@ -182,6 +182,8 @@ class ParsedBook:
     index_path: str = INDEX_PATH
     section_count: int = 0
     word_count: int = 0
+    publisher: str = "Project Gutenberg"
+    license: str = "Public domain in the USA."
 
 
 def parse_book(

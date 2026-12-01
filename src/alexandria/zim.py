@@ -59,7 +59,8 @@ class _MediaItem(Item):
         return FileProvider(self._asset.filepath)
 
     def get_hints(self) -> dict[Hint, bool]:
-        return {Hint.COMPRESS: True}
+        # PDFs are already compressed; recompressing only costs time.
+        return {Hint.COMPRESS: self._asset.mimetype != "application/pdf"}
 
 
 def build_zim(target: Path, book: ParsedBook, category: str | None = None) -> BuildResult:
@@ -122,14 +123,16 @@ def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = Non
     )
     creator.add_metadata("Title", meta.title)
     creator.add_metadata("Creator", "; ".join(meta.creators) or "Unknown")
-    creator.add_metadata("Publisher", "Project Gutenberg")
+    if book.publisher:
+        creator.add_metadata("Publisher", book.publisher)
     creator.add_metadata("Language", meta.language3)
     creator.add_metadata("Description", meta.description)
     creator.add_metadata("Date", meta.issued)
     creator.add_metadata("Scraper", "alexandria")
     creator.add_metadata("Source", meta.source_url)
     creator.add_metadata("Tags", tags_for_book(book, category))
-    creator.add_metadata("License", "Public domain in the USA.")
+    if book.license:
+        creator.add_metadata("License", book.license)
     if meta.subjects:
         creator.add_metadata("Keywords", "; ".join(meta.subjects))
     if meta.contributors:

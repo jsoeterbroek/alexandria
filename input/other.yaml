@@ -1,0 +1,17 @@
+# Alexandria descriptor for scanned documents that are not available from
+# Project Gutenberg. A `pdf` entry embeds the file verbatim inside its ZIM;
+# `id` is slugified from the title when it is omitted.
+#
+# Build this collection with:
+#   uv run alexandria input/other.yaml
+
+output: output
+cache: cache
+
+books:
+  - title: "The Triangular Book of St. Germain"
+    author: "Anonymous"
+    pdf: input/pdf/manlypalmerbox34ms209hall.pdf
+  - title: "De revolutionibus orbium coelestium"
+    author: "Nicolaus Copernicus (1473–1543 CE)"
+    pdf: input/pdf/de-revolutionibus-1543-first-edition-copernicus-scholarly-v1.0.0.pdf

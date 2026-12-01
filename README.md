@@ -69,15 +69,22 @@ Each entry accepts optional keys:
 
 | Key        | Meaning                                                                      |
 |------------|------------------------------------------------------------------------------|
-| `id`       | Gutenberg ebook number (required)                                            |
+| `id`       | Gutenberg ebook number; required unless the entry has `html`/`pdf` (otherwise slugified from `title`) |
 | `title`    | Display title; used by `make list` and as the archive title (RDF when absent) |
 | `author`   | Display author; replaces the RDF creator in the archive and library (RDF when absent) |
 | `language` | Replace the RDF language (ISO 639-1 or 639-3)                                 |
 | `modernize`| Rewrite archaic English ("thou knowest", "quoth") into modern English (default `false`) |
 | `html`     | Use a local HTML file instead of downloading the ebook                       |
+| `pdf`      | Use a local PDF file; the archive embeds the PDF as-is and opens it from a one-page index |
 | `rdf`      | Use a local RDF metadata file instead of downloading it                       |
 | `build`    | `false` keeps the entry in the file but skips it (default `true`)             |
 | `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`); overrides the top-level map |
+
+Entries with `html` or `pdf` may omit `id`; the id is then slugified from
+`title`, and metadata comes from the descriptor instead of RDF. This is how
+`input/other.yaml` builds scanned works that are not on Project Gutenberg
+(`uv run alexandria input/other.yaml`): each PDF is embedded verbatim and
+opened from a one-page index.
 
 `build: false` entries are not built and are omitted from `--list` output:
 

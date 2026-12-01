@@ -27,6 +27,12 @@ An entry may also point at local files instead of the network::
     - id: 1342
       html: ~/Downloads/1342-h.htm
       rdf: ~/Downloads/pg1342.rdf
+
+``pdf:`` embeds a local PDF as the archive's document instead of converting it
+to text, which is the only sensible form for a scanned edition. A ``pdf``
+entry needs a ``title``; it may omit ``id``, in which case the id is slugified
+from the title, and its metadata then comes from ``title``/``author`` rather
+than RDF. ``html`` and ``pdf`` are mutually exclusive.
 """
 
 from __future__ import annotations
@@ -38,6 +44,7 @@ from typing import Any
 import yaml
 
 from .collections import GENRES
+from .util import slugify
 
 
 class ConfigError(ValueError):
@@ -52,6 +59,7 @@ class BookSpec:
     title: str | None = None
     author: str | None = None
     html: Path | None = None
+    pdf: Path | None = None
     rdf: Path | None = None
     language: str | None = None
     modernize: bool = False
@@ -79,17 +87,31 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
     if not isinstance(raw, dict):
         raise ConfigError(f"book #{index + 1}: expected a mapping or an id, got {type(raw).__name__}")
 
-    book_id = str(raw.get("id", "")).strip()
-    if not book_id.isdigit():
-        raise ConfigError(f"book #{index + 1}: 'id' must be a numeric Gutenberg id, got {book_id!r}")
-
     def optional_path(key: str) -> Path | None:
         value = raw.get(key)
         if value in (None, ""):
             return None
         return Path(str(value)).expanduser()
 
+    html = optional_path("html")
+    pdf = optional_path("pdf")
+    if html is not None and pdf is not None:
+        raise ConfigError(f"book #{index + 1}: use either 'html' or 'pdf', not both")
+
     title = raw.get("title")
+    title_text = str(title).strip() if title else None
+    raw_id = str(raw.get("id", "")).strip()
+    if raw_id.isdigit():
+        book_id = raw_id
+    elif html is not None or pdf is not None:
+        if not raw_id and not title_text:
+            raise ConfigError(f"book #{index + 1}: a local 'html'/'pdf' entry needs an 'id' or 'title'")
+        book_id = raw_id or slugify(title_text, 50)
+    else:
+        raise ConfigError(f"book #{index + 1}: 'id' must be a numeric Gutenberg id, got {raw_id!r}")
+    if pdf is not None and not title_text:
+        raise ConfigError(f"book #{index + 1}: a 'pdf' entry needs a 'title'")
+
     author = raw.get("author")
     language = raw.get("language")
     modernize = raw.get("modernize", False)
@@ -105,9 +127,10 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
             raise ConfigError(f"book #{index + 1}: unknown genre {genre!r} (choose from {', '.join(GENRES)})")
     return BookSpec(
         book_id=book_id,
-        title=str(title).strip() if title else None,
+        title=title_text,
         author=str(author).strip() if author else None,
-        html=optional_path("html"),
+        html=html,
+        pdf=pdf,
         rdf=optional_path("rdf"),
         language=str(language).strip() if language else None,
         modernize=modernize,
