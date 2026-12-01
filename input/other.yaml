@@ -15,3 +15,9 @@ books:
   - title: "De revolutionibus orbium coelestium"
     author: "Nicolaus Copernicus (1473–1543 CE)"
     pdf: input/pdf/de-revolutionibus-1543-first-edition-copernicus-scholarly-v1.0.0.pdf
+  - title: "The Monadology"
+    author: "Gottfried Wilhelm Leibniz"
+    html: input/wikisource/monadology.html
+  - title: "Discourse on Metaphysics"
+    author: "Gottfried Wilhelm Leibniz"
+    html: input/wikisource/discourse-on-metaphysics.html

@@ -183,7 +183,7 @@ def fetch_html(fetcher: Fetcher, book_id: str, override: Path | None = None) -> 
         path = override.expanduser()
         if not path.is_file():
             raise GutenbergError(f"local HTML file not found: {path}")
-        return path.read_text(encoding="utf-8", errors="replace"), path.as_uri(), path
+        return path.read_text(encoding="utf-8", errors="replace"), path.resolve().as_uri(), path
 
     errors: list[str] = []
     for template in HTML_URLS:

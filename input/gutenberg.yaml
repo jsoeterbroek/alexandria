@@ -403,6 +403,24 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 57493
+    title: "The Natural History of Pliny, Volume 1 (of 6)"
+    author: "Pliny the Elder"
+  - id: 59131
+    title: "The Natural History of Pliny, Volume 3 (of 6)"
+    author: "Pliny the Elder"
+  - id: 60230
+    title: "The Natural History of Pliny, Volume 2 (of 6)"
+    author: "Pliny the Elder"
+  - id: 60688
+    title: "The Natural History of Pliny, Volume 5 (of 6)"
+    author: "Pliny the Elder"
+  - id: 61113
+    title: "The Natural History of Pliny, Volume 4 (of 6)"
+    author: "Pliny the Elder"
+  - id: 62704
+    title: "The Natural History of Pliny, Volume 6 (of 6)"
+    author: "Pliny the Elder"
   - id: 6400
     title: "The Lives of the Twelve Caesars"
     author: "Suetonius"
@@ -508,6 +526,9 @@ books:
   - id: 16927
     title: "The Histories, Volumes I and II"
     author: "Cornelius Tacitus"
+  - id: 17147
+    title: "Theodicy: Essays on the Goodness of God, the Freedom of Man and the Origin of Evil"
+    author: "Gottfried Wilhelm Leibniz"
   - id: 18947
     title: "The Prose Edda"
     author: "Snorri Sturluson"
@@ -813,6 +834,7 @@ genres:
     - 16765
     - 20298
     - 16927
+    - 17147
     - 18947
     - 19942
     - 21076
@@ -836,6 +858,12 @@ genres:
     - 73533
     - 74955
     - 132
+    - 57493
+    - 59131
+    - 60230
+    - 60688
+    - 61113
+    - 62704
   literature:
     - 11
     - 12

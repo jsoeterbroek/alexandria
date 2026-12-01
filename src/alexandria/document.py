@@ -30,6 +30,8 @@ from .models import Asset, BookMeta, Page, TocEntry
 from .util import url_cache_key
 
 _HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+# Zero-width characters from wiki markup would otherwise leak into titles.
+_INVISIBLE_RE = re.compile("[\u200b-\u200d\ufeff]")
 _SECTION_WORDS = (
     "chapter",
     "part",
@@ -306,7 +308,7 @@ def _heading_text(node: Tag) -> str:
             anchor.decompose()
     text = re.sub(r"\s+", " ", clone.get_text(" ", strip=True)).strip()
     # Trailing page markers such as "[2137]" carry no title value.
-    return re.sub(r"\s*(\[\d+\]|\{\d+\})$", "", text).strip()
+    return re.sub(r"\s*(\[\d+\]|\{\d+\})$", "", _INVISIBLE_RE.sub("", text)).strip()
 
 
 def _is_section_head(node: Tag) -> bool:
@@ -986,7 +988,7 @@ def _section_title(group: list[Tag]) -> str:
         if text:
             return text
     text = group[0].get_text(" ", strip=True) if group else ""
-    return re.sub(r"\s+", " ", text)[:80] or "Untitled"
+    return re.sub(r"\s+", " ", _INVISIBLE_RE.sub("", text)).strip()[:80] or "Untitled"
 
 
 def _title_depth(title: str) -> int:
@@ -1317,7 +1319,7 @@ def _render_section(section: Section, meta: BookMeta, sections: list[Section]) -
     )
     language = meta.languages[0] if meta.languages else "en"
     body = "".join(str(node) for node in section.nodes)
-    footer = f"{meta.title} — Project Gutenberg ebook #{meta.book_id}."
+    footer = _footer(meta)
     return f"""<!DOCTYPE html>
 <html lang="{html_lib.escape(language)}">
 <head>
@@ -1339,6 +1341,25 @@ def _render_section(section: Section, meta: BookMeta, sections: list[Section]) -
 """
 
 
+def _is_gutenberg(meta: BookMeta) -> bool:
+    """Local documents carry a slug id; Gutenberg ebooks carry a number."""
+    return meta.book_id.isdigit()
+
+
+def _source_label(meta: BookMeta) -> str:
+    """Short label for the index page's Source row."""
+    if _is_gutenberg(meta):
+        return f"gutenberg.org/ebooks/{meta.book_id}"
+    return Path(unquote(urlparse(meta.source_url).path)).name or "local document"
+
+
+def _footer(meta: BookMeta) -> str:
+    if _is_gutenberg(meta):
+        return f"{meta.title} — Project Gutenberg ebook #{meta.book_id}."
+    byline = f" by {meta.creators[0]}" if meta.creators else ""
+    return f"{meta.title}{byline}."
+
+
 def render_index(meta: BookMeta, toc: list[TocEntry], cover_path: str | None) -> Page:
     """Front page with metadata and a nested table of contents."""
     entries = "\n".join(
@@ -1352,6 +1373,12 @@ def render_index(meta: BookMeta, toc: list[TocEntry], cover_path: str | None) ->
     contributors = "".join(f"<li>{html_lib.escape(person)}</li>" for person in meta.contributors)
     source = html_lib.escape(meta.source_url)
     ebook = html_lib.escape(meta.book_id)
+    gutenberg = _is_gutenberg(meta)
+    suffix = f" — Project Gutenberg #{ebook}" if gutenberg else ""
+    source_label = html_lib.escape(_source_label(meta))
+    source_html = f'<a href="{source}">{source_label}</a>' if gutenberg else source_label
+    released = f"<dt>Released</dt><dd>{html_lib.escape(meta.issued)}</dd>" if meta.issued else ""
+    rights = f"<dt>Rights</dt><dd>{html_lib.escape(meta.rights)}</dd>" if meta.rights else ""
 
     contributor_block = f'<h2>Contributors</h2><ul class="subjects">{contributors}</ul>' if contributors else ""
     subject_block = f'<h2>Subjects</h2><ul class="subjects">{subjects}</ul>' if subjects else ""
@@ -1361,7 +1388,7 @@ def render_index(meta: BookMeta, toc: list[TocEntry], cover_path: str | None) ->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — Project Gutenberg #{ebook}</title>
+<title>{title}{suffix}</title>
 <link rel="stylesheet" href="{STYLESHEET_PATH}">
 </head>
 <body>
@@ -1370,10 +1397,10 @@ def render_index(meta: BookMeta, toc: list[TocEntry], cover_path: str | None) ->
 {cover}
 <p class="meta">by {creators}</p>
 <dl class="meta">
-<dt>Source</dt><dd><a href="{source}">gutenberg.org/ebooks/{ebook}</a></dd>
-<dt>Released</dt><dd>{html_lib.escape(meta.issued)}</dd>
+<dt>Source</dt><dd>{source_html}</dd>
+{released}
 <dt>Language</dt><dd>{html_lib.escape(meta.language_label)}</dd>
-<dt>Rights</dt><dd>{html_lib.escape(meta.rights)}</dd>
+{rights}
 </dl>
 {contributor_block}
 {subject_block}
@@ -1383,7 +1410,7 @@ def render_index(meta: BookMeta, toc: list[TocEntry], cover_path: str | None) ->
 </ol>
 </main>
 <footer class="bookfoot">
-<p>{html_lib.escape(meta.title)} — Project Gutenberg ebook #{ebook}.</p>
+<p>{html_lib.escape(_footer(meta))}</p>
 </footer>
 </body>
 </html>
