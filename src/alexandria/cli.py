@@ -17,7 +17,7 @@ from .toc import TocIssue, audit_archive, compare_with_online, entries_from_arch
 from .workflow import Workflow
 from .zim import verify_zim
 
-DEFAULT_DESCRIPTOR = Path("input/input.yaml")
+DEFAULT_DESCRIPTOR = Path("input/gutenberg.yaml")
 
 
 def build_parser() -> argparse.ArgumentParser:

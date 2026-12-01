@@ -36,7 +36,7 @@ Without make:
 
 ```bash
 uv sync
-uv run alexandria              # uses input/input.yaml
+uv run alexandria              # uses input/gutenberg.yaml
 uv run alexandria --list
 uv run alexandria --only 11 --only 28054
 uv run alexandria --collection gothic_scifi
@@ -49,7 +49,7 @@ ZIM files are written to `output/`, one per book; downloads are cached in
 
 ### Descriptor
 
-`input/input.yaml` lists the books to convert, sorted by ebook id:
+`input/gutenberg.yaml` lists the books to convert, sorted by ebook id:
 
 ```yaml
 output: output

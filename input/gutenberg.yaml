@@ -21,7 +21,7 @@ books:
   - id: 10
     title: "The King James Version of the Bible"  # top-100 #59
     author: "Various"
-    build: false
+    build: true
   - id: 11
     title: "Alice's Adventures in Wonderland"  # top-100 #4
     author: "Lewis Carroll"
@@ -760,6 +760,7 @@ books:
 # science fiction. Everything else is `literature`.
 genres:
   classical:
+    - 10
     - 228
     - 521
     - 657

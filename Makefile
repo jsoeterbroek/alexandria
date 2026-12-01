@@ -1,6 +1,6 @@
 # Alexandria workflow. Run `make` (or `make help`) for the target list.
 UV ?= uv
-DESCRIPTOR ?= input/input.yaml
+DESCRIPTOR ?= input/gutenberg.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
 PDFFLAGS ?=
