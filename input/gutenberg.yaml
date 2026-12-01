@@ -473,10 +473,16 @@ books:
   - id: 10661
     title: "A Selection from the Discourses of Epictetus with the Encheiridion"
     author: "Epictetus"
+  - id: 10907
+    title: "The History of Rome, Books 09 to 26"
+    author: "Livy"
   - id: 12439
     title: "Notes on Nursing: What It Is, and What It Is Not"  # rebuild list
     author: "Florence Nightingale"
     build: false
+  - id: 12582
+    title: "The History of Rome, Books 27 to 36"
+    author: "Livy"
   - id: 12916
     title: "The Secret History of the Court of Justinian"
     author: "Procopius"
@@ -532,6 +538,9 @@ books:
   - id: 18947
     title: "The Prose Edda"
     author: "Snorri Sturluson"
+  - id: 19725
+    title: "The History of Rome, Books 01 to 08"
+    author: "Livy"
   - id: 19942
     title: "Candide"  # rebuild list
     author: "Voltaire"
@@ -670,6 +679,9 @@ books:
   - id: 44315
     title: "Plutarch's Lives, Volume 4 (of 4)"
     author: "Plutarch"
+  - id: 44318
+    title: "The History of Rome, Books 37 to the End"
+    author: "Livy"
   - id: 45188
     title: "The International Development of China"  # top-100 #84
     author: "Sun Yat-sen"
@@ -864,6 +876,10 @@ genres:
     - 60688
     - 61113
     - 62704
+    - 10907
+    - 12582
+    - 19725
+    - 44318
   literature:
     - 11
     - 12
