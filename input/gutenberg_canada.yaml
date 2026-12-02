@@ -1,0 +1,19 @@
+# Alexandria descriptor for George Orwell's two novels. They are in the public
+# domain in Canada and Australia but not in the United States, so gutenberg.org
+# cannot host them. gutenberg.ca now sits behind a World Public Library login,
+# so the vendored HTML files are the Project Gutenberg Australia editions
+# (ebook 0100021h = Nineteen Eighty-Four, 0100011h = Animal Farm).
+#
+# Build this collection with:
+#   uv run alexandria input/gutenberg_canada.yaml
+
+output: output
+cache: cache
+
+books:
+  - title: "Nineteen Eighty-Four"
+    author: "George Orwell"
+    html: input/gutenberg_canada/nineteen-eighty-four.html
+  - title: "Animal Farm"
+    author: "George Orwell"
+    html: input/gutenberg_canada/animal-farm.html
