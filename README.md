@@ -25,6 +25,9 @@ make gutenberg_list                 # books in the descriptor, with their shelf
 make other                          # convert missing scanned works (input/other.yaml)
 make other_all                      # rebuild every scanned work, overwriting existing ZIMs
 make other_list                     # list the scanned works in input/other.yaml
+make canada                         # convert missing Orwell works (input/gutenberg_canada.yaml)
+make canada_all                     # rebuild every Orwell work, overwriting existing ZIMs
+make canada_list                    # list the works in input/gutenberg_canada.yaml
 make only ID=11                     # (re)build one book
 make collection GENRE=classical     # rebuild every book on one shelf
 make library                        # rewrite the three genre library files
