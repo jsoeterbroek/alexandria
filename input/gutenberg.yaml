@@ -489,6 +489,9 @@ books:
   - id: 13102
     title: "The Decameron, Volume II"
     author: "Giovanni Boccaccio"
+  - id: 13316
+    title: "The Theological Tractates and The Consolation of Philosophy"
+    author: "Boethius"
   - id: 14033
     title: "Plutarch's Lives, Volume 1 (of 4)"
     author: "Plutarch"
@@ -498,6 +501,9 @@ books:
   - id: 14140
     title: "Plutarch's Lives, Volume 3 (of 4)"
     author: "Plutarch"
+  - id: 14328
+    title: "The Consolation of Philosophy"
+    author: "Boethius"
   - id: 14591
     title: "Faust, Part I"  # rebuild list
     author: "Johann Wolfgang von Goethe"
@@ -535,6 +541,9 @@ books:
   - id: 17147
     title: "Theodicy: Essays on the Goodness of God, the Freedom of Man and the Origin of Evil"
     author: "Gottfried Wilhelm Leibniz"
+  - id: 18590
+    title: "The Letters of Cassiodorus"
+    author: "Cassiodorus"
   - id: 18947
     title: "The Prose Edda"
     author: "Snorri Sturluson"
@@ -660,6 +669,9 @@ books:
     title: "Frankenstein; or, The modern Prometheus"  # top-100 #83
     author: "Mary Shelley"
     build: false
+  - id: 42083
+    title: "Chaucer's Translation of Boethius's \"De Consolatione Philosophiae\""
+    author: "Boethius"
   - id: 42324
     title: "Frankenstein; or, The modern Prometheus"  # top-100 #100
     author: "Mary Shelley"
