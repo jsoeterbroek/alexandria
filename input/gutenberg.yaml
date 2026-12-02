@@ -541,9 +541,18 @@ books:
   - id: 17147
     title: "Theodicy: Essays on the Goodness of God, the Freedom of Man and the Origin of Evil"
     author: "Gottfried Wilhelm Leibniz"
+  - id: 17611
+    title: "Summa Theologica, Part I (Prima Pars)"
+    author: "Thomas Aquinas"
+  - id: 17897
+    title: "Summa Theologica, Part I-II (Pars Prima Secundae)"
+    author: "Thomas Aquinas"
   - id: 18590
     title: "The Letters of Cassiodorus"
     author: "Cassiodorus"
+  - id: 18755
+    title: "Summa Theologica, Part II-II, Secunda Secundae"
+    author: "Thomas Aquinas"
   - id: 18947
     title: "The Prose Edda"
     author: "Snorri Sturluson"
@@ -553,6 +562,9 @@ books:
   - id: 19942
     title: "Candide"  # rebuild list
     author: "Voltaire"
+  - id: 19950
+    title: "Summa Theologica, Part 3, Tertia Pars"
+    author: "Thomas Aquinas"
   - id: 20203
     title: "Autobiography of Benjamin Franklin"  # top-100 #77
     author: "Benjamin Franklin"
@@ -575,6 +587,9 @@ books:
   - id: 21076
     title: "The First Six Books of the Elements of Euclid"  # rebuild list
     author: "Euclid"
+  - id: 22295
+    title: "On Prayer and The Contemplative Life"
+    author: "Thomas Aquinas"
   - id: 24076
     title: "Vegetable Dyes"  # rebuild list
     author: "Ethel Mairet"
