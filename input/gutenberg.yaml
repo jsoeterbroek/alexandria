@@ -592,6 +592,9 @@ books:
   - id: 21765
     title: "The Metamorphoses of Ovid, Books I-VII"
     author: "Ovid"
+  - id: 23639
+    title: "Plutarch's Morals"
+    author: "Plutarch"
   - id: 25012
     title: "The Case Of Wagner, Nietzsche Contra Wagner, and Selected Aphorisms"
     author: "Friedrich Nietzsche"
@@ -757,6 +760,9 @@ books:
   - id: 57493
     title: "The Natural History of Pliny, Volume 1 (of 6)"
     author: "Pliny the Elder"
+  - id: 57513
+    title: "Plutarch's Romane Questions"
+    author: "Plutarch"
   - id: 57999
     title: "The Tragedies of Seneca"
     author: "Seneca"
@@ -766,6 +772,9 @@ books:
   - id: 58418
     title: "Letters to Atticus, Vol. 1 of 3"
     author: "Marcus Tullius Cicero"
+  - id: 58567
+    title: "Plutarch on the Delay of the Divine Justice"
+    author: "Plutarch"
   - id: 58783
     title: "The Letters of S. Ambrose, Bishop of Milan"
     author: "Saint Ambrose"
@@ -787,6 +796,9 @@ books:
   - id: 61113
     title: "The Natural History of Pliny, Volume 4 (of 6)"
     author: "Pliny the Elder"
+  - id: 62618
+    title: "Selected Essays of Plutarch, Vol. 1"
+    author: "Plutarch"
   - id: 62704
     title: "The Natural History of Pliny, Volume 6 (of 6)"
     author: "Pliny the Elder"
@@ -1213,6 +1225,9 @@ books:
     author: "Harrods Ltd."
     build: false
     build: false
+  - id: 62858
+    title: "Selected Essays of Plutarch, Vol. 2"
+    author: "Plutarch"
   - id: 63532
     title: "Within a Budding Grove"
     author: "Marcel Proust"
@@ -1307,12 +1322,27 @@ books:
   - id: 77585
     title: "Confessions of St. Augustine"
     author: "Augustine of Hippo"
+  - id: 78000
+    title: "Plutarch's Essays and Miscellanies, Vol. 5 (of 5)"
+    author: "Plutarch"
+  - id: 78134
+    title: "Plutarch's Essays and Miscellanies, Vol. 1 (of 5)"
+    author: "Plutarch"
+  - id: 78147
+    title: "Plutarch's Essays and Miscellanies, Vol. 2 (of 5)"
+    author: "Plutarch"
   - id: 78618
     title: "The works of Plato, Volume 1 of 6"
     author: "Plato"
+  - id: 78851
+    title: "Plutarch's Essays and Miscellanies, Vol. 3 (of 5)"
+    author: "Plutarch"
   - id: 79398
     title: "The works of Plato, Volume 2 of 6"
     author: "Plato"
+  - id: 79588
+    title: "Plutarch's Essays and Miscellanies, Vol. 4 (of 5)"
+    author: "Plutarch"
   - id: 79877
     title: "Seven pillars of wisdom"
     author: "T. E. Lawrence"
@@ -1600,6 +1630,16 @@ genres:
     - 46938
     - 785
     - 64024
+    - 23639
+    - 57513
+    - 58567
+    - 62618
+    - 62858
+    - 78000
+    - 78134
+    - 78147
+    - 78851
+    - 79588
   literature:
     - 11
     - 12
