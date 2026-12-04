@@ -9,7 +9,7 @@ from libzim.writer import Creator, FileProvider, Hint, Item, StringProvider
 
 from .archive import open_archive
 from .classification import category_for
-from .document import ParsedBook
+from .document import MAX_TITLE_LENGTH, ParsedBook
 from .models import Asset, Page
 
 
@@ -30,7 +30,10 @@ class _PageItem(Item):
         return self._page.path
 
     def get_title(self) -> str:
-        return self._page.title
+        title = self._page.title
+        if len(title) > MAX_TITLE_LENGTH:
+            title = title[:MAX_TITLE_LENGTH].rsplit(" ", 1)[0].rstrip(" ,.;:—–-") + "…"
+        return title
 
     def get_mimetype(self) -> str:
         return self._page.mimetype

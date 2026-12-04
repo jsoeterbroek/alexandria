@@ -32,7 +32,7 @@ from alexandria.classification import category_for, category_from_tags
 from alexandria.cli import main
 from alexandria.collections import COLLECTIONS
 from alexandria.config import BookSpec, Config, ConfigError, load_config
-from alexandria.document import MAX_ARTICLE_BYTES, ContentsBlock, ContentsEntry, parse_book
+from alexandria.document import MAX_ARTICLE_BYTES, MAX_TITLE_LENGTH, ContentsBlock, ContentsEntry, parse_book
 from alexandria.fallback import FallbackEdition, _pick, parse_pga_catalog
 from alexandria.formats import epub_to_html, tex_to_html, text_to_html
 from alexandria.gutenberg import GutenbergError, iso639_3, load_rdf, site_status
@@ -875,6 +875,16 @@ class ZimTest(unittest.TestCase):
         search = Searcher(archive).search(Query().set_query("unicorn"))
         self.assertEqual(search.get_estimated_matches(), 1)
         self.assertEqual([result.path for result in search.get_results(0, 5)], ["chapter/002.html"])
+
+    def test_long_article_titles_are_clipped(self) -> None:
+        media_dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        long_title = "word " * 300
+        document = f'<html><body><div class="chapter"><h2>{long_title}</h2><p>Some text.</p></div></body></html>'
+        book = parse_book(document, make_meta(), "https://example.test/book.html", media_dir, fake_fetch({}))
+        self.assertTrue(all(len(page.title) <= MAX_TITLE_LENGTH for page in book.pages))
+        target = media_dir / "long.zim"
+        build_zim(target, book)
+        self.assertTrue(target.is_file())
 
 
 class GenreLibraryTest(unittest.TestCase):

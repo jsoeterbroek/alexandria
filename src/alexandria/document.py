@@ -32,6 +32,7 @@ from .util import url_cache_key
 _HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
 # Zero-width characters from wiki markup would otherwise leak into titles.
 _INVISIBLE_RE = re.compile("[\u200b-\u200d\ufeff]")
+MAX_TITLE_LENGTH = 300
 _SECTION_WORDS = (
     "chapter",
     "part",
@@ -738,15 +739,15 @@ def _split_sections(nodes: list[Tag], contents: ContentsBlock | None = None) -> 
         entries = _contents_entries(group, contents)
         if entries:
             deepest = max(entries, key=lambda entry: entry.depth)
-            base = deepest.title
+            base = _clip_title(deepest.title)
             depth = deepest.depth
         else:
-            base = _section_title(group)
+            base = _clip_title(_section_title(group))
             depth = _title_depth(base)
         if not any(node.get_text(" ", strip=True) for node in group) and not entries:
             continue  # cover-only wrapper: the cover is an illustration already
         for index, chunk in enumerate(_chunk_nodes(group)):
-            title = base if entries else _chunk_title(chunk, base, index)
+            title = _clip_title(base if entries else _chunk_title(chunk, base, index))
             sections.append(Section(title=title, nodes=chunk, depth=depth, toc_title=base))
     _normalise_depths(sections)
     return sections
@@ -980,15 +981,26 @@ def _has_section_head(group: list[Tag]) -> bool:
     return any(_is_section_head(node) for node in group)
 
 
+def _clip_title(title: str) -> str:
+    """Keep titles short enough for libzim's Xapian title index."""
+    title = re.sub(r"\s+", " ", title).strip()
+    if len(title) <= MAX_TITLE_LENGTH:
+        return title
+    clipped = title[:MAX_TITLE_LENGTH]
+    if " " in clipped:
+        clipped = clipped.rsplit(" ", 1)[0]
+    return clipped.rstrip(" ,.;:—–-") + "…"
+
+
 def _section_title(group: list[Tag]) -> str:
     headings = _group_headings(group)
     candidates = [node for node in headings if _is_section_head(node)] or headings
     for heading in reversed(candidates):
         text = _heading_text(heading)
         if text:
-            return text
+            return _clip_title(text)
     text = group[0].get_text(" ", strip=True) if group else ""
-    return re.sub(r"\s+", " ", _INVISIBLE_RE.sub("", text)).strip()[:80] or "Untitled"
+    return _clip_title(re.sub(r"\s+", " ", _INVISIBLE_RE.sub("", text)).strip()[:80] or "Untitled")
 
 
 def _title_depth(title: str) -> int:
