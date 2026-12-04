@@ -1247,6 +1247,9 @@ books:
     title: "The Boston Cooking-School Cook Book"  # rebuild list
     author: "Fannie Merritt Farmer"
     build: false
+  - id: 65404
+    title: "Of the Buildings of Justinian"
+    author: "Procopius"
   - id: 66057
     title: "The Tale of Genji"  # rebuild list
     author: "Murasaki Shikibu"
@@ -1640,6 +1643,7 @@ genres:
     - 78147
     - 78851
     - 79588
+    - 65404
   literature:
     - 11
     - 12
