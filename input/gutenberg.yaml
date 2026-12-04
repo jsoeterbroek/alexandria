@@ -505,9 +505,6 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
-  - id: 6920
-    title: "Thoughts of Marcus Aurelius"
-    author: "Marcus Aurelius"
   - id: 10001
     title: "Apocolocyntosis"
     author: "Seneca"
@@ -535,9 +532,6 @@ books:
   - id: 11945
     title: "Essays of Schopenhauer"
     author: "Arthur Schopenhauer"
-  - id: 15877
-    title: "Thoughts of Marcus Aurelius Antoninus"
-    author: "Marcus Aurelius"
   - id: 18188
     title: "Homer and Classical Philology"
     author: "Friedrich Nietzsche"
@@ -673,9 +667,6 @@ books:
   - id: 52915
     title: "The Will to Power, Books III and IV"
     author: "Friedrich Nietzsche"
-  - id: 55317
-    title: "Meditations of the Emperor Marcus Aurelius Antoninus"
-    author: "Marcus Aurelius"
   - id: 56075
     title: "Seneca's Morals of a Happy Life, Benefits, Anger and Clemency"
     author: "Seneca"
@@ -1476,14 +1467,11 @@ genres:
     - 42933
     - 871
     - 3794
-    - 6920
     - 10001
-    - 15877
     - 30345
     - 39855
     - 45109
     - 46058
-    - 55317
     - 56075
     - 57999
     - 64576
