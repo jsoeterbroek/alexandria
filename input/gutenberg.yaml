@@ -166,6 +166,9 @@ books:
   - id: 768
     title: "Wuthering Heights"  # top-100 #32
     author: "Emily Brontë"
+  - id: 785
+    title: "Of The Nature of Things"
+    author: "Lucretius"
   - id: 829
     title: "Gulliver's Travels into Several Remote Nations of the World"  # top-100 #90
     author: "Jonathan Swift"
@@ -1213,6 +1216,9 @@ books:
   - id: 63532
     title: "Within a Budding Grove"
     author: "Marcel Proust"
+  - id: 64024
+    title: "Translations from Lucretius"
+    author: "Lucretius"
   - id: 64317
     title: "The Great Gatsby"  # top-100 #16
     author: "F. Scott Fitzgerald"
@@ -1592,6 +1598,8 @@ genres:
     - 5432
     - 14020
     - 46938
+    - 785
+    - 64024
   literature:
     - 11
     - 12
