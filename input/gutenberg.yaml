@@ -713,6 +713,12 @@ books:
     title: "The International Development of China"  # top-100 #84
     author: "Sun Yat-sen"
     build: false
+  - id: 45304
+    title: "The City of God, Volume I"
+    author: "Augustine of Hippo"
+  - id: 45305
+    title: "The City of God, Volume II"
+    author: "Augustine of Hippo"
   - id: 45988
     title: "Novum Organum"  # rebuild list
     author: "Francis Bacon"
@@ -762,6 +768,9 @@ books:
   - id: 67138
     title: "The Sun Also Rises"
     author: "Ernest Hemingway"
+  - id: 67320
+    title: "Les confessions de saint Augustin, évêque d'Hippone"
+    author: "Saint Augustin"
   - id: 67979
     title: "The Blue Castle: a novel"  # top-100 #29
     author: "L. M. Montgomery"
@@ -809,6 +818,9 @@ books:
   - id: 76911
     title: "Good-bye to all that"
     author: "Robert Graves"
+  - id: 77585
+    title: "Confessions of St. Augustine"
+    author: "Augustine of Hippo"
   - id: 79877
     title: "Seven pillars of wisdom"
     author: "T. E. Lawrence"
@@ -926,6 +938,10 @@ genres:
     - 19950
     - 22295
     - 42083
+    - 45304
+    - 45305
+    - 67320
+    - 77585
   literature:
     - 11
     - 12
