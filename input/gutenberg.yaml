@@ -406,6 +406,9 @@ books:
   - id: 57493
     title: "The Natural History of Pliny, Volume 1 (of 6)"
     author: "Pliny the Elder"
+  - id: 58783
+    title: "The Letters of S. Ambrose, Bishop of Milan"
+    author: "Saint Ambrose"
   - id: 59131
     title: "The Natural History of Pliny, Volume 3 (of 6)"
     author: "Pliny the Elder"
@@ -921,6 +924,7 @@ genres:
     - 74955
     - 132
     - 57493
+    - 58783
     - 59131
     - 60230
     - 60688
