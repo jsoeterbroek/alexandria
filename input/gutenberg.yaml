@@ -419,6 +419,9 @@ books:
   - id: 3800
     title: "The Ethics"
     author: "Benedict de Spinoza"
+  - id: 3913
+    title: "The Confessions of Jean Jacques Rousseau — Complete"
+    author: "Jean-Jacques Rousseau"
   - id: 4085
     title: "The Adventures of Roderick Random"  # top-100 #52
     author: "Tobias Smollett"
@@ -442,6 +445,9 @@ books:
   - id: 5200
     title: "Metamorphosis"  # top-100 #19
     author: "Franz Kafka"
+  - id: 5427
+    title: "Emile"
+    author: "Jean-Jacques Rousseau"
   - id: 5500
     title: "The Advancement of Learning"
     author: "Francis Bacon"
@@ -575,6 +581,9 @@ books:
   - id: 10907
     title: "The History of Rome, Books 09 to 26"
     author: "Livy"
+  - id: 11136
+    title: "A Discourse Upon the Origin and the Foundation of the Inequality Among Mankind"
+    author: "Jean-Jacques Rousseau"
   - id: 12439
     title: "Notes on Nursing: What It Is, and What It Is Not"  # rebuild list
     author: "Florence Nightingale"
@@ -833,6 +842,9 @@ books:
   - id: 45988
     title: "Novum Organum"  # rebuild list
     author: "Francis Bacon"
+  - id: 46333
+    title: "The Social Contract & Discourses"
+    author: "Jean-Jacques Rousseau"
   - id: 46964
     title: "Of Gardens"
     author: "Francis Bacon"
@@ -929,6 +941,9 @@ books:
   - id: 75756
     title: "Steppenwolf"
     author: "Herman Hesse"
+  - id: 76639
+    title: "Eloisa"
+    author: "Jean-Jacques Rousseau"
   - id: 76911
     title: "Good-bye to all that"
     author: "Robert Graves"
@@ -1096,6 +1111,11 @@ genres:
     - 35629
     - 35630
     - 64858
+    - 3913
+    - 5427
+    - 11136
+    - 46333
+    - 76639
   literature:
     - 11
     - 12
