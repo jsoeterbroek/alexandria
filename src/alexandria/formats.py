@@ -1,6 +1,6 @@
-"""Convert non-HTML Gutenberg editions (PDF, TeX) into parseable HTML.
+"""Convert non-HTML Gutenberg editions (PDF, TeX, EPUB) into parseable HTML.
 
-A few ebooks only ship as PDF or TeX (Tractatus Logico-Philosophicus, #5740,
+A few ebooks only ship as PDF, TeX, or EPUB (Tractatus Logico-Philosophicus, #5740,
 is PDF + LaTeX only). Their text is extracted, split into blocks and rendered
 with the same ``<div class="chapter">`` structure the HTML editions use, so the
 rest of the pipeline is unchanged.
@@ -10,7 +10,11 @@ from __future__ import annotations
 
 import html as html_lib
 import re
+import warnings
+import zipfile
 from pathlib import Path
+
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 _SECTION_RE = re.compile(
     r"^\s*(chapter|part|book|volume|section|act|scene|canto|letter|"
@@ -51,6 +55,53 @@ def tex_to_html(path: Path, title: str) -> str:
         body = body[:end]
     text = LatexNodes2Text(keep_comments=False).latex_to_text(body)
     return text_to_html(text, title)
+
+
+def _epub_documents(archive: zipfile.ZipFile) -> list[str]:
+    """Return archive member names in spine order, or sorted HTML members."""
+    names = archive.namelist()
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", XMLParsedAsHTMLWarning)
+            container = BeautifulSoup(archive.read("META-INF/container.xml"), "html.parser")
+            rootfile = container.find("rootfile")
+            opf_name = str(rootfile["full-path"]) if rootfile else ""
+            opf = BeautifulSoup(archive.read(opf_name), "html.parser")
+        base = opf_name.rsplit("/", 1)[0] + "/" if "/" in opf_name else ""
+        manifest = {
+            str(item["id"]): base + str(item["href"])
+            for item in opf.find_all("item")
+            if item.get("id") and item.get("href")
+        }
+        ordered = [manifest[str(ref["idref"])] for ref in opf.find_all("itemref") if ref.get("idref") in manifest]
+        if ordered:
+            return ordered
+    except (KeyError, OSError, ValueError):
+        pass
+    return sorted(name for name in names if name.lower().endswith((".xhtml", ".html", ".htm")))
+
+
+def epub_to_html(path: Path, title: str) -> str:
+    """Render an EPUB's XHTML documents as one parseable HTML document."""
+    parts: list[str] = []
+    with zipfile.ZipFile(path) as archive:
+        for name in _epub_documents(archive):
+            try:
+                soup = BeautifulSoup(archive.read(name), "html.parser")
+            except (KeyError, OSError):
+                continue
+            for tag in soup.find_all(["script", "style", "head"]):
+                tag.decompose()
+            body = soup.body or soup
+            parts.append("".join(str(child) for child in body.contents))
+    if not parts:
+        raise ValueError(f"no XHTML documents in {path.name}")
+    return (
+        '<!DOCTYPE html>\n<html><head><meta charset="utf-8">'
+        f"<title>{html_lib.escape(title)}</title></head>\n<body><h1>{html_lib.escape(title)}</h1>"
+        + "\n".join(parts)
+        + "\n</body></html>\n"
+    )
 
 
 def _read_text(path: Path) -> str:

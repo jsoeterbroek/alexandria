@@ -16,6 +16,7 @@ import tempfile
 import threading
 import time
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 from xml.etree import ElementTree as ET
@@ -33,7 +34,7 @@ from alexandria.collections import COLLECTIONS
 from alexandria.config import BookSpec, Config, ConfigError, load_config
 from alexandria.document import MAX_ARTICLE_BYTES, ContentsBlock, ContentsEntry, parse_book
 from alexandria.fallback import FallbackEdition, _pick, parse_pga_catalog
-from alexandria.formats import tex_to_html, text_to_html
+from alexandria.formats import epub_to_html, tex_to_html, text_to_html
 from alexandria.gutenberg import GutenbergError, iso639_3, load_rdf, site_status
 from alexandria.library import LIBRARY_NAME, LIBRARY_VERSION, write_library
 from alexandria.models import BookMeta, Page
@@ -1277,7 +1278,29 @@ class WorkflowSkipTest(unittest.TestCase):
 
 
 class FormatsTest(unittest.TestCase):
-    """Ebooks without HTML (PDF/TeX only) are converted to parseable HTML."""
+    """Ebooks without HTML (PDF/TeX/EPUB only) are converted to parseable HTML."""
+
+    def test_epub_to_html_uses_spine(self) -> None:
+        container = (
+            '<?xml version="1.0"?><container><rootfiles>'
+            '<rootfile full-path="book/content.opf"/></rootfiles></container>'
+        )
+        opf = (
+            '<?xml version="1.0"?><package><manifest>'
+            '<item id="second" href="second.xhtml"/>'
+            '<item id="first" href="first.xhtml"/>'
+            '</manifest><spine><itemref idref="first"/><itemref idref="second"/></spine></package>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "book.epub"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("META-INF/container.xml", container)
+                archive.writestr("book/content.opf", opf)
+                archive.writestr("book/first.xhtml", "<html><body><p>First chapter.</p></body></html>")
+                archive.writestr("book/second.xhtml", "<html><body><p>Second chapter.</p></body></html>")
+            document = epub_to_html(path, "Test Book")
+        self.assertLess(document.index("First chapter."), document.index("Second chapter."))
+        self.assertIn("<h1>Test Book</h1>", document)
 
     def test_text_to_html_sections(self) -> None:
         text = (

@@ -33,6 +33,7 @@ HTML_URLS = (
 # Some ebooks ship only as PDF or LaTeX; those are converted to HTML instead.
 PDF_URL = "https://www.gutenberg.org/files/{id}/{id}-pdf.pdf"
 TEX_URL = "https://www.gutenberg.org/files/{id}/{id}-t/{id}-t.tex"
+EPUB_URL = "https://www.gutenberg.org/cache/epub/{id}/pg{id}.epub"
 COVER_URL = "https://www.gutenberg.org/cache/epub/{id}/images/cover.jpg"
 # Ebooks whose images/cover.jpg is missing still publish a medium cover.
 COVER_FALLBACK_URL = "https://www.gutenberg.org/cache/epub/{id}/pg{id}.cover.medium.jpg"
@@ -238,12 +239,13 @@ def _cached_title(fetcher: Fetcher, book_id: str) -> str:
 
 
 def _convert_alternative(fetcher: Fetcher, book_id: str, errors: list[str]) -> tuple[str, str, Path] | None:
-    """Convert the PDF or LaTeX edition of an ebook that has no HTML."""
-    from .formats import pdf_to_html, tex_to_html
+    """Convert the PDF, LaTeX, or EPUB edition of an ebook that has no HTML."""
+    from .formats import epub_to_html, pdf_to_html, tex_to_html
 
     attempts = (
         (TEX_URL, Path("tex") / f"pg{book_id}.tex", tex_to_html),
         (PDF_URL, Path("pdf") / f"pg{book_id}.pdf", pdf_to_html),
+        (EPUB_URL, Path("epub") / f"pg{book_id}.epub", epub_to_html),
     )
     for template, cache_key, convert in attempts:
         url = template.format(id=book_id)
