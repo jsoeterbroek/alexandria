@@ -514,6 +514,9 @@ books:
   - id: 57493
     title: "The Natural History of Pliny, Volume 1 (of 6)"
     author: "Pliny the Elder"
+  - id: 58169
+    title: "The History of Philosophy: Volume 3 of 3"
+    author: "Georg Wilhelm Friedrich Hegel"
   - id: 58783
     title: "The Letters of S. Ambrose, Bishop of Milan"
     author: "Saint Ambrose"
@@ -791,6 +794,9 @@ books:
   - id: 38326
     title: "Ecclesiastical History of the English People"  # rebuild list
     author: "the Venerable Bede"
+  - id: 39064
+    title: "Hegel's Philosophy of Mind"
+    author: "Georg Wilhelm Friedrich Hegel"
   - id: 39301
     title: "Memoirs Vol. I (of VI), Venetian Years"
     author: "Giacomo Casanova"
@@ -857,6 +863,9 @@ books:
   - id: 46060
     title: "Of the Injustice of Counterfeiting Books"
     author: "Immanuel Kant"
+  - id: 46330
+    title: "The Introduction to Hegel's Philosophy of Fine Arts"
+    author: "Georg Wilhelm Friedrich Hegel"
   - id: 46333
     title: "The Social Contract & Discourses"
     author: "Jean-Jacques Rousseau"
@@ -884,9 +893,30 @@ books:
   - id: 50922
     title: "Perpetual Peace"
     author: "Immanuel Kant"
+  - id: 51635
+    title: "Hegel's Lectures on the History of Philosophy: Vol. 1 of 3"
+    author: "Georg Wilhelm Friedrich Hegel"
+  - id: 51636
+    title: "Hegel's Lectures on the History of Philosophy: Vol. 2 of 3"
+    author: "Georg Wilhelm Friedrich Hegel"
   - id: 52821
     title: "Kant's Prolegomena"
     author: "Immanuel Kant"
+  - id: 55108
+    title: "The Logic of Hegel"
+    author: "Georg Wilhelm Friedrich Hegel"
+  - id: 55334
+    title: "The Philosophy of Fine Art, Vol. 1 of 4"
+    author: "Georg Wilhelm Friedrich Hegel"
+  - id: 55445
+    title: "The Philosophy of Fine Art, Vol. 2 of 4"
+    author: "Georg Wilhelm Friedrich Hegel"
+  - id: 55623
+    title: "The Philosophy of Fine Art, Volume 3 of 4"
+    author: "Georg Wilhelm Friedrich Hegel"
+  - id: 55731
+    title: "The Philosophy of Fine Art, Volume 4 of 4"
+    author: "Georg Wilhelm Friedrich Hegel"
   - id: 57333
     title: "Short Stories"
     author: "Anton Chekhov"
@@ -1148,6 +1178,16 @@ genres:
     - 5682
     - 5683
     - 5684
+    - 39064
+    - 46330
+    - 51635
+    - 51636
+    - 55108
+    - 55334
+    - 55445
+    - 55623
+    - 55731
+    - 58169
   literature:
     - 11
     - 12
