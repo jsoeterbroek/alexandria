@@ -327,7 +327,7 @@ books:
   - id: 3296
     title: "The Confessions of St. Augustine"  # top-100 #58
     author: "Augustine of Hippo"
-    build: false
+    build: true
   - id: 3300
     title: "An Inquiry into the Nature and Causes of the Wealth of Nations"  # top-100 #76
     author: "Adam Smith"
@@ -860,6 +860,7 @@ genres:
     - 2456
     - 2680
     - 2707
+    - 3296
     - 3300
     - 3330
     - 3435
