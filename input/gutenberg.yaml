@@ -282,6 +282,9 @@ books:
   - id: 1952
     title: "The Yellow Wallpaper"  # top-100 #21
     author: "Charlotte Perkins Gilman"
+  - id: 1974
+    title: "The Poetics of Aristotle"
+    author: "Aristotle"
   - id: 1998
     title: "Thus Spake Zarathustra: A Book for All and None"  # top-100 #65
     author: "Friedrich Nietzsche"
@@ -322,6 +325,9 @@ books:
   - id: 2383
     title: "The Canterbury Tales, and Other Poems"  # rebuild list
     author: "Geoffrey Chaucer"
+  - id: 2412
+    title: "The Categories"
+    author: "Aristotle"
   - id: 2413
     title: "Madame Bovary"
     author: "Gustave Flaubert"
@@ -652,6 +658,9 @@ books:
   - id: 58783
     title: "The Letters of S. Ambrose, Bishop of Milan"
     author: "Saint Ambrose"
+  - id: 59058
+    title: "Aristotle's History of Animals"
+    author: "Aristotle"
   - id: 59131
     title: "The Natural History of Pliny, Volume 3 (of 6)"
     author: "Pliny the Elder"
@@ -681,6 +690,12 @@ books:
     title: "The Adventures of Ferdinand Count Fathom — Complete"  # top-100 #47
     author: "Tobias Smollett"
     build: false
+  - id: 6762
+    title: "Politics: A Treatise on Government"
+    author: "Aristotle"
+  - id: 6763
+    title: "Aristotle on the art of poetry"
+    author: "Aristotle"
   - id: 7142
     title: "The History of the Peloponnesian War"  # rebuild list
     author: "Thucydides"
@@ -870,6 +885,9 @@ books:
   - id: 25830
     title: "Discourse of a Method for the Well Guiding of Reason"
     author: "René Descartes"
+  - id: 26095
+    title: "The Athenian Constitution"
+    author: "Aristotle"
   - id: 26471
     title: "Spoon River Anthology"  # top-100 #71
     author: "Edgar Lee Masters"
@@ -1388,6 +1406,12 @@ genres:
     - 76464
     - 78618
     - 79398
+    - 1974
+    - 2412
+    - 6762
+    - 6763
+    - 26095
+    - 59058
   literature:
     - 11
     - 12
