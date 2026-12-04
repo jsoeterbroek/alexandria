@@ -1151,6 +1151,9 @@ books:
   - id: 52821
     title: "Kant's Prolegomena"
     author: "Immanuel Kant"
+  - id: 54717
+    title: "Two Dramatizations from Vergil"
+    author: "Virgil"
   - id: 55108
     title: "The Logic of Hegel"
     author: "Georg Wilhelm Friedrich Hegel"
@@ -1197,6 +1200,9 @@ books:
     title: "The Tale of Genji"  # rebuild list
     author: "Murasaki Shikibu"
     build: false
+  - id: 66399
+    title: "Virgil & Lucretius"
+    author: "Virgil"
   - id: 67098
     title: "Winnie-the-Pooh"  # top-100 #88
     author: "A. A. Milne"
@@ -1544,6 +1550,8 @@ genres:
     - 51403
     - 54161
     - 58418
+    - 54717
+    - 66399
   literature:
     - 11
     - 12
