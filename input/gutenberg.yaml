@@ -121,6 +121,9 @@ books:
   - id: 219
     title: "Heart of Darkness"  # top-100 #70
     author: "Joseph Conrad"
+  - id: 226
+    title: "Cicero's Orations"
+    author: "Marcus Tullius Cicero"
   - id: 228
     title: "The Aeneid"  # rebuild list
     author: "Virgil"
@@ -374,6 +377,12 @@ books:
   - id: 2781
     title: "Just so stories"
     author: "Rudyard Kipling"
+  - id: 2808
+    title: "Treatises on Friendship and Old Age"
+    author: "Marcus Tullius Cicero"
+  - id: 2812
+    title: "Letters of Marcus Tullius Cicero"
+    author: "Marcus Tullius Cicero"
   - id: 2814
     title: "Dubliners"  # top-100 #98
     author: "James Joyce"
@@ -505,6 +514,12 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 7491
+    title: "De Amicitia, Scipio's Dream"
+    author: "Marcus Tullius Cicero"
+  - id: 9776
+    title: "Cicero's Brutus or History of Famous Orators; also His Orator"
+    author: "Marcus Tullius Cicero"
   - id: 10001
     title: "Apocolocyntosis"
     author: "Seneca"
@@ -529,9 +544,21 @@ books:
   - id: 10833
     title: "The Essays of Arthur Schopenhauer: Religion, a Dialogue, Etc."
     author: "Arthur Schopenhauer"
+  - id: 11080
+    title: "The Orations of Marcus Tullius Cicero, Volume 4"
+    author: "Marcus Tullius Cicero"
   - id: 11945
     title: "Essays of Schopenhauer"
     author: "Arthur Schopenhauer"
+  - id: 14945
+    title: "Cato Maior de Senectute"
+    author: "Marcus Tullius Cicero"
+  - id: 14970
+    title: "Academica"
+    author: "Marcus Tullius Cicero"
+  - id: 14988
+    title: "Cicero's Tusculan Disputations"
+    author: "Marcus Tullius Cicero"
   - id: 18188
     title: "Homer and Classical Philology"
     author: "Friedrich Nietzsche"
@@ -547,12 +574,18 @@ books:
   - id: 19322
     title: "The Antichrist"
     author: "Friedrich Nietzsche"
+  - id: 21200
+    title: "The Letters of Cicero, Volume 1"
+    author: "Marcus Tullius Cicero"
   - id: 25012
     title: "The Case Of Wagner, Nietzsche Contra Wagner, and Selected Aphorisms"
     author: "Friedrich Nietzsche"
   - id: 28146
     title: "On the Future of our Educational Institutions"
     author: "Friedrich Nietzsche"
+  - id: 29247
+    title: "The Academic Questions; Treatise De Finibus; Tusculan Disputations"
+    author: "Marcus Tullius Cicero"
   - id: 30123
     title: "Romans -- Volume 3: Micromegas"
     author: "Voltaire"
@@ -601,6 +634,9 @@ books:
   - id: 38427
     title: "The World as Will and Idea, Volume 1 of 3"
     author: "Arthur Schopenhauer"
+  - id: 39355
+    title: "Speeches against Catilina"
+    author: "Marcus Tullius Cicero"
   - id: 39855
     title: "The Teaching of Epictetus"
     author: "Epictetus"
@@ -622,6 +658,12 @@ books:
   - id: 46058
     title: "Two Tragedies of Seneca"
     author: "Seneca"
+  - id: 47001
+    title: "De Officiis"
+    author: "Marcus Tullius Cicero"
+  - id: 50692
+    title: "Letters to Atticus, Vol. 2 of 3"
+    author: "Marcus Tullius Cicero"
   - id: 50966
     title: "On the Fourfold Root of the Principle of Sufficient Reason and On the Will in Nature"
     author: "Arthur Schopenhauer"
@@ -634,6 +676,9 @@ books:
   - id: 51356
     title: "The Birth of Tragedy"
     author: "Friedrich Nietzsche"
+  - id: 51403
+    title: "Letters to Atticus, Vol. 3 of 3"
+    author: "Marcus Tullius Cicero"
   - id: 51548
     title: "Early Greek Philosophy & Other Essays"
     author: "Friedrich Nietzsche"
@@ -667,6 +712,9 @@ books:
   - id: 52915
     title: "The Will to Power, Books III and IV"
     author: "Friedrich Nietzsche"
+  - id: 54161
+    title: "The republic of Cicero"
+    author: "Marcus Tullius Cicero"
   - id: 56075
     title: "Seneca's Morals of a Happy Life, Benefits, Anger and Clemency"
     author: "Seneca"
@@ -682,6 +730,9 @@ books:
   - id: 58169
     title: "The History of Philosophy: Volume 3 of 3"
     author: "Georg Wilhelm Friedrich Hegel"
+  - id: 58418
+    title: "Letters to Atticus, Vol. 1 of 3"
+    author: "Marcus Tullius Cicero"
   - id: 58783
     title: "The Letters of S. Ambrose, Bishop of Milan"
     author: "Saint Ambrose"
@@ -1476,6 +1527,23 @@ genres:
     - 57999
     - 64576
     - 76392
+    - 226
+    - 2808
+    - 2812
+    - 7491
+    - 9776
+    - 11080
+    - 14945
+    - 14970
+    - 14988
+    - 21200
+    - 29247
+    - 39355
+    - 47001
+    - 50692
+    - 51403
+    - 54161
+    - 58418
   literature:
     - 11
     - 12
