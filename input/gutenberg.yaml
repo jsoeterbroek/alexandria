@@ -964,6 +964,9 @@ books:
   - id: 18947
     title: "The Prose Edda"
     author: "Snorri Sturluson"
+  - id: 19553
+    title: "The Private Diary of Dr. John Dee"
+    author: "John Dee"
   - id: 19725
     title: "The History of Rome, Books 01 to 08"
     author: "Livy"
@@ -998,6 +1001,9 @@ books:
   - id: 21076
     title: "The First Six Books of the Elements of Euclid"  # rebuild list
     author: "Euclid"
+  - id: 22062
+    title: "The Mathematicall Praeface to Elements of Geometrie of Euclid of Megara"
+    author: "John Dee"
   - id: 22295
     title: "On Prayer and The Contemplative Life"
     author: "Thomas Aquinas"
@@ -1664,6 +1670,8 @@ genres:
     - 70850
     - 78980
     - 7825
+    - 19553
+    - 22062
   literature:
     - 11
     - 12
