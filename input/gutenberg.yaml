@@ -429,6 +429,9 @@ books:
   - id: 4200
     title: "The Diary of Samuel Pepys - Complete"
     author: "Samuel Pepys"
+  - id: 4280
+    title: "The Critique of Pure Reason"
+    author: "Immanuel Kant"
   - id: 4300
     title: "Ulysses"  # top-100 #56
     author: "James Joyce"
@@ -454,6 +457,15 @@ books:
   - id: 5658
     title: "Lord Jim"
     author: "Joseph Conrad"
+  - id: 5682
+    title: "Fundamental Principles of the Metaphysic of Morals"
+    author: "Immanuel Kant"
+  - id: 5683
+    title: "The Critique of Practical Reason"
+    author: "Immanuel Kant"
+  - id: 5684
+    title: "The Metaphysical Elements of Ethics"
+    author: "Immanuel Kant"
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
@@ -842,6 +854,9 @@ books:
   - id: 45988
     title: "Novum Organum"  # rebuild list
     author: "Francis Bacon"
+  - id: 46060
+    title: "Of the Injustice of Counterfeiting Books"
+    author: "Immanuel Kant"
   - id: 46333
     title: "The Social Contract & Discourses"
     author: "Jean-Jacques Rousseau"
@@ -852,6 +867,9 @@ books:
     title: "The Matron's Manual of Midwifery"  # rebuild list
     author: "Frederick Hollick"
     build: false
+  - id: 48433
+    title: "Kant's Critique of Judgement"
+    author: "Immanuel Kant"
   - id: 49008
     title: "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]"  # top-100 #37
     author: "William Shakespeare"
@@ -863,6 +881,12 @@ books:
   - id: 50133
     title: "The Dunwich horror"
     author: "H. P. Lovecraft"
+  - id: 50922
+    title: "Perpetual Peace"
+    author: "Immanuel Kant"
+  - id: 52821
+    title: "Kant's Prolegomena"
+    author: "Immanuel Kant"
   - id: 57333
     title: "Short Stories"
     author: "Anton Chekhov"
@@ -1116,6 +1140,14 @@ genres:
     - 11136
     - 46333
     - 76639
+    - 4280
+    - 46060
+    - 48433
+    - 50922
+    - 52821
+    - 5682
+    - 5683
+    - 5684
   literature:
     - 11
     - 12
