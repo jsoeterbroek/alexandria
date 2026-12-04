@@ -169,6 +169,9 @@ books:
   - id: 844
     title: "The Importance of Being Earnest: A Trivial Comedy for Serious People"  # top-100 #34
     author: "Oscar Wilde"
+  - id: 871
+    title: "The Golden Sayings of Epictetus"
+    author: "Epictetus"
   - id: 910
     title: "White Fang"
     author: "Jack London"
@@ -443,6 +446,9 @@ books:
   - id: 3726
     title: "The Decameron, Volume I"  # rebuild list
     author: "Giovanni Boccaccio"
+  - id: 3794
+    title: "L. Annaeus Seneca On Benefits"
+    author: "Seneca"
   - id: 3800
     title: "The Ethics"
     author: "Benedict de Spinoza"
@@ -499,6 +505,12 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 6920
+    title: "Thoughts of Marcus Aurelius"
+    author: "Marcus Aurelius"
+  - id: 10001
+    title: "Apocolocyntosis"
+    author: "Seneca"
   - id: 10714
     title: "The Art of Literature"
     author: "Arthur Schopenhauer"
@@ -523,6 +535,9 @@ books:
   - id: 11945
     title: "Essays of Schopenhauer"
     author: "Arthur Schopenhauer"
+  - id: 15877
+    title: "Thoughts of Marcus Aurelius Antoninus"
+    author: "Marcus Aurelius"
   - id: 18188
     title: "Homer and Classical Philology"
     author: "Friedrich Nietzsche"
@@ -547,6 +562,9 @@ books:
   - id: 30123
     title: "Romans -- Volume 3: Micromegas"
     author: "Voltaire"
+  - id: 30345
+    title: "Octavia Praetexta"
+    author: "Seneca"
   - id: 35621
     title: "A Philosophical Dictionary, Volume 1 (of 10)"
     author: "Voltaire"
@@ -589,6 +607,9 @@ books:
   - id: 38427
     title: "The World as Will and Idea, Volume 1 of 3"
     author: "Arthur Schopenhauer"
+  - id: 39855
+    title: "The Teaching of Epictetus"
+    author: "Epictetus"
   - id: 39955
     title: "The Dawn of Day"
     author: "Friedrich Nietzsche"
@@ -601,6 +622,12 @@ books:
   - id: 44929
     title: "The Basis of Morality"
     author: "Arthur Schopenhauer"
+  - id: 45109
+    title: "The Enchiridion"
+    author: "Epictetus"
+  - id: 46058
+    title: "Two Tragedies of Seneca"
+    author: "Seneca"
   - id: 50966
     title: "On the Fourfold Root of the Principle of Sufficient Reason and On the Will in Nature"
     author: "Arthur Schopenhauer"
@@ -646,12 +673,21 @@ books:
   - id: 52915
     title: "The Will to Power, Books III and IV"
     author: "Friedrich Nietzsche"
+  - id: 55317
+    title: "Meditations of the Emperor Marcus Aurelius Antoninus"
+    author: "Marcus Aurelius"
+  - id: 56075
+    title: "Seneca's Morals of a Happy Life, Benefits, Anger and Clemency"
+    author: "Seneca"
   - id: 56463
     title: "Bacon's Essays and Wisdom of the Ancients"
     author: "Francis Bacon"
   - id: 57493
     title: "The Natural History of Pliny, Volume 1 (of 6)"
     author: "Pliny the Elder"
+  - id: 57999
+    title: "The Tragedies of Seneca"
+    author: "Seneca"
   - id: 58169
     title: "The History of Philosophy: Volume 3 of 3"
     author: "Georg Wilhelm Friedrich Hegel"
@@ -1105,6 +1141,9 @@ books:
   - id: 64317
     title: "The Great Gatsby"  # top-100 #16
     author: "F. Scott Fitzgerald"
+  - id: 64576
+    title: "Minor Dialogues"
+    author: "Seneca"
   - id: 64858
     title: "Toleration and other essays"
     author: "Voltaire"
@@ -1169,6 +1208,9 @@ books:
   - id: 75756
     title: "Steppenwolf"
     author: "Herman Hesse"
+  - id: 76392
+    title: "Physical science in the time of Nero"
+    author: "Seneca"
   - id: 76464
     title: "The dialogues of Plato in five volumes, Vol. 2 (of 5)"
     author: "Plato"
@@ -1432,6 +1474,20 @@ genres:
     - 42931
     - 42932
     - 42933
+    - 871
+    - 3794
+    - 6920
+    - 10001
+    - 15877
+    - 30345
+    - 39855
+    - 45109
+    - 46058
+    - 55317
+    - 56075
+    - 57999
+    - 64576
+    - 76392
   literature:
     - 11
     - 12
