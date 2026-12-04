@@ -631,6 +631,9 @@ books:
   - id: 60230
     title: "The Natural History of Pliny, Volume 2 (of 6)"
     author: "Pliny the Elder"
+  - id: 60333
+    title: "Selections from the Writings of Kierkegaard"
+    author: "Søren Kierkegaard"
   - id: 60688
     title: "The Natural History of Pliny, Volume 5 (of 6)"
     author: "Pliny the Elder"
@@ -1328,6 +1331,7 @@ genres:
     - 40868
     - 44929
     - 50966
+    - 60333
   literature:
     - 11
     - 12
