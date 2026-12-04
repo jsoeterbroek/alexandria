@@ -472,6 +472,30 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 10714
+    title: "The Art of Literature"
+    author: "Arthur Schopenhauer"
+  - id: 10715
+    title: "Counsels and Maxims"
+    author: "Arthur Schopenhauer"
+  - id: 10731
+    title: "The Art of Controversy"
+    author: "Arthur Schopenhauer"
+  - id: 10732
+    title: "Studies in Pessimism"
+    author: "Arthur Schopenhauer"
+  - id: 10739
+    title: "The Essays of Arthur Schopenhauer: On Human Nature"
+    author: "Arthur Schopenhauer"
+  - id: 10741
+    title: "The Wisdom of Life"
+    author: "Arthur Schopenhauer"
+  - id: 10833
+    title: "The Essays of Arthur Schopenhauer: Religion, a Dialogue, Etc."
+    author: "Arthur Schopenhauer"
+  - id: 11945
+    title: "Essays of Schopenhauer"
+    author: "Arthur Schopenhauer"
   - id: 18188
     title: "Homer and Classical Philology"
     author: "Friedrich Nietzsche"
@@ -535,9 +559,24 @@ books:
   - id: 38226
     title: "Thoughts Out of Season, Part 2"
     author: "Friedrich Nietzsche"
+  - id: 38427
+    title: "The World as Will and Idea, Volume 1 of 3"
+    author: "Arthur Schopenhauer"
   - id: 39955
     title: "The Dawn of Day"
     author: "Friedrich Nietzsche"
+  - id: 40097
+    title: "The World as Will and Idea, Volume 2 of 3"
+    author: "Arthur Schopenhauer"
+  - id: 40868
+    title: "The World as Will and Idea, Volume 3 of 3"
+    author: "Arthur Schopenhauer"
+  - id: 44929
+    title: "The Basis of Morality"
+    author: "Arthur Schopenhauer"
+  - id: 50966
+    title: "On the Fourfold Root of the Principle of Sufficient Reason and On the Will in Nature"
+    author: "Arthur Schopenhauer"
   - id: 51356
     title: "The Birth of Tragedy"
     author: "Friedrich Nietzsche"
@@ -1276,6 +1315,19 @@ genres:
     - 52881
     - 52914
     - 52915
+    - 10714
+    - 10715
+    - 10731
+    - 10732
+    - 10739
+    - 10741
+    - 10833
+    - 11945
+    - 38427
+    - 40097
+    - 40868
+    - 44929
+    - 50966
   literature:
     - 11
     - 12
