@@ -454,6 +454,9 @@ books:
   - id: 5500
     title: "The Advancement of Learning"
     author: "Francis Bacon"
+  - id: 5652
+    title: "Thoughts out of Season, Part One"
+    author: "Friedrich Nietzsche"
   - id: 5658
     title: "Lord Jim"
     author: "Joseph Conrad"
@@ -469,12 +472,27 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 18188
+    title: "Homer and Classical Philology"
+    author: "Friedrich Nietzsche"
+  - id: 18267
+    title: "We Philologists, Volume 8 of 18"
+    author: "Friedrich Nietzsche"
   - id: 18569
     title: "Voltaire's Philosophical Dictionary"
     author: "Voltaire"
   - id: 18972
     title: "Zadig"
     author: "Voltaire"
+  - id: 19322
+    title: "The Antichrist"
+    author: "Friedrich Nietzsche"
+  - id: 25012
+    title: "The Case Of Wagner, Nietzsche Contra Wagner, and Selected Aphorisms"
+    author: "Friedrich Nietzsche"
+  - id: 28146
+    title: "On the Future of our Educational Institutions"
+    author: "Friedrich Nietzsche"
   - id: 30123
     title: "Romans -- Volume 3: Micromegas"
     author: "Voltaire"
@@ -508,6 +526,54 @@ books:
   - id: 35630
     title: "A Philosophical Dictionary, Volume 10 (of 10)"
     author: "Voltaire"
+  - id: 37841
+    title: "Human, All-Too-Human, Part II"
+    author: "Friedrich Nietzsche"
+  - id: 38145
+    title: "Human, All Too Human"
+    author: "Friedrich Nietzsche"
+  - id: 38226
+    title: "Thoughts Out of Season, Part 2"
+    author: "Friedrich Nietzsche"
+  - id: 39955
+    title: "The Dawn of Day"
+    author: "Friedrich Nietzsche"
+  - id: 51356
+    title: "The Birth of Tragedy"
+    author: "Friedrich Nietzsche"
+  - id: 51548
+    title: "Early Greek Philosophy & Other Essays"
+    author: "Friedrich Nietzsche"
+  - id: 51710
+    title: "Thoughts out of Season, Part I"
+    author: "Friedrich Nietzsche"
+  - id: 51935
+    title: "Human, All-Too-Human, Part 1"
+    author: "Friedrich Nietzsche"
+  - id: 52124
+    title: "The Joyful Wisdom"
+    author: "Friedrich Nietzsche"
+  - id: 52166
+    title: "The Case of Wagner"
+    author: "Friedrich Nietzsche"
+  - id: 52190
+    title: "Ecce Homo"
+    author: "Friedrich Nietzsche"
+  - id: 52263
+    title: "Twilight of the Idols - The Antichrist"
+    author: "Friedrich Nietzsche"
+  - id: 52319
+    title: "The Genealogy of Morals"
+    author: "Friedrich Nietzsche"
+  - id: 52881
+    title: "The Joyful Wisdom"
+    author: "Friedrich Nietzsche"
+  - id: 52914
+    title: "The Will to Power, Books I and II"
+    author: "Friedrich Nietzsche"
+  - id: 52915
+    title: "The Will to Power, Books III and IV"
+    author: "Friedrich Nietzsche"
   - id: 56463
     title: "Bacon's Essays and Wisdom of the Ancients"
     author: "Francis Bacon"
@@ -1188,6 +1254,28 @@ genres:
     - 55623
     - 55731
     - 58169
+    - 5652
+    - 18188
+    - 18267
+    - 19322
+    - 25012
+    - 28146
+    - 37841
+    - 38145
+    - 38226
+    - 39955
+    - 51356
+    - 51548
+    - 51710
+    - 51935
+    - 52124
+    - 52166
+    - 52190
+    - 52263
+    - 52319
+    - 52881
+    - 52914
+    - 52915
   literature:
     - 11
     - 12
