@@ -303,6 +303,9 @@ books:
   - id: 2085
     title: "Cyropaedia: The Education of Cyrus"
     author: "Xenophon"
+  - id: 2131
+    title: "An Account of Egypt"
+    author: "Herodotus"
   - id: 2147
     title: "The Works of Edgar Allan Poe — Volume 1"
     author: "Edgar Allan Poe"
@@ -757,6 +760,9 @@ books:
   - id: 56463
     title: "Bacon's Essays and Wisdom of the Ancients"
     author: "Francis Bacon"
+  - id: 56842
+    title: "Herodoti Historiarum Libri IX"
+    author: "Herodotus"
   - id: 57493
     title: "The Natural History of Pliny, Volume 1 (of 6)"
     author: "Pliny the Elder"
@@ -1276,6 +1282,9 @@ books:
   - id: 70652
     title: "At the mountains of madness"
     author: "H. P. Lovecraft"
+  - id: 70850
+    title: "Ptolemy's Tetrabiblos"
+    author: "Ptolemy"
   - id: 71292
     title: "The calculating engine"
     author: "Charles Babbage"
@@ -1340,6 +1349,9 @@ books:
   - id: 78851
     title: "Plutarch's Essays and Miscellanies, Vol. 3 (of 5)"
     author: "Plutarch"
+  - id: 78980
+    title: "Stories of the Persian wars"
+    author: "Herodotus"
   - id: 79398
     title: "The works of Plato, Volume 2 of 6"
     author: "Plato"
@@ -1644,6 +1656,10 @@ genres:
     - 78851
     - 79588
     - 65404
+    - 2131
+    - 56842
+    - 70850
+    - 78980
   literature:
     - 11
     - 12
