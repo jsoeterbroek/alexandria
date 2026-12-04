@@ -26,6 +26,7 @@ from libzim.search import Query, Searcher
 
 from alexandria.archaic import modernize_soup, modernize_text
 from alexandria.archive import open_archive
+from alexandria.canada import CanadaSession, book_path
 from alexandria.classification import category_for, category_from_tags
 from alexandria.cli import main
 from alexandria.collections import COLLECTIONS
@@ -1133,6 +1134,23 @@ PGA_CATALOG_HTML = b"""<html><body>
 <li>The Time Machine (1895)--<a href="/ebooks/0900001h.html">HTML</a></li>
 </ul>
 </body></html>"""
+
+
+class CanadaSessionTest(unittest.TestCase):
+    """Canada book records map to an authenticated PDF endpoint."""
+
+    def test_wplbn_id_maps_to_file_endpoint(self) -> None:
+        session = CanadaSession(Path("/tmp"))
+        self.assertEqual(
+            session.download_url("https://gutenberg.ca/eBooks/WPLBN0024042083"),
+            "https://gutenberg.ca/api/books/24042083/file?download=true",
+        )
+
+    def test_login_link_yields_book_path(self) -> None:
+        self.assertEqual(
+            book_path("/login?returnTo=%2FeBooks%2FWPLBN0024042083"),
+            "/eBooks/WPLBN0024042083",
+        )
 
 
 class FallbackCatalogTest(unittest.TestCase):

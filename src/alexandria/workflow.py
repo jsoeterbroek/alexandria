@@ -8,11 +8,12 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .archive import open_archive
+from .canada import CanadaError, CanadaSession
 from .collections import COLLECTIONS
 from .config import BookSpec, Config
 from .document import COVER_PATH, INDEX_PATH, ParsedBook, parse_book
 from .fallback import FallbackFinder, FallbackUnavailable
-from .formats import text_to_html
+from .formats import pdf_to_html, text_to_html
 from .gutenberg import (
     COVER_FALLBACK_URL,
     COVER_URL,
@@ -143,6 +144,7 @@ class Workflow:
         self.only_genres = only_genres
         self.online: bool | None = None
         self.finder: FallbackFinder | None = None
+        self.canada: CanadaSession | None = None
         self._fallback_announced = False
 
     def run(self) -> tuple[list[BookReport], list[tuple[str, str]], list[str]]:
@@ -267,24 +269,32 @@ class Workflow:
                 with_cover=False,
             )
 
+        if self.canada is None:
+            self.canada = CanadaSession(self.config.cache)
         if self.finder is None:
-            self.finder = FallbackFinder(self.fetcher)
+            self.finder = FallbackFinder(self.fetcher, self.canada)
         edition = self.finder.find(spec)
         if edition is None:
             raise FallbackUnavailable("not available on Project Gutenberg Australia or Canada")
         if not edition.downloadable:
-            raise FallbackUnavailable(
-                f"available on {edition.site} ({edition.url}), but downloads require a World Public Library login"
-            )
+            reason = self.canada.reason or "no Canada session cookie"
+            raise FallbackUnavailable(f"available on {edition.site} ({edition.url}), but {reason}")
 
         self.log(f"[{spec.book_id}] downloading from {edition.site}: {edition.url}")
-        suffix = "txt" if edition.text else "html"
         try:
-            path = self.fetcher.fetch_file(edition.url, Path("fallback") / f"pga-{spec.book_id}.{suffix}")
-            payload = path.read_text(encoding="utf-8", errors="replace")
+            if edition.format == "pdf":
+                download_url = self.canada.download_url(edition.url)
+                path = self.canada.fetch_file(download_url, Path("fallback") / f"pgc-{spec.book_id}.pdf")
+                document = pdf_to_html(path, spec.title or spec.book_id)
+            else:
+                suffix = "txt" if edition.format == "text" else "html"
+                path = self.fetcher.fetch_file(edition.url, Path("fallback") / f"pga-{spec.book_id}.{suffix}")
+                payload = path.read_text(encoding="utf-8", errors="replace")
+                document = text_to_html(payload, spec.title or spec.book_id) if edition.format == "text" else payload
+        except (CanadaError, OSError) as exc:
+            raise FallbackUnavailable(f"could not download from {edition.site}: {exc}") from exc
         except Exception as exc:  # noqa: BLE001 - a fallback source must not fail the run
             raise FallbackUnavailable(f"could not download from {edition.site}: {exc}") from exc
-        document = text_to_html(payload, spec.title or spec.book_id) if edition.text else payload
         meta = _local_meta(spec, edition.url)
         try:
             return self._render(spec, meta, document, edition.url, with_cover=False)

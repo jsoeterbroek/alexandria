@@ -2,9 +2,8 @@
 
 Project Gutenberg Australia serves the same public-domain texts with its own
 filenames, so an ebook cannot be located by its gutenberg.org id.  Instead the
-catalog is searched by title and author.  Project Gutenberg Canada still has a
-browsable catalog, but every download now redirects to a World Public Library
-login, so Canada can only report availability.
+catalog is searched by title and author.  Project Gutenberg Canada is searched
+the same way; its PDFs need an authenticated session cookie.
 """
 
 from __future__ import annotations
@@ -17,6 +16,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+from .canada import CanadaSession, book_path
 from .config import BookSpec
 from .net import Fetcher
 
@@ -77,7 +77,7 @@ class FallbackEdition:
     url: str
     site: str
     downloadable: bool = True
-    text: bool = False
+    format: str = "html"
 
 
 def _squash(text: str) -> str:
@@ -202,7 +202,11 @@ def _pick(rows: list[tuple[str, str, str, bool]], spec: BookSpec) -> FallbackEdi
     if not candidates:
         return None
     _, _, url, _, is_text = max(candidates, key=lambda item: (item[0], -item[1]))
-    return FallbackEdition(url=url, site="Project Gutenberg Australia", text=is_text)
+    return FallbackEdition(
+        url=url,
+        site="Project Gutenberg Australia",
+        format="text" if is_text else "html",
+    )
 
 
 class PgaCatalog:
@@ -248,12 +252,13 @@ def parse_pgc_authors(payload: bytes) -> list[tuple[str, str]]:
 
 
 class PgcCatalog:
-    """Availability check for Project Gutenberg Canada (downloads are gated)."""
+    """Project Gutenberg Canada catalog and authenticated PDF lookup."""
 
-    def __init__(self, fetcher: Fetcher) -> None:
+    def __init__(self, fetcher: Fetcher, canada: CanadaSession) -> None:
         self.fetcher = fetcher
+        self.canada = canada
         self._letters: dict[str, list[tuple[str, str]]] = {}
-        self._pages: dict[str, str] = {}
+        self._works: dict[str, list[tuple[str, str]]] = {}
 
     def _authors(self, letter: str) -> list[tuple[str, str]]:
         if letter not in self._letters:
@@ -267,17 +272,27 @@ class PgcCatalog:
                 self._letters[letter] = []
         return self._letters[letter]
 
-    def _author_page(self, url: str) -> str:
-        if url not in self._pages:
+    def _author_works(self, url: str) -> list[tuple[str, str]]:
+        if url not in self._works:
+            works: list[tuple[str, str]] = []
             try:
                 path = self.fetcher.fetch_file(
                     url,
                     Path("fallback") / f"pgc-author-{hashlib.sha1(url.encode()).hexdigest()[:12]}.html",
                 )
-                self._pages[url] = _squash(BeautifulSoup(path.read_bytes(), "html.parser").get_text(" ", strip=True))
+                soup = BeautifulSoup(path.read_bytes(), "html.parser")
+                for heading in soup.find_all("h3"):
+                    anchor = heading.find("a", href=True)
+                    if anchor is None:
+                        continue
+                    target = book_path(str(anchor["href"]))
+                    if "/eBooks/" not in target:
+                        continue
+                    works.append((_squash(anchor.get_text(" ", strip=True)), urljoin(PGC_BASE, target)))
             except Exception:  # noqa: BLE001 - Canada is optional
-                self._pages[url] = ""
-        return self._pages[url]
+                works = []
+            self._works[url] = works
+        return self._works[url]
 
     def find(self, spec: BookSpec) -> FallbackEdition | None:
         if not spec.title or not spec.author:
@@ -288,23 +303,29 @@ class PgcCatalog:
         matches: list[tuple[str, str]] = []
         for letter in letters:
             matches.extend((name, url) for name, url in self._authors(letter) if _author_matches(spec.author, name))
+        candidates: list[tuple[int, str]] = []
         for _, url in list(dict.fromkeys(matches))[:2]:
-            page = self._author_page(url)
-            if any(variant in _normalize(page) for variant in _title_variants(spec.title)):
-                return FallbackEdition(
-                    url=url,
-                    site="Project Gutenberg Canada",
-                    downloadable=False,
-                )
-        return None
+            for title, book_url in self._author_works(url):
+                score = _title_match(title, spec.title)
+                if score:
+                    candidates.append((score, book_url))
+        if not candidates:
+            return None
+        _, book_url = max(candidates)
+        return FallbackEdition(
+            url=book_url,
+            site="Project Gutenberg Canada",
+            downloadable=self.canada.ensure(),
+            format="pdf",
+        )
 
 
 class FallbackFinder:
     """Shared catalog indexes for one workflow run."""
 
-    def __init__(self, fetcher: Fetcher) -> None:
+    def __init__(self, fetcher: Fetcher, canada: CanadaSession) -> None:
         self.pga = PgaCatalog(fetcher)
-        self.pgc = PgcCatalog(fetcher)
+        self.pgc = PgcCatalog(fetcher, canada)
 
     def find(self, spec: BookSpec) -> FallbackEdition | None:
         """Find ``spec`` on Project Gutenberg Australia, then Canada."""

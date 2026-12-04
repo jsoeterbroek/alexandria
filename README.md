@@ -183,9 +183,13 @@ CLI flags: `-o/--output`, `-c/--cache`, `--refresh` (ignore the cache),
 Alexandria probes the site before its first download. If gutenberg.org is down
 or serving its maintenance page, it prints one notice and looks each title up
 in the Project Gutenberg Australia and Canada catalogs. Books found in Australia
-are downloaded from there (with metadata taken from the descriptor). Canada's
-catalog is checked too, but its downloads currently require a World Public
-Library login, so a Canada-only book is reported and skipped rather than failed.
+are downloaded from there (with metadata taken from the descriptor). Canada
+serves scanned PDFs; those downloads need a World Public Library session cookie
+(`npl.session`). Export it to `cache/gutenberg-ca-cookies.txt` (Netscape cookie
+format) or point `GUTENBERG_CA_COOKIES` at the file. `GUTENBERG_CA_USERNAME`,
+`GUTENBERG_CA_PASSWORD`, and `GUTENBERG_CA_CAPTCHA` can log in programmatically,
+but the site's reCAPTCHA normally requires a browser. A Canada-only book without
+a session is reported and skipped rather than failed.
 
 ### Incremental builds
 
