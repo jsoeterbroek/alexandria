@@ -264,9 +264,6 @@ books:
   - id: 1998
     title: "Thus Spake Zarathustra: A Book for All and None"  # top-100 #65
     author: "Friedrich Nietzsche"
-  - id: 2000
-    title: "Don Quijote"  # top-100 #95
-    author: "Miguel de Cervantes"
   - id: 2040
     title: "Confessions of an English Opium-Eater"
     author: "Thomas De Quincey"
@@ -454,6 +451,45 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 18569
+    title: "Voltaire's Philosophical Dictionary"
+    author: "Voltaire"
+  - id: 18972
+    title: "Zadig"
+    author: "Voltaire"
+  - id: 30123
+    title: "Romans -- Volume 3: Micromegas"
+    author: "Voltaire"
+  - id: 35621
+    title: "A Philosophical Dictionary, Volume 1 (of 10)"
+    author: "Voltaire"
+  - id: 35622
+    title: "A Philosophical Dictionary, Volume 2 (of 10)"
+    author: "Voltaire"
+  - id: 35623
+    title: "A Philosophical Dictionary, Volume 3 (of 10)"
+    author: "Voltaire"
+  - id: 35624
+    title: "A Philosophical Dictionary, Volume 4 (of 10)"
+    author: "Voltaire"
+  - id: 35625
+    title: "A Philosophical Dictionary, Volume 5 (of 10)"
+    author: "Voltaire"
+  - id: 35626
+    title: "A Philosophical Dictionary, Volume 6 (of 10)"
+    author: "Voltaire"
+  - id: 35627
+    title: "A Philosophical Dictionary, Volume 7 (of 10)"
+    author: "Voltaire"
+  - id: 35628
+    title: "A Philosophical Dictionary, Volume 8 (of 10)"
+    author: "Voltaire"
+  - id: 35629
+    title: "A Philosophical Dictionary, Volume 9 (of 10)"
+    author: "Voltaire"
+  - id: 35630
+    title: "A Philosophical Dictionary, Volume 10 (of 10)"
+    author: "Voltaire"
   - id: 56463
     title: "Bacon's Essays and Wisdom of the Ancients"
     author: "Francis Bacon"
@@ -475,9 +511,6 @@ books:
   - id: 61113
     title: "The Natural History of Pliny, Volume 4 (of 6)"
     author: "Pliny the Elder"
-  - id: 61531
-    title: "Muutamia mietteitä kasvatuksesta"
-    author: "John Locke"
   - id: 62704
     title: "The Natural History of Pliny, Volume 6 (of 6)"
     author: "Pliny the Elder"
@@ -558,9 +591,6 @@ books:
   - id: 13316
     title: "The Theological Tractates and The Consolation of Philosophy"
     author: "Boethius"
-  - id: 13846
-    title: "Discours de la methode"
-    author: "René Descartes"
   - id: 14033
     title: "Plutarch's Lives, Volume 1 (of 4)"
     author: "Plutarch"
@@ -579,9 +609,6 @@ books:
   - id: 14986
     title: "Experimental Researches in Electricity, Volume 1"  # rebuild list
     author: "Michael Faraday"
-  - id: 15085
-    title: "Metodin esitys"
-    author: "René Descartes"
   - id: 15474
     title: "The Mahabharata - Volume 1"
     author: "Kisari Mohan Ganguli"
@@ -594,9 +621,6 @@ books:
   - id: 15477
     title: "The Mahabharata - Volume 4"
     author: "Kisari Mohan Ganguli"
-  - id: 15497
-    title: "Ethica"
-    author: "Benedictus de Spinoza"
   - id: 16328
     title: "Beowulf: An Anglo-Saxon Epic Poem"  # top-100 #43
     author: "Anonymous"
@@ -684,19 +708,10 @@ books:
   - id: 25830
     title: "Discourse of a Method for the Well Guiding of Reason"
     author: "René Descartes"
-  - id: 26179
-    title: "Filosofiset mietelmät"
-    author: "Francis Bacon"
-  - id: 26400
-    title: "La geometrie"
-    author: "René Descartes"
   - id: 26471
     title: "Spoon River Anthology"  # top-100 #71
     author: "Edgar Lee Masters"
     build: false
-  - id: 27532
-    title: "Betrachtungen über die Grundlagen der Philosophie"
-    author: "René Descartes"
   - id: 27673
     title: "Oedipus King of Thebes"
     author: "Sophocles"
@@ -843,9 +858,6 @@ books:
     title: "Harrods for Everything"  # top-100 #64
     author: "Harrods Ltd."
     build: false
-  - id: 62383
-    title: "A Biblia Sagrada, Contendo o Velho e o Novo Testamento"  # top-100 #87
-    author: "Various"
     build: false
   - id: 63532
     title: "Within a Budding Grove"
@@ -853,6 +865,9 @@ books:
   - id: 64317
     title: "The Great Gatsby"  # top-100 #16
     author: "F. Scott Fitzgerald"
+  - id: 64858
+    title: "Toleration and other essays"
+    author: "Voltaire"
   - id: 65061
     title: "The Boston Cooking-School Cook Book"  # rebuild list
     author: "Fannie Merritt Farmer"
@@ -867,9 +882,6 @@ books:
   - id: 67138
     title: "The Sun Also Rises"
     author: "Ernest Hemingway"
-  - id: 67320
-    title: "Les confessions de saint Augustin, évêque d'Hippone"
-    author: "Saint Augustin"
   - id: 67979
     title: "The Blue Castle: a novel"  # top-100 #29
     author: "L. M. Montgomery"
@@ -956,7 +968,6 @@ genres:
     - 1497
     - 1513
     - 1727
-    - 2000
     - 2085
     - 2199
     - 2383
@@ -1031,7 +1042,6 @@ genres:
     - 60230
     - 60688
     - 61113
-    - 61531
     - 62704
     - 10907
     - 12582
@@ -1048,22 +1058,16 @@ genres:
     - 42083
     - 45304
     - 45305
-    - 67320
     - 77585
     - 59
     - 4391
-    - 13846
-    - 15085
     - 19796
     - 23306
     - 25830
-    - 26400
-    - 27532
     - 70091
     - 575
     - 3290
     - 5500
-    - 26179
     - 46964
     - 56463
     - 919
@@ -1077,8 +1081,21 @@ genres:
     - 992
     - 1016
     - 3800
-    - 15497
     - 31205
+    - 18569
+    - 18972
+    - 30123
+    - 35621
+    - 35622
+    - 35623
+    - 35624
+    - 35625
+    - 35626
+    - 35627
+    - 35628
+    - 35629
+    - 35630
+    - 64858
   literature:
     - 11
     - 12
