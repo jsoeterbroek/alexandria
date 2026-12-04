@@ -904,6 +904,9 @@ books:
   - id: 28233
     title: "Philosophiae Naturalis Principia Mathematica"
     author: "Isaac Newton"
+  - id: 29510
+    title: "An Essay on the Beautiful"
+    author: "Plotinus"
   - id: 29728
     title: "Cookery and Dining in Imperial Rome"
     author: "Apicius"
@@ -988,6 +991,18 @@ books:
   - id: 42602
     title: "The Steam Engine Explained and Illustrated"  # rebuild list
     author: "Dionysius Lardner"
+  - id: 42930
+    title: "Plotinos: Complete Works, v. 1"
+    author: "Plotinus"
+  - id: 42931
+    title: "Plotinos: Complete Works, v. 2"
+    author: "Plotinus"
+  - id: 42932
+    title: "Plotinos: Complete Works, v. 3"
+    author: "Plotinus"
+  - id: 42933
+    title: "Plotinos: Complete Works, v. 4"
+    author: "Plotinus"
   - id: 43383
     title: "Galen: On the Natural Faculties"
     author: "Galen"
@@ -1412,6 +1427,11 @@ genres:
     - 6763
     - 26095
     - 59058
+    - 29510
+    - 42930
+    - 42931
+    - 42932
+    - 42933
   literature:
     - 11
     - 12
