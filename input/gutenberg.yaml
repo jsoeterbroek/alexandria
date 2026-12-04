@@ -249,9 +249,30 @@ books:
   - id: 1661
     title: "The Adventures of Sherlock Holmes"  # top-100 #5
     author: "Arthur Conan Doyle"
+  - id: 1682
+    title: "Menexenus"
+    author: "Plato"
+  - id: 1687
+    title: "Parmenides"
+    author: "Plato"
+  - id: 1726
+    title: "Theaetetus"
+    author: "Plato"
   - id: 1727
     title: "The Odyssey"  # top-100 #30
     author: "Homer"
+  - id: 1735
+    title: "Sophist"
+    author: "Plato"
+  - id: 1738
+    title: "Statesman"
+    author: "Plato"
+  - id: 1744
+    title: "Philebus"
+    author: "Plato"
+  - id: 1750
+    title: "Laws"
+    author: "Plato"
   - id: 1754
     title: "The sea-gull"
     author: "Anton Chekhov"
@@ -577,6 +598,12 @@ books:
   - id: 50966
     title: "On the Fourfold Root of the Principle of Sufficient Reason and On the Will in Nature"
     author: "Arthur Schopenhauer"
+  - id: 51139
+    title: "Platonis Apologia Socratis"
+    author: "Plato"
+  - id: 51220
+    title: "Crito"
+    author: "Plato"
   - id: 51356
     title: "The Birth of Tragedy"
     author: "Friedrich Nietzsche"
@@ -723,6 +750,9 @@ books:
   - id: 13316
     title: "The Theological Tractates and The Consolation of Philosophy"
     author: "Boethius"
+  - id: 13726
+    title: "Apology, Crito, and Phaedo of Socrates"
+    author: "Plato"
   - id: 14033
     title: "Plutarch's Lives, Volume 1 (of 4)"
     author: "Plutarch"
@@ -1013,6 +1043,9 @@ books:
   - id: 55108
     title: "The Logic of Hegel"
     author: "Georg Wilhelm Friedrich Hegel"
+  - id: 55201
+    title: "The Republic of Plato"
+    author: "Plato"
   - id: 55334
     title: "The Philosophy of Fine Art, Vol. 1 of 4"
     author: "Georg Wilhelm Friedrich Hegel"
@@ -1103,6 +1136,9 @@ books:
   - id: 75756
     title: "Steppenwolf"
     author: "Herman Hesse"
+  - id: 76464
+    title: "The dialogues of Plato in five volumes, Vol. 2 (of 5)"
+    author: "Plato"
   - id: 76639
     title: "Eloisa"
     author: "Jean-Jacques Rousseau"
@@ -1112,6 +1148,12 @@ books:
   - id: 77585
     title: "Confessions of St. Augustine"
     author: "Augustine of Hippo"
+  - id: 78618
+    title: "The works of Plato, Volume 1 of 6"
+    author: "Plato"
+  - id: 79398
+    title: "The works of Plato, Volume 2 of 6"
+    author: "Plato"
   - id: 79877
     title: "Seven pillars of wisdom"
     author: "T. E. Lawrence"
@@ -1332,6 +1374,20 @@ genres:
     - 44929
     - 50966
     - 60333
+    - 1682
+    - 1687
+    - 1726
+    - 1735
+    - 1738
+    - 1744
+    - 1750
+    - 13726
+    - 51139
+    - 51220
+    - 55201
+    - 76464
+    - 78618
+    - 79398
   literature:
     - 11
     - 12
