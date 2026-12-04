@@ -835,6 +835,9 @@ books:
     title: "Second Treatise of Government"  # top-100 #62
     author: "John Locke"
     build: false
+  - id: 7825
+    title: "Geometrical Solutions Derived from Mechanics"
+    author: "Archimedes"
   - id: 7849
     title: "The Trial"
     author: "Franz Kafka"
@@ -1660,6 +1663,7 @@ genres:
     - 56842
     - 70850
     - 78980
+    - 7825
   literature:
     - 11
     - 12
