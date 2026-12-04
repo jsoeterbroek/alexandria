@@ -493,6 +493,9 @@ books:
   - id: 5427
     title: "Emile"
     author: "Jean-Jacques Rousseau"
+  - id: 5432
+    title: "The Odes and Carmen Saeculare of Horace"
+    author: "Horace"
   - id: 5500
     title: "The Advancement of Learning"
     author: "Francis Bacon"
@@ -553,6 +556,9 @@ books:
   - id: 11945
     title: "Essays of Schopenhauer"
     author: "Arthur Schopenhauer"
+  - id: 14020
+    title: "The Works of Horace"
+    author: "Horace"
   - id: 14945
     title: "Cato Maior de Senectute"
     author: "Marcus Tullius Cicero"
@@ -670,6 +676,9 @@ books:
   - id: 46058
     title: "Two Tragedies of Seneca"
     author: "Seneca"
+  - id: 46938
+    title: "The Works of Horace, with English Notes"
+    author: "Horace"
   - id: 47001
     title: "De Officiis"
     author: "Marcus Tullius Cicero"
@@ -1580,6 +1589,9 @@ genres:
     - 47676
     - 47677
     - 47678
+    - 5432
+    - 14020
+    - 46938
   literature:
     - 11
     - 12
