@@ -61,6 +61,9 @@ books:
   - id: 55
     title: "The Wonderful Wizard of Oz"  # top-100 #38
     author: "L. Frank Baum"
+  - id: 59
+    title: "A Discourse on Method"
+    author: "René Descartes"
   - id: 61
     title: "The Communist Manifesto"
     author: "Karl Marx and Friedrich Engels"
@@ -145,6 +148,9 @@ books:
   - id: 521
     title: "The Life and Adventures of Robinson Crusoe"  # rebuild list
     author: "Daniel Defoe"
+  - id: 575
+    title: "Essays of Francis Bacon"
+    author: "Francis Bacon"
   - id: 657
     title: "The Anglo-Saxon Chronicle"
     author: "J. Ingram, J. A. Giles"
@@ -166,9 +172,39 @@ books:
   - id: 910
     title: "White Fang"
     author: "Jack London"
+  - id: 919
+    title: "The Ethics, Part 1"
+    author: "Benedict de Spinoza"
+  - id: 920
+    title: "The Ethics, Part 2"
+    author: "Benedict de Spinoza"
+  - id: 948
+    title: "The Ethics, Part 3"
+    author: "Benedict de Spinoza"
+  - id: 971
+    title: "The Ethics, Part 4"
+    author: "Benedict de Spinoza"
+  - id: 975
+    title: "The Ethics, Part 5"
+    author: "Benedict de Spinoza"
+  - id: 989
+    title: "A Theological-Political Treatise, Part 1"
+    author: "Benedict de Spinoza"
+  - id: 990
+    title: "A Theological-Political Treatise, Part 2"
+    author: "Benedict de Spinoza"
+  - id: 991
+    title: "A Theological-Political Treatise, Part 3"
+    author: "Benedict de Spinoza"
+  - id: 992
+    title: "A Theological-Political Treatise, Part 4"
+    author: "Benedict de Spinoza"
   - id: 996
     title: "Don Quixote"  # top-100 #89
     author: "Miguel de Cervantes"
+  - id: 1016
+    title: "On the Improvement of the Understanding"
+    author: "Baruch Spinoza"
   - id: 1080
     title: "A Modest Proposal"  # top-100 #31
     author: "Jonathan Swift"
@@ -234,6 +270,9 @@ books:
   - id: 2040
     title: "Confessions of an English Opium-Eater"
     author: "Thomas De Quincey"
+  - id: 2085
+    title: "Cyropaedia: The Education of Cyrus"
+    author: "Xenophon"
   - id: 2147
     title: "The Works of Edgar Allan Poe — Volume 1"
     author: "Edgar Allan Poe"
@@ -324,6 +363,9 @@ books:
     title: "Leviathan"  # top-100 #33
     author: "Thomas Hobbes"
     build: false
+  - id: 3290
+    title: "Valerius Terminus: of the Interpretation of Nature"
+    author: "Francis Bacon"
   - id: 3296
     title: "The Confessions of St. Augustine"  # top-100 #58
     author: "Augustine of Hippo"
@@ -377,6 +419,9 @@ books:
   - id: 3726
     title: "The Decameron, Volume I"  # rebuild list
     author: "Giovanni Boccaccio"
+  - id: 3800
+    title: "The Ethics"
+    author: "Benedict de Spinoza"
   - id: 4085
     title: "The Adventures of Roderick Random"  # top-100 #52
     author: "Tobias Smollett"
@@ -390,6 +435,9 @@ books:
   - id: 4363
     title: "Beyond Good and Evil"  # top-100 #68
     author: "Friedrich Nietzsche"
+  - id: 4391
+    title: "Selections From The Principles of Philosophy"
+    author: "René Descartes"
   - id: 5197
     title: "My Life — Volume 1"  # top-100 #49
     author: "Richard Wagner"
@@ -397,12 +445,18 @@ books:
   - id: 5200
     title: "Metamorphosis"  # top-100 #19
     author: "Franz Kafka"
+  - id: 5500
+    title: "The Advancement of Learning"
+    author: "Francis Bacon"
   - id: 5658
     title: "Lord Jim"
     author: "Joseph Conrad"
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 56463
+    title: "Bacon's Essays and Wisdom of the Ancients"
+    author: "Francis Bacon"
   - id: 57493
     title: "The Natural History of Pliny, Volume 1 (of 6)"
     author: "Pliny the Elder"
@@ -421,6 +475,9 @@ books:
   - id: 61113
     title: "The Natural History of Pliny, Volume 4 (of 6)"
     author: "Pliny the Elder"
+  - id: 61531
+    title: "Muutamia mietteitä kasvatuksesta"
+    author: "John Locke"
   - id: 62704
     title: "The Natural History of Pliny, Volume 6 (of 6)"
     author: "Pliny the Elder"
@@ -470,6 +527,12 @@ books:
     title: "Carmilla"  # top-100 #94
     author: "Sheridan Le Fanu"
     build: false
+  - id: 10615
+    title: "An Essay Concerning Humane Understanding, Volume 1"
+    author: "John Locke"
+  - id: 10616
+    title: "An Essay Concerning Humane Understanding, Volume 2"
+    author: "John Locke"
   - id: 10657
     title: "De Bello Gallico"
     author: "Julius Caesar"
@@ -495,6 +558,9 @@ books:
   - id: 13316
     title: "The Theological Tractates and The Consolation of Philosophy"
     author: "Boethius"
+  - id: 13846
+    title: "Discours de la methode"
+    author: "René Descartes"
   - id: 14033
     title: "Plutarch's Lives, Volume 1 (of 4)"
     author: "Plutarch"
@@ -513,6 +579,9 @@ books:
   - id: 14986
     title: "Experimental Researches in Electricity, Volume 1"  # rebuild list
     author: "Michael Faraday"
+  - id: 15085
+    title: "Metodin esitys"
+    author: "René Descartes"
   - id: 15474
     title: "The Mahabharata - Volume 1"
     author: "Kisari Mohan Ganguli"
@@ -525,6 +594,9 @@ books:
   - id: 15477
     title: "The Mahabharata - Volume 4"
     author: "Kisari Mohan Ganguli"
+  - id: 15497
+    title: "Ethica"
+    author: "Benedictus de Spinoza"
   - id: 16328
     title: "Beowulf: An Anglo-Saxon Epic Poem"  # top-100 #43
     author: "Anonymous"
@@ -562,6 +634,9 @@ books:
   - id: 19725
     title: "The History of Rome, Books 01 to 08"
     author: "Livy"
+  - id: 19796
+    title: "Discourse on the Method of Rightly Conducting One's Reason and of Seeking Truth in the Sciences"
+    author: "René Descartes"
   - id: 19942
     title: "Candide"  # rebuild list
     author: "Voltaire"
@@ -593,6 +668,9 @@ books:
   - id: 22295
     title: "On Prayer and The Contemplative Life"
     author: "Thomas Aquinas"
+  - id: 23306
+    title: "Meditationes de prima philosophia"
+    author: "René Descartes"
   - id: 24076
     title: "Vegetable Dyes"  # rebuild list
     author: "Ethel Mairet"
@@ -603,10 +681,22 @@ books:
   - id: 25717
     title: "The History of the Decline and Fall of the Roman Empire"
     author: "Edward Gibbon"
+  - id: 25830
+    title: "Discourse of a Method for the Well Guiding of Reason"
+    author: "René Descartes"
+  - id: 26179
+    title: "Filosofiset mietelmät"
+    author: "Francis Bacon"
+  - id: 26400
+    title: "La geometrie"
+    author: "René Descartes"
   - id: 26471
     title: "Spoon River Anthology"  # top-100 #71
     author: "Edgar Lee Masters"
     build: false
+  - id: 27532
+    title: "Betrachtungen über die Grundlagen der Philosophie"
+    author: "René Descartes"
   - id: 27673
     title: "Oedipus King of Thebes"
     author: "Sophocles"
@@ -636,6 +726,9 @@ books:
     title: "Commentaries on the Laws of England, Book the First"  # rebuild list
     author: "William Blackstone"
     build: false
+  - id: 31205
+    title: "The Philosophy of Spinoza"
+    author: "Baruch de Spinoza"
   - id: 31469
     title: "The Shunned House"
     author: "H. P. Lovecraft"
@@ -725,6 +818,9 @@ books:
   - id: 45988
     title: "Novum Organum"  # rebuild list
     author: "Francis Bacon"
+  - id: 46964
+    title: "Of Gardens"
+    author: "Francis Bacon"
   - id: 47836
     title: "The Matron's Manual of Midwifery"  # rebuild list
     author: "Frederick Hollick"
@@ -781,6 +877,9 @@ books:
   - id: 68282
     title: "The call of Cthulhu"
     author: "H. P. Lovecraft"
+  - id: 70091
+    title: "Six metaphysical meditations"
+    author: "René Descartes"
   - id: 70652
     title: "At the mountains of madness"
     author: "H. P. Lovecraft"
@@ -858,6 +957,7 @@ genres:
     - 1513
     - 1727
     - 2000
+    - 2085
     - 2199
     - 2383
     - 2456
@@ -882,6 +982,8 @@ genres:
     - 7142
     - 8438
     - 8800
+    - 10615
+    - 10616
     - 10657
     - 10661
     - 12916
@@ -929,6 +1031,7 @@ genres:
     - 60230
     - 60688
     - 61113
+    - 61531
     - 62704
     - 10907
     - 12582
@@ -947,6 +1050,35 @@ genres:
     - 45305
     - 67320
     - 77585
+    - 59
+    - 4391
+    - 13846
+    - 15085
+    - 19796
+    - 23306
+    - 25830
+    - 26400
+    - 27532
+    - 70091
+    - 575
+    - 3290
+    - 5500
+    - 26179
+    - 46964
+    - 56463
+    - 919
+    - 920
+    - 948
+    - 971
+    - 975
+    - 989
+    - 990
+    - 991
+    - 992
+    - 1016
+    - 3800
+    - 15497
+    - 31205
   literature:
     - 11
     - 12
