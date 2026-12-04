@@ -812,6 +812,16 @@ books:
   - id: 79877
     title: "Seven pillars of wisdom"
     author: "T. E. Lawrence"
+  # Public domain in Canada/Australia but not the United States, so these use
+  # the vendored Project Gutenberg Australia editions instead of gutenberg.org.
+  - title: "Nineteen Eighty-Four"
+    author: "George Orwell"
+    html: input/gutenberg_canada/nineteen-eighty-four.html
+    genre: literature
+  - title: "Animal Farm"
+    author: "George Orwell"
+    html: input/gutenberg_canada/animal-farm.html
+    genre: literature
 
 # Genre split: every buildable book lands in exactly one of the three archive
 # shelves built by `make gutenberg`. `classical` is the broad canon: Greco-Roman
@@ -907,6 +917,15 @@ genres:
     - 12582
     - 19725
     - 44318
+    - 13316
+    - 14328
+    - 17611
+    - 17897
+    - 18590
+    - 18755
+    - 19950
+    - 22295
+    - 42083
   literature:
     - 11
     - 12

@@ -25,9 +25,6 @@ make gutenberg_list                 # books in the descriptor, with their shelf
 make other                          # convert missing scanned works (input/other.yaml)
 make other_all                      # rebuild every scanned work, overwriting existing ZIMs
 make other_list                     # list the scanned works in input/other.yaml
-make canada                         # convert missing Orwell works (input/gutenberg_canada.yaml)
-make canada_all                     # rebuild every Orwell work, overwriting existing ZIMs
-make canada_list                    # list the works in input/gutenberg_canada.yaml
 make only ID=11                     # (re)build one book
 make collection GENRE=classical     # rebuild every book on one shelf
 make library                        # rewrite the three genre library files
@@ -180,6 +177,15 @@ skip-if-already-built rule.
 CLI flags: `-o/--output`, `-c/--cache`, `--refresh` (ignore the cache),
 `--force` (rebuild existing ZIMs), `--only ID`, `--collection GENRE`,
 `--list`, `--library [XML]`, `--verify`, `--check-toc [--offline]`.
+
+### When gutenberg.org is unavailable
+
+Alexandria probes the site before its first download. If gutenberg.org is down
+or serving its maintenance page, it prints one notice and looks each title up
+in the Project Gutenberg Australia and Canada catalogs. Books found in Australia
+are downloaded from there (with metadata taken from the descriptor). Canada's
+catalog is checked too, but its downloads currently require a World Public
+Library login, so a Canada-only book is reported and skipped rather than failed.
 
 ### Incremental builds
 

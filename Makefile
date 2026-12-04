@@ -2,14 +2,13 @@
 UV ?= uv
 DESCRIPTOR ?= input/gutenberg.yaml
 OTHER ?= input/other.yaml
-CANADA ?= input/gutenberg_canada.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
 PDFFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync gutenberg gutenberg_all other other_all other_list canada canada_all canada_list gutenberg_list library verify check-toc pdfs pdfs_all test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -30,12 +29,6 @@ other: sync ## Convert missing scanned works (input/other.yaml)
 other_all: sync ## Rebuild every scanned work, overwriting existing ZIMs
 	$(UV) run alexandria $(OTHER) --force
 
-canada: sync ## Convert missing Orwell works (input/gutenberg_canada.yaml)
-	$(UV) run alexandria $(CANADA)
-
-canada_all: sync ## Rebuild every Orwell work, overwriting existing ZIMs
-	$(UV) run alexandria $(CANADA) --force
-
 only: sync ## (Re)build one book: make only ID=11
 	@test -n "$(ID)" || { echo "usage: make only ID=<gutenberg-id>" >&2; exit 2; }
 	$(UV) run alexandria $(DESCRIPTOR) --only $(ID)
@@ -49,9 +42,6 @@ gutenberg_list: sync ## List the books in the descriptor
 
 other_list: sync ## List the scanned works in input/other.yaml
 	$(UV) run alexandria $(OTHER) --list
-
-canada_list: sync ## List the works in input/gutenberg_canada.yaml
-	$(UV) run alexandria $(CANADA) --list
 
 library: sync ## (Re)write the three genre library files
 	$(UV) run alexandria $(DESCRIPTOR) --library

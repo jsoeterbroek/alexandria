@@ -1349,6 +1349,9 @@ def _is_gutenberg(meta: BookMeta) -> bool:
 def _source_label(meta: BookMeta) -> str:
     """Short label for the index page's Source row."""
     if _is_gutenberg(meta):
+        host = urlparse(meta.source_url).netloc.casefold()
+        if host and not host.endswith("gutenberg.org"):
+            return urlparse(meta.source_url).netloc
         return f"gutenberg.org/ebooks/{meta.book_id}"
     return Path(unquote(urlparse(meta.source_url).path)).name or "local document"
 

@@ -31,8 +31,9 @@ from alexandria.cli import main
 from alexandria.collections import COLLECTIONS
 from alexandria.config import BookSpec, Config, ConfigError, load_config
 from alexandria.document import MAX_ARTICLE_BYTES, ContentsBlock, ContentsEntry, parse_book
+from alexandria.fallback import FallbackEdition, _pick, parse_pga_catalog
 from alexandria.formats import tex_to_html, text_to_html
-from alexandria.gutenberg import GutenbergError, iso639_3, load_rdf
+from alexandria.gutenberg import GutenbergError, iso639_3, load_rdf, site_status
 from alexandria.library import LIBRARY_NAME, LIBRARY_VERSION, write_library
 from alexandria.models import BookMeta, Page
 from alexandria.toc import audit_archive, compare_with_online, entries_from_archive
@@ -1083,6 +1084,110 @@ class ImageCacheTest(unittest.TestCase):
             assert first is not None and second is not None
             self.assertNotEqual(first.url, second.url)
             self.assertEqual(first.zim_path, second.zim_path)
+
+
+class SiteStatusTest(unittest.TestCase):
+    """A maintenance page is served with HTTP 200, so the body must be checked."""
+
+    @staticmethod
+    def _response(body: bytes, status: int = 200):
+        response = mock.MagicMock()
+        response.status = status
+        response.read.return_value = body
+        response.__enter__.return_value = response
+        response.__exit__.return_value = False
+        return response
+
+    def test_maintenance_page_is_unavailable(self) -> None:
+        response = self._response(b"<title>Temporarily Down for Maintenance</title>")
+        with mock.patch("alexandria.gutenberg.urllib.request.urlopen", return_value=response):
+            available, reason = site_status()
+        self.assertFalse(available)
+        self.assertIn("maintenance", reason)
+
+    def test_connection_error_is_unavailable(self) -> None:
+        with mock.patch(
+            "alexandria.gutenberg.urllib.request.urlopen",
+            side_effect=OSError("network unreachable"),
+        ):
+            available, reason = site_status()
+        self.assertFalse(available)
+        self.assertIn("connection failed", reason)
+
+    def test_normal_page_is_available(self) -> None:
+        response = self._response(b"<title>Project Gutenberg</title>")
+        with mock.patch("alexandria.gutenberg.urllib.request.urlopen", return_value=response):
+            available, reason = site_status()
+        self.assertTrue(available)
+        self.assertEqual(reason, "")
+
+
+PGA_CATALOG_HTML = b"""<html><body>
+<p><b>Jane AUSTEN (1775-1817)</b></p>
+<ul>
+<li>Pride and Prejudice (1813)--<a href="/ebooks/m00008.html">HTML</a></li>
+<li>Persuasion--<a href="/ebooks/m00007.html">HTML</a></li>
+</ul>
+<p><b>H G WELLS (1866-1946)</b></p>
+<ul>
+<li>The Time Machine (1895)--<a href="/ebooks/0900001h.html">HTML</a></li>
+</ul>
+</body></html>"""
+
+
+class FallbackCatalogTest(unittest.TestCase):
+    """Australia's catalog is searched by title and author, not by ebook id."""
+
+    def test_title_with_year_matches(self) -> None:
+        spec = BookSpec(book_id="35", title="The Time Machine", author="H. G. Wells")
+        edition = _pick(parse_pga_catalog(PGA_CATALOG_HTML), spec)
+        self.assertEqual(edition.url, "https://gutenberg.net.au/ebooks/0900001h.html")
+        self.assertEqual(edition.site, "Project Gutenberg Australia")
+
+    def test_wrong_author_is_rejected(self) -> None:
+        spec = BookSpec(book_id="98", title="A Tale of Two Cities", author="Charles Dickens")
+        self.assertIsNone(_pick(parse_pga_catalog(PGA_CATALOG_HTML), spec))
+
+    def test_unknown_title_is_rejected(self) -> None:
+        spec = BookSpec(book_id="999", title="Missing Book", author="Jane Austen")
+        self.assertIsNone(_pick(parse_pga_catalog(PGA_CATALOG_HTML), spec))
+
+    def test_fallback_builds_when_site_is_down(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            document = root / "book.html"
+            document.write_text(MODERN_HTML, encoding="utf-8")
+            spec = BookSpec(book_id="999", title="Testable Tales", author="Doe, Jane")
+            config = Config(
+                books=(spec,),
+                output=root / "output",
+                cache=root / "cache",
+                source=root / "input.yaml",
+            )
+            config.output.mkdir()
+
+            class StubFetcher:
+                def fetch_file(self, _url: str, _cache_key: Path) -> Path:
+                    return document
+
+                def fetch_bytes(self, url: str, _cache_key: Path) -> bytes:
+                    raise FileNotFoundError(url)
+
+            class StubFinder:
+                def find(self, _book: BookSpec) -> FallbackEdition:
+                    return FallbackEdition(
+                        url="https://gutenberg.net.au/ebooks/0900001h.html",
+                        site="Project Gutenberg Australia",
+                    )
+
+            workflow = Workflow(config, log=lambda _message: None)
+            workflow.online = False
+            workflow.fetcher = StubFetcher()  # type: ignore[assignment]
+            workflow.finder = StubFinder()  # type: ignore[assignment]
+            report = workflow.convert(spec)
+
+            self.assertTrue(report.output.is_file())
+            self.assertEqual(report.book_id, "999")
 
 
 class WorkflowSkipTest(unittest.TestCase):

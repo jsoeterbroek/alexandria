@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pycountry
 
 from .models import BookMeta
-from .net import Fetcher
+from .net import USER_AGENT, Fetcher
 
 _RDF_NS = {
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -35,9 +37,34 @@ COVER_URL = "https://www.gutenberg.org/cache/epub/{id}/images/cover.jpg"
 # Ebooks whose images/cover.jpg is missing still publish a medium cover.
 COVER_FALLBACK_URL = "https://www.gutenberg.org/cache/epub/{id}/pg{id}.cover.medium.jpg"
 
+SITE_URL = "https://www.gutenberg.org/"
+SITE_MAINTENANCE_MARKER = "Temporarily Down for Maintenance"
+
 
 class GutenbergError(RuntimeError):
     """Raised when Gutenberg metadata or content is missing or unusable."""
+
+
+def site_status(timeout: float = 10.0) -> tuple[bool, str]:
+    """Return ``(available, reason)`` for gutenberg.org.
+
+    The site answers with HTTP 200 while showing its maintenance page, so a
+    successful response alone is not enough.
+    """
+    try:
+        request = urllib.request.Request(SITE_URL, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            status = response.status
+            body = response.read(200_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return False, f"HTTP {exc.code} {exc.reason}"
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return False, f"connection failed: {exc}"
+    if status >= 400:
+        return False, f"HTTP {status}"
+    if SITE_MAINTENANCE_MARKER.casefold() in body.casefold():
+        return False, "site is down for maintenance"
+    return True, ""
 
 
 def iso639_3(code: str) -> str:

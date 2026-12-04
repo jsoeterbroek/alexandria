@@ -11,7 +11,18 @@ from .archive import open_archive
 from .collections import COLLECTIONS
 from .config import BookSpec, Config
 from .document import COVER_PATH, INDEX_PATH, ParsedBook, parse_book
-from .gutenberg import COVER_FALLBACK_URL, COVER_URL, describe, fetch_html, fetch_metadata, iso639_3, language_label
+from .fallback import FallbackFinder, FallbackUnavailable
+from .formats import text_to_html
+from .gutenberg import (
+    COVER_FALLBACK_URL,
+    COVER_URL,
+    describe,
+    fetch_html,
+    fetch_metadata,
+    iso639_3,
+    language_label,
+    site_status,
+)
 from .library import LIBRARY_NAME, write_library
 from .models import Asset, BookMeta, Page
 from .net import Fetcher
@@ -49,14 +60,20 @@ def zim_filename(spec: BookSpec, title: str) -> str:
     return f"{spec.book_id}.zim"
 
 
-def _local_meta(spec: BookSpec) -> BookMeta:
+def _local_meta(spec: BookSpec, source_url: str | None = None) -> BookMeta:
     """Metadata for a document without a Project Gutenberg RDF record."""
     title = spec.title or spec.book_id
     creators = (spec.author,) if spec.author else ()
     language = spec.language or "en"
     code3 = iso639_3(language)
-    source = spec.pdf or spec.html
+    source = source_url or spec.pdf or spec.html
     byline = f" by {creators[0]}" if creators else ""
+    if isinstance(source, str):
+        resolved_url = source
+    elif source is not None:
+        resolved_url = source.resolve().as_uri()
+    else:
+        resolved_url = ""
     return BookMeta(
         book_id=spec.book_id,
         title=title,
@@ -69,7 +86,7 @@ def _local_meta(spec: BookSpec) -> BookMeta:
         issued="",
         rights="",
         description=f"{title}{byline}.",
-        source_url=source.resolve().as_uri() if source is not None else "",
+        source_url=resolved_url,
     )
 
 
@@ -124,6 +141,9 @@ class Workflow:
         self.log = log
         self.only_ids = only_ids
         self.only_genres = only_genres
+        self.online: bool | None = None
+        self.finder: FallbackFinder | None = None
+        self._fallback_announced = False
 
     def run(self) -> tuple[list[BookReport], list[tuple[str, str]], list[str]]:
         self.config.output.mkdir(parents=True, exist_ok=True)
@@ -148,6 +168,9 @@ class Workflow:
                 continue
             try:
                 reports.append(self.convert(spec))
+            except FallbackUnavailable as exc:
+                self.log(f"[{spec.book_id}] skipped: {exc}")
+                skipped.append(spec.book_id)
             except Exception as exc:  # noqa: BLE001 - keep building the remaining books
                 self.log(f"[{spec.book_id}] failed: {exc}")
                 failures.append((spec.book_id, str(exc)))
@@ -201,14 +224,79 @@ class Workflow:
     def convert(self, spec: BookSpec) -> BookReport:
         if spec.pdf is not None:
             return self._convert_pdf(spec)
-        meta = self.metadata(spec)
+        if spec.html is not None and not spec.book_id.isdigit():
+            path = spec.html.expanduser()
+            if not path.is_file():
+                raise FileNotFoundError(f"local HTML file not found: {path}")
+            return self._render(
+                spec,
+                _local_meta(spec),
+                path.read_text(encoding="utf-8", errors="replace"),
+                path.resolve().as_uri(),
+                with_cover=False,
+            )
+        if self.online is None:
+            self.online = self._site_available()
+        if self.online is False:
+            return self._convert_fallback(spec)
 
+        meta = self.metadata(spec)
         self.log(f"[{spec.book_id}] fetching HTML for {meta.title!r}")
         document, source_url, _ = fetch_html(self.fetcher, spec.book_id, spec.html)
+        return self._render(spec, meta, document, source_url, with_cover=True)
 
+    def _site_available(self) -> bool:
+        available, reason = site_status()
+        if not available and not self._fallback_announced:
+            self.log(f"gutenberg.org is unavailable ({reason}); trying Project Gutenberg Australia and Canada")
+            self._fallback_announced = True
+        return available
+
+    def _convert_fallback(self, spec: BookSpec) -> BookReport:
+        """Build from a local file or an alternative Project Gutenberg site."""
+        if spec.html is not None:
+            path = spec.html.expanduser()
+            if not path.is_file():
+                raise FallbackUnavailable(f"local HTML file not found: {path}")
+            meta = _local_meta(spec)
+            return self._render(
+                spec,
+                meta,
+                path.read_text(encoding="utf-8", errors="replace"),
+                path.resolve().as_uri(),
+                with_cover=False,
+            )
+
+        if self.finder is None:
+            self.finder = FallbackFinder(self.fetcher)
+        edition = self.finder.find(spec)
+        if edition is None:
+            raise FallbackUnavailable("not available on Project Gutenberg Australia or Canada")
+        if not edition.downloadable:
+            raise FallbackUnavailable(
+                f"available on {edition.site} ({edition.url}), but downloads require a World Public Library login"
+            )
+
+        self.log(f"[{spec.book_id}] downloading from {edition.site}: {edition.url}")
+        suffix = "txt" if edition.text else "html"
+        try:
+            path = self.fetcher.fetch_file(edition.url, Path("fallback") / f"pga-{spec.book_id}.{suffix}")
+            payload = path.read_text(encoding="utf-8", errors="replace")
+        except Exception as exc:  # noqa: BLE001 - a fallback source must not fail the run
+            raise FallbackUnavailable(f"could not download from {edition.site}: {exc}") from exc
+        document = text_to_html(payload, spec.title or spec.book_id) if edition.text else payload
+        meta = _local_meta(spec, edition.url)
+        try:
+            return self._render(spec, meta, document, edition.url, with_cover=False)
+        except Exception as exc:  # noqa: BLE001 - a fallback edition must not fail the run
+            raise FallbackUnavailable(f"could not build from {edition.site}: {exc}") from exc
+
+    def _render(
+        self, spec: BookSpec, meta: BookMeta, document: str, source_url: str, *, with_cover: bool
+    ) -> BookReport:
         with tempfile.TemporaryDirectory(prefix=f"alexandria-{spec.book_id}-") as workdir:
             media_dir = Path(workdir)
-            cover = self._cover(spec, media_dir)
+            cover = self._cover(spec, media_dir) if with_cover else None
             book = parse_book(
                 document,
                 meta,
@@ -237,7 +325,7 @@ class Workflow:
         source = spec.pdf
         if source is None or not source.is_file():
             raise FileNotFoundError(f"local PDF not found: {source}")
-        meta = self.metadata(spec)
+        meta = self.metadata(spec) if spec.rdf is not None else _local_meta(spec)
         book = _pdf_book(meta, source)
         target = self.config.output / zim_filename(spec, meta.title)
         self.log(f"[{spec.book_id}] building {target.name} from {source.name}")
@@ -253,6 +341,8 @@ class Workflow:
         )
 
     def metadata(self, spec: BookSpec) -> BookMeta:
+        if self.online is False and spec.rdf is None:
+            return _local_meta(spec)
         if spec.rdf is None and not spec.book_id.isdigit():
             return _local_meta(spec)
         self.log(f"[{spec.book_id}] fetching metadata")
