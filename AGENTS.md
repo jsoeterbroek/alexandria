@@ -7,3 +7,6 @@ Be direct, ultra-concise, and straight to the point. Skip all pleasantries, intr
 
 ## What this is
 Project Alexandria - Python workflow using libzim to convert Gutenberg books to personal ZIM collection.
+
+## Collection scope
+Only add books that are in English, an English translation, or Latin.
