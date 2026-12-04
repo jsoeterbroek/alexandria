@@ -517,6 +517,9 @@ books:
   - id: 7491
     title: "De Amicitia, Scipio's Dream"
     author: "Marcus Tullius Cicero"
+  - id: 8738
+    title: "Fasti"
+    author: "Ovid"
   - id: 9776
     title: "Cicero's Brutus or History of Famous Orators; also His Orator"
     author: "Marcus Tullius Cicero"
@@ -577,12 +580,21 @@ books:
   - id: 21200
     title: "The Letters of Cicero, Volume 1"
     author: "Marcus Tullius Cicero"
+  - id: 21765
+    title: "The Metamorphoses of Ovid, Books I-VII"
+    author: "Ovid"
   - id: 25012
     title: "The Case Of Wagner, Nietzsche Contra Wagner, and Selected Aphorisms"
     author: "Friedrich Nietzsche"
+  - id: 26073
+    title: "The Metamorphoses of Ovid, Books VIII-XV"
+    author: "Ovid"
   - id: 28146
     title: "On the Future of our Educational Institutions"
     author: "Friedrich Nietzsche"
+  - id: 28621
+    title: "The Metamorphoses of Publius Ovidus Naso"
+    author: "Ovid"
   - id: 29247
     title: "The Academic Questions; Treatise De Finibus; Tusculan Disputations"
     author: "Marcus Tullius Cicero"
@@ -661,6 +673,15 @@ books:
   - id: 47001
     title: "De Officiis"
     author: "Marcus Tullius Cicero"
+  - id: 47676
+    title: "The Amores, or Amours"
+    author: "Ovid"
+  - id: 47677
+    title: "Ars Amatoria, or The Art of Love"
+    author: "Ovid"
+  - id: 47678
+    title: "Remedia Amoris, or The Remedy of Love"
+    author: "Ovid"
   - id: 50692
     title: "Letters to Atticus, Vol. 2 of 3"
     author: "Marcus Tullius Cicero"
@@ -1552,6 +1573,13 @@ genres:
     - 58418
     - 54717
     - 66399
+    - 8738
+    - 21765
+    - 26073
+    - 28621
+    - 47676
+    - 47677
+    - 47678
   literature:
     - 11
     - 12
