@@ -959,6 +959,19 @@ class GenreLibraryTest(unittest.TestCase):
             build_zim(target, book, category=genre)
             specs.append(BookSpec(book_id=book_id, title=title, genre=genre))
 
+        # A ZIM outside the descriptor still joins the shelf named by its tags,
+        # so a YouTube playlist built with --category history is not dropped.
+        stray_dir = root / "stray"
+        stray_dir.mkdir()
+        stray = parse_book(
+            MODERN_HTML,
+            make_meta(title="Stray History"),
+            "https://example.test/book.html",
+            stray_dir,
+            fake_fetch({}),
+        )
+        build_zim(output / "youtube-stray-history.zim", stray, category="history")
+
         config = Config(
             books=tuple(specs),
             output=output,
@@ -970,24 +983,24 @@ class GenreLibraryTest(unittest.TestCase):
         self.assertFalse((output / LIBRARY_NAME).exists())
 
         expected = {
-            "classical": "gutenberg-999-classical-tale.zim",
-            "literature": "gutenberg-1000-modern-tale.zim",
-            "gothic_scifi": "gutenberg-1001-gothic-tale.zim",
-            "religion": "gutenberg-1002-religion-tale.zim",
-            "history": "gutenberg-1003-history-tale.zim",
-            "philosophy": "gutenberg-1004-philosophy-tale.zim",
-            "science": "gutenberg-1005-science-tale.zim",
-            "technology": "gutenberg-1006-technology-tale.zim",
-            "political_science": "gutenberg-1007-politics-tale.zim",
-            "social_sciences": "gutenberg-1008-society-tale.zim",
-            "medicine": "gutenberg-1009-medicine-tale.zim",
+            "classical": ["gutenberg-999-classical-tale.zim"],
+            "literature": ["gutenberg-1000-modern-tale.zim"],
+            "gothic_scifi": ["gutenberg-1001-gothic-tale.zim"],
+            "religion": ["gutenberg-1002-religion-tale.zim"],
+            "history": ["gutenberg-1003-history-tale.zim", "youtube-stray-history.zim"],
+            "philosophy": ["gutenberg-1004-philosophy-tale.zim"],
+            "science": ["gutenberg-1005-science-tale.zim"],
+            "technology": ["gutenberg-1006-technology-tale.zim"],
+            "political_science": ["gutenberg-1007-politics-tale.zim"],
+            "social_sciences": ["gutenberg-1008-society-tale.zim"],
+            "medicine": ["gutenberg-1009-medicine-tale.zim"],
         }
         for collection in COLLECTIONS:
             tree = ET.parse(output / collection.library_filename)
             books = tree.findall("book")
-            self.assertEqual([book.get("path") for book in books], [expected[collection.key]])
-            self.assertEqual([book.get("category") for book in books], [collection.key])
-            self.assertTrue((output / expected[collection.key]).is_file())
+            self.assertEqual([book.get("path") for book in books], expected[collection.key])
+            self.assertEqual([book.get("category") for book in books], [collection.key] * len(expected[collection.key]))
+            self.assertTrue(all((output / path).is_file() for path in expected[collection.key]))
 
 
 class TocAuditTest(unittest.TestCase):

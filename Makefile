@@ -2,13 +2,15 @@
 UV ?= uv
 DESCRIPTOR ?= input/gutenberg.yaml
 OTHER ?= input/other.yaml
+YT ?= input/youtube.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
 PDFFLAGS ?=
+YTFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -57,6 +59,19 @@ pdfs: sync ## Pack TruePrepper PDFs into ZIMs (PDFFLAGS=--force rebuilds)
 
 pdfs_all: sync ## Rebuild every TruePrepper ZIM, overwriting existing files
 	$(UV) run python pdf2zim.py --force
+
+youtube: sync ## Convert missing YouTube playlists (input/youtube.yaml)
+	$(UV) run python yt2zim.py --descriptor $(YT) $(YTFLAGS)
+
+youtube_all: sync ## Rebuild every YouTube playlist ZIM, overwriting existing files
+	$(UV) run python yt2zim.py --descriptor $(YT) --force $(YTFLAGS)
+
+youtube_list: sync ## List the YouTube playlists and their lectures
+	$(UV) run python yt2zim.py --descriptor $(YT) --list $(YTFLAGS)
+
+youtube_one: sync ## Build one YouTube URL: make youtube_one URL=<playlist> [YTFLAGS=...]
+	@test -n "$(URL)" || { echo "usage: make youtube_one URL=<playlist-or-video-url> [YTFLAGS=...]" >&2; exit 2; }
+	$(UV) run python yt2zim.py "$(URL)" $(YTFLAGS)
 
 test: sync ## Run the offline test suite
 	$(UV) run python -m unittest discover -s tests -v

@@ -193,12 +193,15 @@ class Workflow:
     def write_libraries(self) -> list[Path]:
         """Write one Kiwix library per genre, or the single legacy library.
 
-        Genre libraries list only the books assigned to that genre; the old
+        Genre libraries list the descriptor books assigned to that genre plus
+        any ZIM in the output directory whose tags name the shelf (for example
+        a YouTube playlist built with ``--category history``). The old
         ``library.xml`` is removed so Kiwix does not show the collection twice.
         """
         if not any(spec.genre for spec in self.config.books):
             return [self.write_library()]
 
+        shelved = _shelved_zims(self.config.output)
         targets: list[Path] = []
         for collection in COLLECTIONS:
             zims: list[Path] = []
@@ -208,6 +211,11 @@ class Workflow:
                 existing = self.built_zim(spec)
                 if existing is not None:
                     zims.append(existing)
+            seen = set(zims)
+            for zim in sorted(shelved.get(collection.key, ())):
+                if zim not in seen:
+                    zims.append(zim)
+                    seen.add(zim)
             target = self.config.output / collection.library_filename
             count = write_library(target, sorted(zims))
             self.log(f"library: {target} ({count} book(s), {collection.title})")
@@ -379,6 +387,26 @@ class Workflow:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(payload)
         return Asset(url=url, zim_path=COVER_PATH, mimetype="image/jpeg", filepath=target)
+
+
+def _shelved_zims(output: Path) -> dict[str, set[Path]]:
+    """Map shelf key -> output ZIMs whose tags name that shelf.
+
+    Only the plain shelf tag counts (``history``, not ``_category:history``):
+    archives built with a shelf always carry both, while a bare ``_category:``
+    tag can be stale metadata from an older build.
+    """
+    shelves: dict[str, set[Path]] = {}
+    for zim in output.glob("*.zim"):
+        try:
+            tags = open_archive(zim).get_metadata("Tags")
+        except Exception:  # noqa: BLE001 - an unreadable file must not break the library
+            continue
+        names = {tag.strip() for tag in tags.decode("utf-8", "replace").split(";")}
+        for collection in COLLECTIONS:
+            if collection.key in names:
+                shelves.setdefault(collection.key, set()).add(zim)
+    return shelves
 
 
 def _apply_overrides(meta: BookMeta, spec: BookSpec) -> BookMeta:

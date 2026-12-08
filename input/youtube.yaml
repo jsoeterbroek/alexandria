@@ -1,0 +1,21 @@
+# Alexandria descriptor for YouTube playlist ZIMs. Build this collection with:
+#   make youtube        # convert missing playlists
+#   make youtube_all    # rebuild every playlist
+#   make youtube_list   # list the playlists and their lectures
+#
+# One `youtube-<slug>.zim` is written per playlist. `title` is optional and
+# overrides the playlist title for the file name and the archive metadata;
+# `category` selects the Kiwix library file that lists the ZIM. Optional
+# `quality` (max video height, 0 = best) and `limit` (first N lectures)
+# override the command-line defaults per playlist.
+
+output: output
+cache: cache/youtube
+
+playlists:
+  - url: "https://www.youtube.com/playlist?list=PL77A337915A76F660"
+    title: "Yale - The Early Middle Ages, 284--1000 with Paul Freedman"
+    category: history
+  - url: "https://www.youtube.com/playlist?list=PL023BCE5134243987"
+    title: "Yale - Introduction to Ancient Greek History with Donald Kagan"
+    category: history

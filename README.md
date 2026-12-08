@@ -25,6 +25,10 @@ the book:
 | `social_sciences`   | `output/library-social-sciences.xml`    |
 | `medicine`          | `output/library-medicine.xml`           |
 
+ZIMs built outside the descriptor still join a shelf when their tags carry its
+plain name; `make library` picks up, for example, a YouTube playlist built with
+`uv run python yt2zim.py --descriptor input/youtube.yaml`.
+
 ## Usage
 
 ```bash
@@ -39,6 +43,10 @@ make only ID=11                     # (re)build one book
 make collection GENRE=classical     # rebuild every book on one shelf
 make library                        # rewrite the eleven genre library files
 make serve LIBRARY=classical        # kiwix-serve on :8080 for that shelf
+make youtube                        # convert missing YouTube playlists (input/youtube.yaml)
+make youtube_all                    # rebuild every YouTube playlist ZIM
+make youtube_list                   # list the playlists and their lectures
+make youtube_one URL=<playlist>     # build one playlist or video
 make verify                         # integrity-check output/*.zim
 make check-toc                      # audit every archive's table of contents
 make test                           # offline test suite
@@ -55,6 +63,8 @@ uv run alexandria --only 11 --only 28054
 uv run alexandria --collection gothic_scifi
 uv run alexandria --library    # writes the eleven genre libraries
 uv run alexandria --verify output/*.zim
+uv run python yt2zim.py --descriptor input/youtube.yaml
+uv run python yt2zim.py --list --descriptor input/youtube.yaml
 ```
 
 ZIM files are written to `output/`, one per book; downloads are cached in
