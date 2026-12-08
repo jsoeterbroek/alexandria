@@ -70,7 +70,7 @@ def _book_attributes(archive: Archive, zim: Path, base: Path) -> dict[str, str] 
         "id": str(archive.uuid),
         "path": resolved_zim.relative_to(resolved_base).as_posix()
         if resolved_zim.is_relative_to(resolved_base)
-        else str(zim),
+        else str(resolved_zim),
         "title": title,
         "description": _metadata(archive, "Description"),
         "language": _metadata(archive, "Language") or "und",
