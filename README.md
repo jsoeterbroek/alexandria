@@ -23,6 +23,7 @@ the book:
 | `technology`        | `output/library-technology.xml`         |
 | `political_science` | `output/library-political-science.xml`  |
 | `social_sciences`   | `output/library-social-sciences.xml`    |
+| `medicine`          | `output/library-medicine.xml`           |
 
 ## Usage
 
@@ -36,7 +37,7 @@ make other_all                      # rebuild every scanned work, overwriting ex
 make other_list                     # list the scanned works in input/other.yaml
 make only ID=11                     # (re)build one book
 make collection GENRE=classical     # rebuild every book on one shelf
-make library                        # rewrite the ten genre library files
+make library                        # rewrite the eleven genre library files
 make serve LIBRARY=classical        # kiwix-serve on :8080 for that shelf
 make verify                         # integrity-check output/*.zim
 make check-toc                      # audit every archive's table of contents
@@ -52,7 +53,7 @@ uv run alexandria              # uses input/gutenberg.yaml
 uv run alexandria --list
 uv run alexandria --only 11 --only 28054
 uv run alexandria --collection gothic_scifi
-uv run alexandria --library    # writes the ten genre libraries
+uv run alexandria --library    # writes the eleven genre libraries
 uv run alexandria --verify output/*.zim
 ```
 
@@ -90,7 +91,7 @@ Each entry accepts optional keys:
 | `pdf`      | Use a local PDF file; the archive embeds the PDF as-is and opens it from a one-page index |
 | `rdf`      | Use a local RDF metadata file instead of downloading it                       |
 | `build`    | `false` keeps the entry in the file but skips it (default `true`)             |
-| `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`, `history`, `social_sciences`, `political_science`, `science`, `technology`, `philosophy`, `religion`); overrides the top-level map |
+| `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`, `history`, `medicine`, `social_sciences`, `political_science`, `science`, `technology`, `philosophy`, `religion`); overrides the top-level map |
 
 Entries with `html` or `pdf` may omit `id`; the id is then slugified from
 `title`, and metadata comes from the descriptor instead of RDF. This is how
@@ -116,7 +117,7 @@ call of Cthulhu*) ships a metadata record belonging to a different book, and the
 
 ### Genres
 
-Every buildable book must belong to exactly one of the ten shelves. List the
+Every buildable book must belong to exactly one of the eleven shelves. List the
 ebook ids under the top-level `genres:` map:
 
 ```yaml
@@ -141,6 +142,8 @@ genres:
     - 1232    # The Prince
   social_sciences:
     - 3300    # The Wealth of Nations
+  medicine:
+    - 12439   # Notes on Nursing
 ```
 
 The split is explicit, not derived from the Library of Congress code: LCC puts
@@ -159,6 +162,7 @@ natural science, mathematics and the history of science (LCC `Q`). `technology`
 takes engineering, manufacture and practical crafts (LCC `T`).
 `political_science` takes political theory and constitutional thought (LCC `J`).
 `social_sciences` takes economics, sociology and social thought (LCC `H`).
+`medicine` takes nursing, midwifery and domestic medicine (LCC `R`).
 
 `build: false` entries do not need a genre. An ebook listed twice, an unknown
 id, or a buildable book without a genre is a descriptor error.
@@ -272,7 +276,8 @@ shelf, so every archive is tagged `classical;_category:classical` (or
 `philosophy;_category:philosophy`, `science;_category:science`,
 `technology;_category:technology`,
 `political_science;_category:political_science`,
-`social_sciences;_category:social_sciences`).
+`social_sciences;_category:social_sciences`,
+`medicine;_category:medicine`).
 Kiwix shows the plain tag on its book cards and the `_category` value in its
 category dropdown. Both are the same one-word label: libkiwix indexes the
 category by splitting it on whitespace but filters by the raw string as a single

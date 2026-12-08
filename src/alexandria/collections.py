@@ -1,4 +1,4 @@
-"""The ten shelf categories the descriptor's books are grouped into.
+"""The eleven shelf categories the descriptor's books are grouped into.
 
 A book's ``genre`` in the descriptor selects one of :data:`COLLECTIONS`. The
 value drives the per-book ZIM's plain category tag and its ``_category:`` tag
@@ -66,6 +66,12 @@ COLLECTIONS = (
             "Historiography, chronicles, biographies, and memoirs: the Library of "
             "Congress history classes (C, D, E, F)."
         ),
+    ),
+    Collection(
+        key="medicine",
+        title="Medicine",
+        library_filename="library-medicine.xml",
+        description=("Nursing, midwifery, and domestic medicine: the Library of Congress class R."),
     ),
     Collection(
         key="social_sciences",

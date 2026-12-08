@@ -884,7 +884,6 @@ books:
   - id: 12439
     title: "Notes on Nursing: What It Is, and What It Is Not"  # rebuild list
     author: "Florence Nightingale"
-    build: false
   - id: 12582
     title: "The History of Rome, Books 27 to 36"
     author: "Livy"
@@ -1184,7 +1183,6 @@ books:
   - id: 47836
     title: "The Matron's Manual of Midwifery"  # rebuild list
     author: "Frederick Hollick"
-    build: false
   - id: 48433
     title: "Kant's Critique of Judgement"
     author: "Immanuel Kant"
@@ -1318,7 +1316,6 @@ books:
   - id: 74359
     title: "Domestic Medicine"  # rebuild list
     author: "William Buchan"
-    build: false
   - id: 74955
     title: "History of the Franks"
     author: "Gregory Bishop of Tours"
@@ -1798,3 +1795,7 @@ genres:
     - 27827
     - 30107
     - 45188
+  medicine:
+    - 12439
+    - 47836
+    - 74359
