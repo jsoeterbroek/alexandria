@@ -25,7 +25,7 @@ DEFAULT_SOURCE = Path("TruePrepper") / "TruePrepper Resource Library"
 DEFAULT_OUTPUT = Path("output/trueprepper")
 INDEX_PATH = "index.html"
 LANGUAGE = "eng"
-CATEGORY = "other"
+CATEGORY = "preppers"
 SCRAPER = "pdf2zim"
 
 
@@ -249,7 +249,7 @@ def _add_metadata(creator: Creator, group: Group) -> None:
     creator.add_metadata("Scraper", SCRAPER)
     creator.add_metadata(
         "Tags",
-        f"_category:{CATEGORY};_ftindex:no;_pictures:no;_videos:no",
+        f"{CATEGORY};_category:{CATEGORY};_ftindex:no;_pictures:no;_videos:no",
     )
 
 

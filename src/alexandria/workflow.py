@@ -295,7 +295,12 @@ class Workflow:
             raise FallbackUnavailable(f"could not download from {edition.site}: {exc}") from exc
         except Exception as exc:  # noqa: BLE001 - a fallback source must not fail the run
             raise FallbackUnavailable(f"could not download from {edition.site}: {exc}") from exc
-        meta = _local_meta(spec, edition.url)
+        cached_rdf = self.config.cache / "rdf" / f"pg{spec.book_id}.rdf"
+        if spec.rdf is not None or cached_rdf.is_file():
+            meta, _ = fetch_metadata(self.fetcher, spec.book_id, spec.rdf)
+            meta = _apply_overrides(meta, spec)
+        else:
+            meta = _local_meta(spec, edition.url)
         try:
             return self._render(spec, meta, document, edition.url, with_cover=False)
         except Exception as exc:  # noqa: BLE001 - a fallback edition must not fail the run

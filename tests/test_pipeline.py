@@ -18,6 +18,7 @@ import time
 import unittest
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 from xml.etree import ElementTree as ET
 
@@ -41,7 +42,7 @@ from alexandria.models import BookMeta, Page
 from alexandria.toc import audit_archive, compare_with_online, entries_from_archive
 from alexandria.util import human_size, slugify, url_cache_key
 from alexandria.workflow import BookReport, Workflow, _apply_overrides
-from alexandria.zim import build_zim
+from alexandria.zim import build_zim, tags_for_book
 
 RDF = """<?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF xml:base="http://www.gutenberg.org/"
@@ -245,10 +246,45 @@ class ClassificationTest(unittest.TestCase):
             self.assertRegex(category, r"^[a-z_]+$", code)
 
     def test_category_from_tags(self) -> None:
-        tags = "_category:english_literature;_ftindex:yes;_pictures:yes;_videos:no;_details:yes"
+        tags = "english_literature;_category:english_literature;_ftindex:yes;_pictures:yes;_videos:no;_details:yes"
         self.assertEqual(category_from_tags(tags), "english_literature")
         self.assertEqual(category_from_tags("_ftindex:yes;_details:yes"), "")
         self.assertEqual(category_from_tags("_category:science"), "science")
+
+    def test_philosophy_survives_a_genre_override(self) -> None:
+        book = SimpleNamespace(meta=make_meta(lcc=("B",)))
+        self.assertEqual(
+            tags_for_book(book, "classical"),
+            "philosophy;classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+        )
+        self.assertEqual(
+            tags_for_book(book),
+            "philosophy;_category:philosophy;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+        )
+
+    def test_religious_works_get_a_religion_subject_tag(self) -> None:
+        for code in ("BM", "BP", "BQ", "BR", "BS", "BT", "BV", "BX"):
+            book = SimpleNamespace(meta=make_meta(lcc=(code,)))
+            self.assertEqual(
+                tags_for_book(book, "classical"),
+                "religion;classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+                code,
+            )
+        bible = SimpleNamespace(meta=make_meta(lcc=("BS",)))
+        self.assertEqual(
+            tags_for_book(bible, "religion"),
+            "religion;_category:religion;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+        )
+
+    def test_other_lcc_classes_survive_a_genre_override(self) -> None:
+        cases = {"D": "history", "DG": "history", "Q": "science", "QA": "science", "T": "technology"}
+        for code, subject in cases.items():
+            book = SimpleNamespace(meta=make_meta(lcc=(code,)))
+            self.assertEqual(
+                tags_for_book(book, "classical"),
+                f"{subject};classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+                code,
+            )
 
 
 class ConfigTest(unittest.TestCase):
@@ -854,7 +890,7 @@ class ZimTest(unittest.TestCase):
         self.assertIn(b"Fiction", archive.get_metadata("Keywords"))
         self.assertEqual(
             archive.get_metadata("Tags"),
-            b"_category:english_literature;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+            b"english_literature;_category:english_literature;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
         )
         self.assertEqual(archive.get_entry_by_path("index.html").title, "Testable Tales")
 
@@ -901,6 +937,13 @@ class GenreLibraryTest(unittest.TestCase):
             ("999", "Classical Tale", "classical"),
             ("1000", "Modern Tale", "literature"),
             ("1001", "Gothic Tale", "gothic_scifi"),
+            ("1002", "Religion Tale", "religion"),
+            ("1003", "History Tale", "history"),
+            ("1004", "Philosophy Tale", "philosophy"),
+            ("1005", "Science Tale", "science"),
+            ("1006", "Technology Tale", "technology"),
+            ("1007", "Politics Tale", "political_science"),
+            ("1008", "Society Tale", "social_sciences"),
         ):
             media_dir = root / book_id
             media_dir.mkdir()
@@ -929,6 +972,13 @@ class GenreLibraryTest(unittest.TestCase):
             "classical": "gutenberg-999-classical-tale.zim",
             "literature": "gutenberg-1000-modern-tale.zim",
             "gothic_scifi": "gutenberg-1001-gothic-tale.zim",
+            "religion": "gutenberg-1002-religion-tale.zim",
+            "history": "gutenberg-1003-history-tale.zim",
+            "philosophy": "gutenberg-1004-philosophy-tale.zim",
+            "science": "gutenberg-1005-science-tale.zim",
+            "technology": "gutenberg-1006-technology-tale.zim",
+            "political_science": "gutenberg-1007-politics-tale.zim",
+            "social_sciences": "gutenberg-1008-society-tale.zim",
         }
         for collection in COLLECTIONS:
             tree = ET.parse(output / collection.library_filename)
@@ -1186,7 +1236,9 @@ class FallbackCatalogTest(unittest.TestCase):
             root = Path(tmp)
             document = root / "book.html"
             document.write_text(MODERN_HTML, encoding="utf-8")
-            spec = BookSpec(book_id="999", title="Testable Tales", author="Doe, Jane")
+            rdf = root / "pg999.rdf"
+            rdf.write_text(RDF, encoding="utf-8")
+            spec = BookSpec(book_id="999", title="Testable Tales", author="Doe, Jane", genre="classical")
             config = Config(
                 books=(spec,),
                 output=root / "output",
@@ -1194,10 +1246,12 @@ class FallbackCatalogTest(unittest.TestCase):
                 source=root / "input.yaml",
             )
             config.output.mkdir()
+            (config.cache / "rdf").mkdir(parents=True)
+            (config.cache / "rdf" / "pg999.rdf").write_text(RDF, encoding="utf-8")
 
             class StubFetcher:
-                def fetch_file(self, _url: str, _cache_key: Path) -> Path:
-                    return document
+                def fetch_file(self, _url: str, cache_key: Path) -> Path:
+                    return rdf if cache_key.suffix == ".rdf" else document
 
                 def fetch_bytes(self, url: str, _cache_key: Path) -> bytes:
                     raise FileNotFoundError(url)
@@ -1217,6 +1271,10 @@ class FallbackCatalogTest(unittest.TestCase):
 
             self.assertTrue(report.output.is_file())
             self.assertEqual(report.book_id, "999")
+            self.assertEqual(
+                Archive(report.output).get_metadata("Tags"),
+                b"english_literature;classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+            )
 
 
 class WorkflowSkipTest(unittest.TestCase):
@@ -1420,7 +1478,8 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(entry.get("publisher"), "Project Gutenberg")
         self.assertEqual(entry.get("articleCount"), str(len(book.pages)))
         self.assertEqual(
-            entry.get("tags"), "_category:english_literature;_ftindex:yes;_pictures:yes;_videos:no;_details:yes"
+            entry.get("tags"),
+            "english_literature;_category:english_literature;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
         )
         self.assertEqual(entry.get("category"), "english_literature")
         self.assertTrue(entry.get("id"))

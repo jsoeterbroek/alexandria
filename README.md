@@ -7,13 +7,22 @@ book into its own searchable ZIM archive with
 [libzim](https://github.com/openzim/python-libzim).
 
 Every book is also assigned to one shelf. The shelf becomes the archive's
-`_category` tag and selects the Kiwix library file that lists the book:
+`_category` tag (for Kiwix's category filter) and a plain tag of the same name
+(visible on Kiwix book cards), and selects the Kiwix library file that lists
+the book:
 
-| Shelf              | Library file                   |
-|--------------------|--------------------------------|
-| `classical`        | `output/library-classical.xml` |
-| `literature`       | `output/library-literature.xml` |
-| `gothic_scifi`     | `output/library-gothic-scifi.xml` |
+| Shelf               | Library file                            |
+|---------------------|-----------------------------------------|
+| `classical`         | `output/library-classical.xml`          |
+| `literature`        | `output/library-literature.xml`         |
+| `gothic_scifi`      | `output/library-gothic-scifi.xml`       |
+| `religion`          | `output/library-religion.xml`           |
+| `history`           | `output/library-history.xml`            |
+| `philosophy`        | `output/library-philosophy.xml`         |
+| `science`           | `output/library-science.xml`            |
+| `technology`        | `output/library-technology.xml`         |
+| `political_science` | `output/library-political-science.xml`  |
+| `social_sciences`   | `output/library-social-sciences.xml`    |
 
 ## Usage
 
@@ -27,7 +36,7 @@ make other_all                      # rebuild every scanned work, overwriting ex
 make other_list                     # list the scanned works in input/other.yaml
 make only ID=11                     # (re)build one book
 make collection GENRE=classical     # rebuild every book on one shelf
-make library                        # rewrite the three genre library files
+make library                        # rewrite the ten genre library files
 make serve LIBRARY=classical        # kiwix-serve on :8080 for that shelf
 make verify                         # integrity-check output/*.zim
 make check-toc                      # audit every archive's table of contents
@@ -43,7 +52,7 @@ uv run alexandria              # uses input/gutenberg.yaml
 uv run alexandria --list
 uv run alexandria --only 11 --only 28054
 uv run alexandria --collection gothic_scifi
-uv run alexandria --library    # writes the three genre libraries
+uv run alexandria --library    # writes the ten genre libraries
 uv run alexandria --verify output/*.zim
 ```
 
@@ -81,7 +90,7 @@ Each entry accepts optional keys:
 | `pdf`      | Use a local PDF file; the archive embeds the PDF as-is and opens it from a one-page index |
 | `rdf`      | Use a local RDF metadata file instead of downloading it                       |
 | `build`    | `false` keeps the entry in the file but skips it (default `true`)             |
-| `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`); overrides the top-level map |
+| `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`, `history`, `social_sciences`, `political_science`, `science`, `technology`, `philosophy`, `religion`); overrides the top-level map |
 
 Entries with `html` or `pdf` may omit `id`; the id is then slugified from
 `title`, and metadata comes from the descriptor instead of RDF. This is how
@@ -107,7 +116,7 @@ call of Cthulhu*) ships a metadata record belonging to a different book, and the
 
 ### Genres
 
-Every buildable book must belong to exactly one of the three shelves. List the
+Every buildable book must belong to exactly one of the ten shelves. List the
 ebook ids under the top-level `genres:` map:
 
 ```yaml
@@ -118,6 +127,20 @@ genres:
     - 11      # Alice's Adventures in Wonderland
   gothic_scifi:
     - 84      # Frankenstein
+  religion:
+    - 10      # The King James Version of the Bible
+  history:
+    - 7142    # The History of the Peloponnesian War
+  philosophy:
+    - 2680    # Meditations
+  science:
+    - 1228    # On the Origin of Species
+  technology:
+    - 38015   # De Re Metallica
+  political_science:
+    - 1232    # The Prince
+  social_sciences:
+    - 3300    # The Wealth of Nations
 ```
 
 The split is explicit, not derived from the Library of Congress code: LCC puts
@@ -128,6 +151,14 @@ Beowulf, *The Art of War*), and canonical works before the 19th century
 (Cervantes, Shakespeare, Dante, Chaucer, *Gulliver*, *Candide*). The
 19th-century novels and modern non-fiction go to `literature`. `gothic_scifi`
 takes gothic horror, ghost stories, weird fiction and science fiction.
+`religion` takes scripture, theology and church history (LCC `BM`–`BX`).
+`history` takes historiography, chronicles, biographies and memoirs (LCC `C`,
+`D`, `E`, `F`). `philosophy` takes the LCC class `B` works that are not
+religion: ethics, logic, metaphysics and political thought. `science` takes
+natural science, mathematics and the history of science (LCC `Q`). `technology`
+takes engineering, manufacture and practical crafts (LCC `T`).
+`political_science` takes political theory and constitutional thought (LCC `J`).
+`social_sciences` takes economics, sociology and social thought (LCC `H`).
 
 `build: false` entries do not need a genre. An ebook listed twice, an unknown
 id, or a buildable book without a genre is a descriptor error.
@@ -235,12 +266,24 @@ descriptor overrides applied. Full-text and title indexes use the book's ISO
 a 48 px favicon.
 
 A genre descriptor replaces the Library-of-Congress shelf label with the book's
-shelf, so every archive is tagged `_category:classical`,
-`_category:literature` or `_category:gothic_scifi`. Kiwix shows those in its
-category dropdown. The label is one word on purpose: libkiwix indexes the
+shelf, so every archive is tagged `classical;_category:classical` (or
+`literature;_category:literature`, `gothic_scifi;_category:gothic_scifi`,
+`religion;_category:religion`, `history;_category:history`,
+`philosophy;_category:philosophy`, `science;_category:science`,
+`technology;_category:technology`,
+`political_science;_category:political_science`,
+`social_sciences;_category:social_sciences`).
+Kiwix shows the plain tag on its book cards and the `_category` value in its
+category dropdown. Both are the same one-word label: libkiwix indexes the
 category by splitting it on whitespace but filters by the raw string as a single
 Xapian term, so a space or hyphen would list in the dropdown and then match
 nothing.
+
+Books keep their LCC class as a subject tag even when a genre override assigns
+them to a shelf, so Kiwix shows both the shelf and the subject (for example
+`history;classical`, `science;literature`, `english_literature;literature`).
+Religion subclasses (`BM`–`BX`, except `BL`) are tagged `religion` instead of
+`philosophy`, so scripture, theology and church history stay labelled correctly.
 
 A descriptor without a `genres:` map keeps the per-book LCC label from
 `alexandria/classification.py` (`PR` → `english_literature`, `QA` → `science`,

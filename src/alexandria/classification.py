@@ -64,6 +64,16 @@ _LITERATURE_SUBCLASSES = {
 
 _CATEGORY_TAG = "_category:"
 
+# LCC class ``B`` also covers religion. These subclasses are scripture,
+# theology and church history; they get a religion subject tag instead of
+# philosophy. ``BL`` (religions, mythology, rationalism) stays with philosophy.
+_RELIGION_SUBCLASSES = frozenset({"BM", "BP", "BQ", "BR", "BS", "BT", "BV", "BX"})
+
+
+def is_religious(codes: tuple[str, ...]) -> bool:
+    """True when any of a book's LCC codes is a religion subclass."""
+    return any(_letters(code)[:2] in _RELIGION_SUBCLASSES for code in codes)
+
 
 def _letters(code: str) -> str:
     """Leading alphabetic part of an LCC code (``PR`` from ``PR4034``)."""

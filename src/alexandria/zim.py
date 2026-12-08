@@ -8,7 +8,7 @@ from pathlib import Path
 from libzim.writer import Creator, FileProvider, Hint, Item, StringProvider
 
 from .archive import open_archive
-from .classification import category_for
+from .classification import category_for, is_religious
 from .document import MAX_TITLE_LENGTH, ParsedBook
 from .models import Asset, Page
 
@@ -143,16 +143,30 @@ def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = Non
 
 
 def tags_for_book(book: ParsedBook, category: str | None = None) -> str:
-    """Kiwix tag string for ``book``: shelf category first, then the flags.
+    """Kiwix tag string for ``book``: shelf category, subject tag, then flags.
 
     ``tags_for_book`` is the single source of truth for the tag list, so the
     ZIM metadata and the ``library.xml`` fallback cannot drift apart. An
-    explicit ``category`` wins; otherwise the book's LCC class is used.
+    explicit ``category`` wins; otherwise the book's LCC class is used. When a
+    genre override replaces the LCC class, that class stays as a subject tag;
+    religion subclasses get ``religion`` instead of ``philosophy``.
     """
     tags = ["_ftindex:yes", "_pictures:yes", "_videos:no", "_details:yes"]
-    category = category or category_for(book.meta.lcc)
+    natural = category_for(book.meta.lcc)
+    category = category or natural
     if category:
-        tags.insert(0, f"_category:{category}")
+        # Kiwix hides `_`-prefixed tags on book cards but builds its category
+        # dropdown from `_category:`; the public tag makes the shelf visible.
+        tags[0:0] = [category, f"_category:{category}"]
+        # A genre override replaces the LCC shelf, so keep the LCC class as a
+        # subject tag. Religion subclasses are tagged religion, not philosophy.
+        subject = natural if natural != category else ""
+        if is_religious(book.meta.lcc):
+            subject = "religion"
+        if subject == category:
+            subject = ""
+        if subject:
+            tags.insert(0, subject)
     return ";".join(tags)
 
 
