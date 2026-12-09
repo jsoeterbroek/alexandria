@@ -51,6 +51,7 @@ def build(
 ) -> Path:
     """Build the index for one ZIM and return the finished index directory."""
     zim = zim.resolve()
+    cache = cache.expanduser().resolve()
     if not zim.is_file():
         raise RagError(f"no such ZIM: {zim}")
     if limit < 0:

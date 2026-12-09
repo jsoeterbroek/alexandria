@@ -12,6 +12,7 @@ import types
 import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from alexandria import rag, zimrag_index
@@ -151,8 +152,8 @@ class InstallTestsCommands(unittest.TestCase):
         with mock.patch.object(rag, "_run", side_effect=lambda cmd: calls.append(cmd)):
             target = rag.install(Path("/tmp/book_x_rag_index"), zim, "ktemata@ktemata-wifi")
         self.assertEqual(
-            calls[0], ["rsync", "-a", "--delete", "/tmp/book_x_rag_index/",
-                       f"ktemata@ktemata-wifi:{target}/"],
+            calls[0],
+            ["rsync", "-a", "--delete", "/tmp/book_x_rag_index/", f"ktemata@ktemata-wifi:{target}/"],
         )
         self.assertEqual(calls[1], ["ssh", "ktemata@ktemata-wifi", f"sudo chown -R ktemata:kiwix {target}"])
 
@@ -162,3 +163,33 @@ class InstallTestsCommands(unittest.TestCase):
             rag.index_dir_name(zim),
             "zimgit-post-disaster_en_2024-05_badeb8ab_rag_index",
         )
+
+
+class PathHandlingTests(unittest.TestCase):
+    def test_relative_cache_is_resolved_before_running(self):
+        with tempfile.TemporaryDirectory() as directory:
+            zim = Path(directory) / "book.zim"
+            zim.write_bytes(b"zim")
+            seen = {}
+            commands = []
+
+            def fake_toolchain(cache, **_kwargs):
+                seen["cache"] = cache
+                root = Path(directory) / "toolchain"
+                root.mkdir(parents=True, exist_ok=True)
+                return root
+
+            def fake_run(command, **_kwargs):
+                commands.append(command)
+                return SimpleNamespace(returncode=1)
+
+            with (
+                mock.patch.object(rag, "ensure_toolchain", side_effect=fake_toolchain),
+                mock.patch.object(rag.subprocess, "run", side_effect=fake_run),
+                mock.patch.object(rag, "newest_index_dir", return_value=None),
+                self.assertRaises(rag.RagError),
+            ):
+                rag.build(zim, Path("cache/rag"))
+
+            self.assertTrue(seen["cache"].is_absolute())
+            self.assertEqual(commands[0][0], str(Path(directory) / "toolchain/venv/bin/python"))
