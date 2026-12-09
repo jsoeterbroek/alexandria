@@ -38,6 +38,7 @@ and only the finished Chroma directory travels to the device.
 
 ```bash
 make rag ZIM=/path/to/book.zim                      # full index
+make rag_install ZIM=/path/to/book.zim HOST=ktemata-wifi   # build, then rsync + chown
 make rag ZIM=/path/to/book.zim RAGFLAGS="--rag-match-text biennial"
 make rag ZIM=/path/to/book.zim RAGFLAGS="--rag-match foraging --rag-limit 4"
 ```
@@ -47,6 +48,9 @@ virtualenv, installs the CPU embedding stack and downloads the BGE model; later
 runs reuse it. Articles are chunked at 500 characters and embedded with
 `BAAI/bge-base-en-v1.5`, PDF entries included — their text is extracted with
 `pypdf`, so a scanned PDF without a text layer contributes nothing.
+
+`rag_install` renames the directory to the one the device derives from its own
+ZIM path, rsyncs it with `--delete` and fixes ownership, so nothing is hand-copied.
 
 `--rag-match`, `--rag-match-text` and `--rag-limit` select a subset; a subset
 index is honest about what it contains and replaces the archive's previous

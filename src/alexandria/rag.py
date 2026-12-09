@@ -22,6 +22,8 @@ KIWIXRAG_URL = "https://github.com/brunuff/KiwixRAG"
 KIWIXRAG_COMMIT = "5345f26ef57a422f3a9d62f9a97386a3a89b1689"
 CHROMADB_VERSION = "1.5.9"  # the version the device runs; the index format must match
 DEVICE_ZIM_DIR = "/srv/kiwix/zim"
+DEVICE_USER = "ktemata"
+DEVICE_GROUP = "kiwix"
 CONSTRAINTS = """chromadb<2
 sentence-transformers<7
 tiktoken<1
@@ -143,6 +145,16 @@ def _run(command: list[str]) -> None:
     result = subprocess.run(command, check=False)
     if result.returncode != 0:
         raise RagError(f"command failed ({result.returncode}): {' '.join(command)}")
+
+
+def install(built: Path, zim: Path, host: str, zim_dir: str = DEVICE_ZIM_DIR, log=print) -> str:
+    """Copy a built index to the device under the directory name it derives from its own ZIM path."""
+    target = index_dir_name(zim, zim_dir)
+    remote = f"{zim_dir}/{target}"
+    _run(["rsync", "-a", "--delete", f"{built}/", f"{host}:{remote}/"])
+    _run(["ssh", host, f"sudo chown -R {DEVICE_USER}:{DEVICE_GROUP} {remote}"])
+    log(f"installed {remote}")
+    return remote
 
 
 def install_hint(built: Path, zim: Path, zim_dir: str = DEVICE_ZIM_DIR) -> list[str]:

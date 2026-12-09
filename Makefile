@@ -10,7 +10,7 @@ YTFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync rag gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync rag rag_install gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -19,6 +19,11 @@ help: ## Show this help
 rag: sync ## Build a KiwixRAG vector index for a ZIM: make rag ZIM=output/book.zim (RAGFLAGS=--rag-match-text X)
 	@test -n "$(ZIM)" || { echo "usage: make rag ZIM=<path.zim>" >&2; exit 2; }
 	$(PYTHON) -m alexandria --rag "$(ZIM)" $(RAGFLAGS)
+
+rag_install: sync ## Build a ZIM's index and copy it to the device: make rag_install ZIM=... HOST=ktemata-wifi
+	@test -n "$(ZIM)" || { echo "usage: make rag_install ZIM=<path.zim> HOST=<[user@]host>" >&2; exit 2; }
+	@test -n "$(HOST)" || { echo "usage: make rag_install ZIM=<path.zim> HOST=<[user@]host>" >&2; exit 2; }
+	$(PYTHON) -m alexandria --rag "$(ZIM)" --rag-host "$(HOST)" $(RAGFLAGS)
 
 sync: ## Create/refresh the uv environment
 	$(UV) sync

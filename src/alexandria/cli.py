@@ -13,7 +13,7 @@ from .collections import GENRES
 from .config import ConfigError, load_config
 from .library import write_library
 from .net import Fetcher
-from .rag import RagError, index_dir_name, install_hint
+from .rag import RagError, index_dir_name, install, install_hint
 from .rag import build as build_rag
 from .toc import TocIssue, audit_archive, compare_with_online, entries_from_archive, online_contents
 from .workflow import Workflow
@@ -99,6 +99,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="with --rag: only entries whose extracted text contains SUBSTR (repeatable)",
     )
     parser.add_argument("--rag-limit", type=int, default=0, metavar="N", help="with --rag: index at most N entries")
+    parser.add_argument(
+        "--rag-host",
+        metavar="[USER@]HOST",
+        help="with --rag: copy the built index to this host after the build",
+    )
     parser.add_argument(
         "--rag-cache",
         type=Path,
@@ -215,6 +220,13 @@ def _rag(args) -> int:
             print(f"error: {zim}: {exc}", file=sys.stderr)
             continue
         print(f"built {built}")
+        if args.rag_host:
+            try:
+                install(built, Path(zim), args.rag_host)
+            except RagError as exc:
+                failures += 1
+                print(f"error: {zim}: {exc}", file=sys.stderr)
+            continue
         for line in install_hint(built, Path(zim)):
             print(f"  {line}")
         print(f"  # device directory: {index_dir_name(Path(zim))}")

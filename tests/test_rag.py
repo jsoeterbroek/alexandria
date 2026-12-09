@@ -142,3 +142,23 @@ class InstallTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstallTestsCommands(unittest.TestCase):
+    def test_install_rsyncs_then_chowns(self):
+        zim = Path("/srv/kiwix/zim/book.zim")
+        calls = []
+        with mock.patch.object(rag, "_run", side_effect=lambda cmd: calls.append(cmd)):
+            target = rag.install(Path("/tmp/book_x_rag_index"), zim, "ktemata@ktemata-wifi")
+        self.assertEqual(
+            calls[0], ["rsync", "-a", "--delete", "/tmp/book_x_rag_index/",
+                       f"ktemata@ktemata-wifi:{target}/"],
+        )
+        self.assertEqual(calls[1], ["ssh", "ktemata@ktemata-wifi", f"sudo chown -R ktemata:kiwix {target}"])
+
+    def test_install_target_uses_the_device_name(self):
+        zim = Path("/srv/kiwix/zim/zimgit-post-disaster_en_2024-05.zim")
+        self.assertEqual(
+            rag.index_dir_name(zim),
+            "zimgit-post-disaster_en_2024-05_badeb8ab_rag_index",
+        )
