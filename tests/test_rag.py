@@ -1,0 +1,144 @@
+"""Tests for the workstation-side KiwixRAG index build (alexandria.rag).
+
+Run with ``uv run python -m unittest discover -s tests``.
+"""
+
+from __future__ import annotations
+
+import io
+import sys
+import tempfile
+import types
+import unittest
+from contextlib import redirect_stderr
+from pathlib import Path
+from unittest import mock
+
+from alexandria import rag, zimrag_index
+
+LISTING = """path: A/garden.pdf
+title: How to start a vegetable garden
+* mime-type: application/pdf
+path: A/page.html
+title: Garden page
+* mime-type: text/html
+path: A/notes.txt
+title: Notes
+* mime-type: text/plain; charset=utf-8
+path: A/photo.png
+title: Photo
+* mime-type: image/png
+"""
+
+
+def write_script(directory: str, name: str, body: str) -> str:
+    path = Path(directory) / name
+    path.write_text("#!/bin/sh\n" + body + "\n")
+    path.chmod(0o755)
+    return str(path)
+
+
+class ListingTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.zimdump = write_script(self.dir.name, "zimdump", "cat <<'EOF'\n" + LISTING + "EOF")
+        self.zim = str(Path(self.dir.name) / "book.zim")
+
+    def test_html_text_and_pdf_are_indexable(self):
+        self.assertEqual(
+            list(zimrag_index.iter_articles(self.zimdump, self.zim, 0)),
+            [
+                ("How to start a vegetable garden", "A/garden.pdf", "application/pdf"),
+                ("Garden page", "A/page.html", "text/html"),
+                ("Notes", "A/notes.txt", "text/plain; charset=utf-8"),
+            ],
+        )
+
+    def test_limit_counts_only_indexable_entries(self):
+        entries = list(zimrag_index.iter_articles(self.zimdump, self.zim, 1))
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0][2], "application/pdf")
+
+
+class SelectionTests(unittest.TestCase):
+    def test_no_patterns_matches_everything(self):
+        self.assertTrue(zimrag_index.selection_match(None, "a", "b"))
+
+    def test_any_pattern_in_any_value_case_insensitive(self):
+        self.assertTrue(zimrag_index.selection_match(["garden"], "How to Start a Vegetable Garden"))
+        self.assertTrue(zimrag_index.selection_match(["GARDEN"], "files/Garden Notes.pdf"))
+        self.assertFalse(zimrag_index.selection_match(["garden"], "files/foraging (2).pdf"))
+
+
+class PdfTextTests(unittest.TestCase):
+    class Page:
+        def __init__(self, text):
+            self.text = text
+
+        def extract_text(self):
+            return self.text
+
+    class Reader:
+        pages: list = []
+
+        def __init__(self, _stream):
+            self.pages = list(PdfTextTests.Reader.pages)
+
+    def fake_pypdf(self, pages, error=None):
+        reader = self.Reader
+
+        def factory(stream):
+            if error:
+                raise error
+            instance = reader(stream)
+            instance.pages = pages
+            return instance
+
+        module = types.ModuleType("pypdf")
+        module.PdfReader = factory
+        return mock.patch.dict(sys.modules, {"pypdf": module})
+
+    def test_joins_pages(self):
+        with self.fake_pypdf([self.Page("biennials bloom"), self.Page("in their second year")]):
+            text = zimrag_index.extract_pdf_text(b"%PDF-fake")
+        self.assertIn("biennials bloom", text)
+        self.assertIn("in their second year", text)
+
+    def test_reports_a_pdf_without_a_text_layer(self):
+        stderr = io.StringIO()
+        with self.fake_pypdf([self.Page("")]), redirect_stderr(stderr):
+            text = zimrag_index.extract_pdf_text(b"%PDF-fake", "A/garden.pdf")
+        self.assertEqual(text, "")
+        self.assertIn("no text layer", stderr.getvalue())
+
+    def test_reports_a_broken_pdf(self):
+        stderr = io.StringIO()
+        with self.fake_pypdf([], error=ValueError("broken xref")), redirect_stderr(stderr):
+            text = zimrag_index.extract_pdf_text(b"%PDF-fake", "A/garden.pdf")
+        self.assertEqual(text, "")
+        self.assertIn("broken xref", stderr.getvalue())
+
+
+class InstallTests(unittest.TestCase):
+    def test_index_dir_matches_the_device_derivation(self):
+        zim = Path("/srv/kiwix/zim/zimgit-post-disaster_en_2024-05.zim")
+        self.assertEqual(
+            rag.index_dir_name(zim),
+            "zimgit-post-disaster_en_2024-05_badeb8ab_rag_index",
+        )
+
+    def test_install_hint_copies_into_that_directory(self):
+        zim = Path("/srv/kiwix/zim/book.zim")
+        lines = rag.install_hint(Path("/tmp/book_x_rag_index"), zim)
+        target = f"/srv/kiwix/zim/{rag.index_dir_name(zim)}"
+        self.assertIn(target, lines[0])
+        self.assertIn(f"chown -R ktemata:kiwix {target}", lines[1])
+
+    def test_missing_zim_is_an_error(self):
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(rag.RagError):
+            rag.build(Path(directory) / "missing.zim", Path(directory) / "cache")
+
+
+if __name__ == "__main__":
+    unittest.main()

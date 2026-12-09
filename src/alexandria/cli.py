@@ -13,6 +13,8 @@ from .collections import GENRES
 from .config import ConfigError, load_config
 from .library import write_library
 from .net import Fetcher
+from .rag import RagError, index_dir_name, install_hint
+from .rag import build as build_rag
 from .toc import TocIssue, audit_archive, compare_with_online, entries_from_archive, online_contents
 from .workflow import Workflow
 from .zim import verify_zim
@@ -78,6 +80,32 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--rag",
+        nargs="+",
+        type=Path,
+        metavar="ZIM",
+        help="build a KiwixRAG vector index for these ZIM files and exit (Ktemata device reads it)",
+    )
+    parser.add_argument(
+        "--rag-match",
+        action="append",
+        metavar="SUBSTR",
+        help="with --rag: only entries whose path or title contains SUBSTR (repeatable)",
+    )
+    parser.add_argument(
+        "--rag-match-text",
+        action="append",
+        metavar="SUBSTR",
+        help="with --rag: only entries whose extracted text contains SUBSTR (repeatable)",
+    )
+    parser.add_argument("--rag-limit", type=int, default=0, metavar="N", help="with --rag: index at most N entries")
+    parser.add_argument(
+        "--rag-cache",
+        type=Path,
+        metavar="DIR",
+        help="with --rag: KiwixRAG checkout and virtualenv (default: cache/rag)",
+    )
+    parser.add_argument(
         "--offline",
         action="store_true",
         help="with --check-toc, skip the comparison against gutenberg.org",
@@ -88,6 +116,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.rag:
+        return _rag(args)
 
     if args.verify:
         return _verify(args.verify)
@@ -163,6 +194,30 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {report.line()}")
     if skipped:
         print(f"Skipped {len(skipped)} book(s); use --force to rebuild them.")
+    return 1 if failures else 0
+
+
+def _rag(args) -> int:
+    """Build vector indexes for --rag, printing how each one reaches the device."""
+    cache = args.rag_cache or Path("cache/rag")
+    failures = 0
+    for zim in args.rag:
+        try:
+            built = build_rag(
+                zim,
+                cache,
+                match=tuple(args.rag_match or ()),
+                match_text=tuple(args.rag_match_text or ()),
+                limit=args.rag_limit,
+            )
+        except RagError as exc:
+            failures += 1
+            print(f"error: {zim}: {exc}", file=sys.stderr)
+            continue
+        print(f"built {built}")
+        for line in install_hint(built, Path(zim)):
+            print(f"  {line}")
+        print(f"  # device directory: {index_dir_name(Path(zim))}")
     return 1 if failures else 0
 
 

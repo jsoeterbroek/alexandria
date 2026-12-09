@@ -29,6 +29,38 @@ ZIMs built outside the descriptor still join a shelf when their tags carry its
 plain name; `make library` picks up, for example, a YouTube playlist built with
 `uv run python yt2zim.py --descriptor input/youtube.yaml`.
 
+## ZIM vector indexes (Ktemata)
+
+Ktemata's admin page can answer questions over a ZIM through a local vector
+index. Building that index is work: the 615 MB post-disaster archive is ~49k
+chunks and halts the Pi under the sustained load, so Alexandria builds it here
+and only the finished Chroma directory travels to the device.
+
+```bash
+make rag ZIM=/path/to/book.zim                      # full index
+make rag ZIM=/path/to/book.zim RAGFLAGS="--rag-match-text biennial"
+make rag ZIM=/path/to/book.zim RAGFLAGS="--rag-match foraging --rag-limit 4"
+```
+
+The first run clones a pinned KiwixRAG into `cache/rag/kiwixrag`, creates its
+virtualenv, installs the CPU embedding stack and downloads the BGE model; later
+runs reuse it. Articles are chunked at 500 characters and embedded with
+`BAAI/bge-base-en-v1.5`, PDF entries included — their text is extracted with
+`pypdf`, so a scanned PDF without a text layer contributes nothing.
+
+`--rag-match`, `--rag-match-text` and `--rag-limit` select a subset; a subset
+index is honest about what it contains and replaces the archive's previous
+index. The command prints the copy, ownership and status-check commands. The
+device directory is named from the *device* ZIM path, so build anywhere:
+
+```bash
+rsync -a output/book_<hash>_rag_index/ ktemata@ktemata-wifi:/srv/kiwix/zim/book_<hash>_rag_index/
+ssh ktemata@ktemata-wifi 'sudo chown -R ktemata:kiwix /srv/kiwix/zim/book_<hash>_rag_index'
+```
+
+`chromadb==1.5.9` is pinned because the index format must open on the device;
+the collection is always `kiwix_chunks`.
+
 ## Usage
 
 ```bash

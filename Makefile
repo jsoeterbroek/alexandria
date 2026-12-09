@@ -10,11 +10,15 @@ YTFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync rag gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+
+rag: sync ## Build a KiwixRAG vector index for a ZIM: make rag ZIM=output/book.zim (RAGFLAGS=--rag-match-text X)
+	@test -n "$(ZIM)" || { echo "usage: make rag ZIM=<path.zim>" >&2; exit 2; }
+	$(PYTHON) -m alexandria --rag "$(ZIM)" $(RAGFLAGS)
 
 sync: ## Create/refresh the uv environment
 	$(UV) sync
