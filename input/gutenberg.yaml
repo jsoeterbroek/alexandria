@@ -1006,9 +1006,6 @@ books:
   - id: 22295
     title: "On Prayer and The Contemplative Life"
     author: "Thomas Aquinas"
-  - id: 23306
-    title: "Meditationes de prima philosophia"
-    author: "René Descartes"
   - id: 24076
     title: "Vegetable Dyes"  # rebuild list
     author: "Ethel Mairet"
