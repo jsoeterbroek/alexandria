@@ -544,6 +544,9 @@ books:
   - id: 7491
     title: "De Amicitia, Scipio's Dream"
     author: "Marcus Tullius Cicero"
+  - id: 8147
+    title: "The Man Who Would Be King"
+    author: "Rudyard Kipling"
   - id: 8738
     title: "Fasti"
     author: "Ovid"
