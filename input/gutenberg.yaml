@@ -1380,10 +1380,8 @@ books:
     title: "Seven pillars of wisdom"
     author: "T. E. Lawrence"
   - id: 13476
+    title: "Experiments with Alternate Currents of High Potential and High Frequency"
     author: "Nikola Tesla"
-  - id: 24032
-    title: "The Tempest"
-    author: "William Shakespeare"
   - id: 48870
     title: "Early Lives of Charlemagne"
     author: "Einhard"
@@ -1571,7 +1569,6 @@ genres:
     - 7178
     - 7849
     - 14591
-    - 24032
     - 25344
     - 28054
     - 36034
