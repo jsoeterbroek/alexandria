@@ -10,7 +10,7 @@ from pathlib import Path
 import pycountry
 
 from .models import BookMeta
-from .net import USER_AGENT, Fetcher
+from .net import USER_AGENT, Fetcher, tls_context
 
 _RDF_NS = {
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -54,7 +54,7 @@ def site_status(timeout: float = 10.0) -> tuple[bool, str]:
     """
     try:
         request = urllib.request.Request(SITE_URL, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout, context=tls_context()) as response:
             status = response.status
             body = response.read(200_000).decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:

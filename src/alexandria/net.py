@@ -3,14 +3,30 @@
 from __future__ import annotations
 
 import os
+import ssl
 import threading
 import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
+import certifi
+
 USER_AGENT = "alexandria/0.1 (personal Project Gutenberg ZIM collection)"
+
+
+@lru_cache(maxsize=1)
+def tls_context() -> ssl.SSLContext:
+    """TLS context backed by certifi's roots.
+
+    The OpenSSL that uv builds Python against defaults to the OS store, which
+    on macOS lags behind and is missing roots Gutenberg's CDN now chains to
+    (``SSL.com TLS RSA Root CA 2022``).  certifi ships current Mozilla roots and
+    is already installed for curl-cffi.
+    """
+    return ssl.create_default_context(cafile=certifi.where())
 
 
 class FetchError(RuntimeError):
@@ -37,7 +53,7 @@ class Fetcher:
         for attempt in range(1, self.retries + 1):
             try:
                 request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                with urllib.request.urlopen(request, timeout=self.timeout, context=tls_context()) as response:
                     payload = response.read()
                 if not payload:
                     raise FetchError(f"empty response from {url}")

@@ -220,10 +220,12 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Alexandria
-/output/
+/output
 /cache/
 /input/top_100.txt
 
 .DS_Store
 TruePrepper/
 input/pdf/
+
+uv.lock
