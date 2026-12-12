@@ -255,6 +255,12 @@ books:
   - id: 1513
     title: "Romeo and Juliet"  # top-100 #9
     author: "William Shakespeare"
+  - id: 1524
+    title: "Hamlet"
+    author: "William Shakespeare"
+  - id: 1533
+    title: "Macbeth"
+    author: "William Shakespeare"
   - id: 1661
     title: "The Adventures of Sherlock Holmes"  # top-100 #5
     author: "Arthur Conan Doyle"
@@ -1363,6 +1369,9 @@ books:
     author: "T. E. Lawrence"
   - id: 13476
     author: "Nikola Tesla"
+  - id: 24032
+    title: "The Tempest"
+    author: "William Shakespeare"
   - id: 48870
     title: "Early Lives of Charlemagne"
     author: "Einhard"
@@ -1392,7 +1401,6 @@ genres:
     - 521
     - 829
     - 996
-    - 1513
     - 1727
     - 2085
     - 2199
@@ -1518,6 +1526,9 @@ genres:
     - 1342
     - 1399
     - 1400
+    - 1513
+    - 1524
+    - 1533
     - 1661
     - 1754
     - 1756
@@ -1544,6 +1555,7 @@ genres:
     - 7178
     - 7849
     - 14591
+    - 24032
     - 25344
     - 28054
     - 36034
