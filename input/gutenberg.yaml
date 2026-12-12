@@ -255,8 +255,17 @@ books:
   - id: 1513
     title: "Romeo and Juliet"  # top-100 #9
     author: "William Shakespeare"
+  - id: 1523
+    title: "As You Like It"
+    author: "William Shakespeare"
   - id: 1524
     title: "Hamlet"
+    author: "William Shakespeare"
+  - id: 1532
+    title: "King Lear"
+    author: "William Shakespeare"
+  - id: 1540
+    title: "The Tempest"
     author: "William Shakespeare"
   - id: 1533
     title: "Macbeth"
@@ -340,6 +349,9 @@ books:
   - id: 2226
     title: "Kim"
     author: "Rudyard Kipling"
+  - id: 2267
+    title: "Othello"
+    author: "William Shakespeare"
   - id: 2383
     title: "The Canterbury Tales, and Other Poems"  # rebuild list
     author: "Geoffrey Chaucer"
@@ -1527,14 +1539,18 @@ genres:
     - 1399
     - 1400
     - 1513
+    - 1523
     - 1524
+    - 1532
     - 1533
+    - 1540
     - 1661
     - 1754
     - 1756
     - 2040
     - 2166
     - 2226
+    - 2267
     - 2413
     - 2429
     - 2500
@@ -1695,7 +1711,6 @@ genres:
     - 18569
     - 19322
     - 19796
-    - 23306
     - 25012
     - 25830
     - 29510
