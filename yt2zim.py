@@ -39,6 +39,7 @@ INDEX_PATH = "index.html"
 LANGUAGE = "eng"
 SCRAPER = "yt2zim"
 SUBTITLE_LANGS = "en.*"
+CONNECTIONS = 8
 
 
 @dataclass(frozen=True)
@@ -233,8 +234,19 @@ def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None)
     fmt = f"bv*[height<={quality}][ext=mp4]+ba[ext=m4a]/b[height<={quality}]/b"
     if quality <= 0:
         fmt = "bv*[ext=mp4]+ba[ext=m4a]/b"
+    if shutil.which("aria2c"):
+        # One connection is throttled hard by YouTube; aria2c opens several.
+        downloader = [
+            "--downloader",
+            "aria2c",
+            "--downloader-args",
+            f"aria2c:-x {CONNECTIONS} -s {CONNECTIONS} -k 1M",
+        ]
+    else:
+        downloader = ["--concurrent-fragments", str(CONNECTIONS)]
     command = _yt_dlp(
-        [
+        downloader
+        + [
             "--no-playlist",
             "--retries",
             "10",
