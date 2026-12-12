@@ -106,6 +106,10 @@ uv run python yt2zim.py --list --descriptor input/youtube.yaml
 ZIM files are written to `output/`, one per book; downloads are cached in
 `cache/`.
 
+YouTube refuses anonymous downloads ("Sign in to confirm you're not a bot"),
+so `input/youtube.yaml` sets `cookies_from_browser` to a browser profile that
+is signed in; `--cookies-from-browser` overrides it.
+
 ### Descriptor
 
 `input/gutenberg.yaml` lists the books to convert, sorted by ebook id:

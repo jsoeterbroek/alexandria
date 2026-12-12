@@ -8,9 +8,15 @@
 # `category` selects the Kiwix library file that lists the ZIM. Optional
 # `quality` (max video height, 0 = best) and `limit` (first N lectures)
 # override the command-line defaults per playlist.
+#
+# `cookies_from_browser` is passed to yt-dlp unchanged; YouTube now answers
+# anonymous downloads with "Sign in to confirm you're not a bot". Any browser
+# spec works (`firefox`, `chrome`, `chrome:<profile-dir>`); it can also be set
+# per playlist to use a different account.
 
 output: output
 cache: cache/youtube
+cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
 
 playlists:
   - url: "https://www.youtube.com/playlist?list=PL77A337915A76F660"

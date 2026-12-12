@@ -509,12 +509,14 @@ class Job:
     category: str | None = None
     quality: int | None = None
     limit: int | None = None
+    cookies: str | None = None
 
 
 @dataclass(frozen=True)
 class Descriptor:
     output: Path | None
     cache: Path | None
+    cookies: str | None
     jobs: tuple[Job, ...]
 
 
@@ -541,6 +543,15 @@ def _optional_int(raw: dict[str, object], key: str, index: int, minimum: int) ->
     return value
 
 
+def _optional_text(raw: dict[str, object], key: str, where: str) -> str | None:
+    value = raw.get(key)
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise DescriptorError(f"{where}: '{key}' must be a non-empty string, got {value!r}")
+    return value.strip()
+
+
 def _job(raw: object, index: int) -> Job:
     if isinstance(raw, str):
         raw = {"url": raw}
@@ -563,6 +574,7 @@ def _job(raw: object, index: int) -> Job:
         category=category,
         quality=_optional_int(raw, "quality", index, 0),
         limit=_optional_int(raw, "limit", index, 1),
+        cookies=_optional_text(raw, "cookies_from_browser", f"playlist #{index + 1}"),
     )
 
 
@@ -603,9 +615,11 @@ def load_descriptor(path: Path) -> Descriptor:
 
     output = data.get("output")
     cache = data.get("cache")
+    cookies = _optional_text(data, "cookies_from_browser", "descriptor")
     return Descriptor(
         output=Path(str(output)).expanduser() if output else None,
         cache=Path(str(cache)).expanduser() if cache else None,
+        cookies=cookies,
         jobs=tuple(jobs),
     )
 
@@ -742,7 +756,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.url:
         jobs = [Job(url=args.url, category=args.category, quality=args.quality, limit=args.limit)]
-        descriptor_output = descriptor_cache = None
+        descriptor_output = descriptor_cache = descriptor_cookies = None
     else:
         path = args.descriptor or DEFAULT_DESCRIPTOR
         try:
@@ -752,6 +766,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         jobs = list(descriptor.jobs)
         descriptor_output, descriptor_cache = descriptor.output, descriptor.cache
+        descriptor_cookies = descriptor.cookies
 
     output = args.output or descriptor_output or DEFAULT_OUTPUT
     cache = args.cache or descriptor_cache or DEFAULT_CACHE
@@ -765,7 +780,7 @@ def main(argv: list[str] | None = None) -> int:
             quality=DEFAULT_QUALITY if quality is None else quality,
             category=job.category or args.category,
             limit=args.limit if args.limit is not None else job.limit,
-            cookies=args.cookies_from_browser,
+            cookies=args.cookies_from_browser or job.cookies or descriptor_cookies,
             force=args.force,
             list_only=args.list,
         )
