@@ -25,3 +25,12 @@ playlists:
   - url: "https://www.youtube.com/playlist?list=PL023BCE5134243987"
     title: "Yale - Introduction to Ancient Greek History with Donald Kagan"
     category: history
+  - url: "https://www.youtube.com/playlist?list=PL3A8E6CE294860A24"
+    title: "Yale - European Civilization, 1648--1945 with John Merriman"
+    category: history
+  - url: "https://www.youtube.com/playlist?list=PLFE3074A4CB751B2B"
+    title: "Yale - Fundamentals of Physics with Ramamurti Shankar"
+    category: science
+  - url: "https://www.youtube.com/playlist?list=PLD07B2225BB40E582"
+    title: "Yale - Fundamentals of Physics II with Ramamurti Shankar"
+    category: science
