@@ -20,10 +20,12 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from collections.abc import Iterator
+from html import unescape
 
 # Keep the BGE cache inside the KiwixRAG install so systemd units with ProtectHome can read it.
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +73,7 @@ def selection_match(patterns: list[str] | None, *values: str) -> bool:
 
 
 def iter_articles(zimdump: str, zim: str, limit: int) -> Iterator[tuple[str, str, str]]:
-    """Yield (title, href, mime) for indexable entries: HTML, plain text and PDF."""
+    """Yield (title, href, mime) for indexable entries: HTML, plain text, PDF and subtitles."""
     process = subprocess.Popen(
         [zimdump, "list", "--details", zim],
         stdout=subprocess.PIPE,
@@ -97,7 +99,10 @@ def iter_articles(zimdump: str, zim: str, limit: int) -> Iterator[tuple[str, str
                 continue
             mime = stripped.split(":", 1)[1].strip().lower()
             if not (
-                mime.startswith("text/html") or mime.startswith("text/plain") or mime.startswith("application/pdf")
+                mime.startswith("text/html")
+                or mime.startswith("text/plain")
+                or mime.startswith("text/vtt")
+                or mime.startswith("application/pdf")
             ):
                 path = ""
                 continue
@@ -122,6 +127,23 @@ def iter_articles(zimdump: str, zim: str, limit: int) -> Iterator[tuple[str, str
         process.stderr.close()
     if count == 0 and process.returncode not in (0, -15, 143):
         fail(f"zimdump list --details failed for {zim}: {stderr or 'unknown error'}")
+
+
+def vtt_text(raw: str) -> str:
+    """Strip WebVTT cues down to their text, folding the rolling repeats of auto-captions."""
+    lines: list[str] = []
+    for line in raw.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("WEBVTT", "NOTE", "Kind:", "Language:")) or "-->" in stripped:
+            continue
+        if stripped.isdigit():  # cue identifier
+            continue
+        stripped = re.sub(r"<[^>]*>", "", stripped)
+        stripped = unescape(stripped).replace("\u200b", "").strip()
+        if not stripped or (lines and lines[-1] == stripped):
+            continue
+        lines.append(stripped)
+    return "\n".join(lines)
 
 
 def read_article(zimdump: str, zim: str, href: str) -> str:
@@ -259,6 +281,8 @@ def main() -> int:
                 continue
             if mime.startswith("application/pdf"):
                 text = "\n".join(line.strip() for line in raw.splitlines() if line.strip())
+            elif mime.startswith("text/vtt"):
+                text = vtt_text(raw)
             else:
                 parser = HTMLParserWithLinks()
                 parser.feed(raw)

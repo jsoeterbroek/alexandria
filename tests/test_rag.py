@@ -26,6 +26,9 @@ title: Garden page
 path: A/notes.txt
 title: Notes
 * mime-type: text/plain; charset=utf-8
+path: A/lecture.vtt
+title: A/lecture.vtt
+* mime-type: text/vtt
 path: A/photo.png
 title: Photo
 * mime-type: image/png
@@ -53,6 +56,7 @@ class ListingTests(unittest.TestCase):
                 ("How to start a vegetable garden", "A/garden.pdf", "application/pdf"),
                 ("Garden page", "A/page.html", "text/html"),
                 ("Notes", "A/notes.txt", "text/plain; charset=utf-8"),
+                ("A/lecture.vtt", "A/lecture.vtt", "text/vtt"),
             ],
         )
 
@@ -60,6 +64,20 @@ class ListingTests(unittest.TestCase):
         entries = list(zimrag_index.iter_articles(self.zimdump, self.zim, 1))
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0][2], "application/pdf")
+
+
+class VttTextTests(unittest.TestCase):
+    def test_cues_become_plain_text_without_repeats(self):
+        raw = (
+            "WEBVTT\nKind: captions\nLanguage: en\n\n"
+            "1\n00:00:01.000 --> 00:00:03.000\n<c>Rome</c> was founded\n\n"
+            "2\n00:00:03.000 --> 00:00:05.000\nRome was founded\n\n"
+            "00:00:05.000 --> 00:00:07.000\nin 753 BC &amp; grew\n"
+        )
+        self.assertEqual(zimrag_index.vtt_text(raw), "Rome was founded\nin 753 BC & grew")
+
+    def test_timing_only_transcript_is_empty(self):
+        self.assertEqual(zimrag_index.vtt_text("WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n"), "")
 
 
 class SelectionTests(unittest.TestCase):
