@@ -34,3 +34,6 @@ playlists:
   - url: "https://www.youtube.com/playlist?list=PLD07B2225BB40E582"
     title: "Yale - Fundamentals of Physics II with Ramamurti Shankar"
     category: science
+  - url: "https://www.youtube.com/playlist?list=PLlwDyTIHvxgZwoiRPJ70KzjcrC7iW3xvl"
+    title: "Richard Feynman Lectures"
+    category: science
