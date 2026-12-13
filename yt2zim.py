@@ -231,46 +231,47 @@ def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None)
     """Download one video with its English subtitles, thumbnail and info JSON."""
     folder = cache / entry.video_id
     folder.mkdir(parents=True, exist_ok=True)
-    fmt = f"bv*[height<={quality}][ext=mp4]+ba[ext=m4a]/b[height<={quality}]/b"
-    if quality <= 0:
-        fmt = "bv*[ext=mp4]+ba[ext=m4a]/b"
+    # Video-only DASH first: the progressive fallback stalls on YouTube's range limits.
+    video = f"bv[height<={quality}][ext=mp4]" if quality > 0 else "bv[ext=mp4]"
+    progressive = f"b[height<={quality}]/b" if quality > 0 else "b"
+    fmt = f"{video}+ba[ext=m4a]/{video}+ba/{progressive}"
+    flags = [
+        "--no-playlist",
+        "--retries",
+        "10",
+        "--fragment-retries",
+        "10",
+        "--merge-output-format",
+        "mp4",
+        "-f",
+        fmt,
+        "--write-subs",
+        "--write-auto-subs",
+        "--sub-langs",
+        SUBTITLE_LANGS,
+        "--convert-subs",
+        "vtt",
+        "--write-info-json",
+        "--write-thumbnail",
+        "-o",
+        str(folder / "%(id)s.%(ext)s"),
+        entry.url,
+    ]
+    attempts = [["--concurrent-fragments", str(CONNECTIONS)]]
     if shutil.which("aria2c"):
         # One connection is throttled hard by YouTube; aria2c opens several.
-        downloader = [
-            "--downloader",
-            "aria2c",
-            "--downloader-args",
-            f"aria2c:-x {CONNECTIONS} -s {CONNECTIONS} -k 1M",
-        ]
-    else:
-        downloader = ["--concurrent-fragments", str(CONNECTIONS)]
-    command = _yt_dlp(
-        downloader
-        + [
-            "--no-playlist",
-            "--retries",
-            "10",
-            "--fragment-retries",
-            "10",
-            "--merge-output-format",
-            "mp4",
-            "-f",
-            fmt,
-            "--write-subs",
-            "--write-auto-subs",
-            "--sub-langs",
-            SUBTITLE_LANGS,
-            "--convert-subs",
-            "vtt",
-            "--write-info-json",
-            "--write-thumbnail",
-            "-o",
-            str(folder / "%(id)s.%(ext)s"),
-            entry.url,
-        ],
-        cookies,
-    )
-    result = subprocess.run(command)
+        # It 404s on some videos, so the native downloader stays as a fallback.
+        args = f"aria2c:-x {CONNECTIONS} -s {CONNECTIONS} -k 1M"
+        attempts.insert(0, ["--downloader", "aria2c", "--downloader-args", args])
+    for attempt, downloader in enumerate(attempts):
+        if attempt:
+            print(f"{entry.video_id}: retrying with the native downloader", file=sys.stderr)
+            # aria2c preallocates the target, so a leftover part cannot be resumed safely.
+            for stale in [*folder.glob(f"{entry.video_id}*.part"), *folder.glob(f"{entry.video_id}*.aria2")]:
+                stale.unlink()
+        result = subprocess.run(_yt_dlp(downloader + flags, cookies))
+        if result.returncode == 0:
+            break
     if result.returncode != 0:
         raise RuntimeError(f"{entry.video_id}: yt-dlp failed with exit code {result.returncode}")
 
