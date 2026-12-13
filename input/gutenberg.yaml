@@ -676,6 +676,9 @@ books:
   - id: 38145
     title: "Human, All Too Human"
     author: "Friedrich Nietzsche"
+  - id: 38219
+    title: "A General Introduction to Psychoanalysis"
+    author: "Sigmund Freud"
   - id: 38226
     title: "Thoughts Out of Season, Part 2"
     author: "Friedrich Nietzsche"
@@ -790,6 +793,9 @@ books:
   - id: 57513
     title: "Plutarch's Romane Questions"
     author: "Plutarch"
+  - id: 57532
+    title: "Passages from the Life of a Philosopher"
+    author: "Charles Babbage"
   - id: 57999
     title: "The Tragedies of Seneca"
     author: "Seneca"
@@ -1201,6 +1207,9 @@ books:
   - id: 47836
     title: "The Matron's Manual of Midwifery"  # rebuild list
     author: "Frederick Hollick"
+  - id: 48225
+    title: "Collected Papers on Analytical Psychology"
+    author: "C. G. Jung"
   - id: 48433
     title: "Kant's Critique of Judgement"
     author: "Immanuel Kant"
@@ -1281,6 +1290,15 @@ books:
   - id: 65404
     title: "Of the Buildings of Justinian"
     author: "Procopius"
+  - id: 65903
+    title: "Psychology of the Unconscious"
+    author: "C. G. Jung"
+  - id: 66041
+    title: "The Theory of Psychoanalysis"
+    author: "C. G. Jung"
+  - id: 66048
+    title: "The Interpretation of Dreams"
+    author: "Sigmund Freud"
   - id: 66057
     title: "The Tale of Genji"  # rebuild list
     author: "Murasaki Shikibu"
@@ -1728,6 +1746,7 @@ genres:
     - 35630
     - 37841
     - 38145
+    - 38219
     - 38226
     - 38427
     - 39064
@@ -1743,6 +1762,7 @@ genres:
     - 44929
     - 45109
     - 45988
+    - 48225
     - 48433
     - 50966
     - 51220
@@ -1765,6 +1785,9 @@ genres:
     - 56075
     - 58169
     - 64858
+    - 65903
+    - 66041
+    - 66048
     - 70091
     - 70850
     - 76464
@@ -1783,6 +1806,7 @@ genres:
     - 33283
     - 39713
     - 57493
+    - 57532
     - 59058
     - 59131
     - 60230
