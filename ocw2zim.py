@@ -24,7 +24,7 @@ import zipfile
 from dataclasses import dataclass
 from html import unescape
 from pathlib import Path, PurePosixPath
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from libzim.writer import Creator, FileProvider, Hint, Item, StringProvider
 
@@ -34,6 +34,11 @@ LANGUAGE = "eng"
 SCRAPER = "ocw2zim"
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 TAG_RE = re.compile(r"<[^>]+>")
+YOUTUBE_RE = re.compile(
+    r"https?://(?:www\.)?(?:youtube\.com/(?:watch\?v=|embed/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})[^\"'\s>]*"
+)
+ARCHIVE_RE = re.compile(r"https?://archive\.org/download/[^\"'\s>]+\.mp4")
+QUALITY = 480
 
 
 @dataclass(frozen=True)
@@ -49,10 +54,27 @@ class Options:
     output: Path
     cache: Path
     force: bool
+    cookies: str | None = None
 
 
 class CourseError(ValueError):
     pass
+
+
+@dataclass(frozen=True)
+class Media:
+    """One video: its source key, archive paths and display title."""
+
+    key: str
+    video: Path
+    path: str
+    subtitle: Path | None
+    subtitle_path: str | None
+    title: str
+
+    @property
+    def page(self) -> str:
+        return self.path.rsplit(".", 1)[0] + ".html"
 
 
 class _HtmlItem(Item):
@@ -174,7 +196,113 @@ def mimetype(path: Path) -> str:
     return guessed or "application/octet-stream"
 
 
-def build_zim(course: Course, site: Path, target: Path) -> None:
+def collect_media(site: Path) -> tuple[list[str], list[str]]:
+    """Return the YouTube ids and archive.org MP4 URLs referenced by the site."""
+    youtube: set[str] = set()
+    archive: set[str] = set()
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        youtube.update(YOUTUBE_RE.findall(text))
+        archive.update(ARCHIVE_RE.findall(text))
+    return sorted(youtube), sorted(archive)
+
+
+def _archive_name(url: str) -> str:
+    return PurePosixPath(urlparse(url).path).name
+
+
+def _download_archive(url: str, cache: Path) -> Path:
+    target = cache / "videos" / _archive_name(url)
+    if not target.is_file():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        print(f"downloading {url}")
+        with urllib.request.urlopen(url, timeout=600) as response, target.open("wb") as handle:  # noqa: S310
+            shutil.copyfileobj(response, handle)
+    return target
+
+
+def download_media(site: Path, cache: Path, cookies: str | None) -> dict[str, Media]:
+    """Fetch every referenced video; keys are YouTube ids or archive.org URLs."""
+    import yt2zim
+
+    youtube, archive = collect_media(site)
+    media: dict[str, Media] = {}
+    for video_id in youtube:
+        folder = cache / "youtube"
+        try:
+            download = yt2zim.download_media(
+                yt2zim.Entry(0, video_id, video_id, None, f"https://www.youtube.com/watch?v={video_id}"),
+                folder,
+                QUALITY,
+                cookies,
+            )
+        except (RuntimeError, OSError) as exc:
+            print(f"warning: {video_id}: {exc}", file=sys.stderr)
+            continue
+        subtitle = download.subtitle
+        media[video_id] = Media(
+            key=video_id,
+            video=download.video,
+            path=f"videos/{video_id}.mp4",
+            subtitle=subtitle,
+            subtitle_path=f"videos/{subtitle.name}" if subtitle else None,
+            title=str(download.info.get("title") or video_id),
+        )
+    for url in archive:
+        try:
+            path = _download_archive(url, cache)
+        except OSError as exc:
+            print(f"warning: {url}: {exc}", file=sys.stderr)
+            continue
+        name = _archive_name(url)
+        media[url] = Media(
+            key=url,
+            video=path,
+            path=f"videos/{name}",
+            subtitle=None,
+            subtitle_path=None,
+            title=file_title(Path(name)),
+        )
+    return media
+
+
+def rewrite_media(html: str, media: dict[str, Media]) -> str:
+    def youtube(match: re.Match[str]) -> str:
+        item = media.get(match.group(1))
+        return "/" + item.page if item else match.group(0)
+
+    html = YOUTUBE_RE.sub(youtube, html)
+    for url, item in media.items():
+        if url.startswith("http"):
+            html = html.replace(url, "/" + item.path)
+    return html
+
+
+def player_html(item: Media, course_title: str) -> str:
+    track = ""
+    if item.subtitle_path:
+        track = f'<track kind="subtitles" src="/{item.subtitle_path}" srclang="en" default>'
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{item.title}</title>
+<style>body{{margin:0;background:#000;color:#eee;font:14px system-ui}}video{{width:100%;max-height:100vh}}</style>
+</head><body>
+<video controls preload="metadata" src="/{item.path}">{track}</video>
+<p>{item.title} — {course_title}</p>
+</body></html>
+"""
+
+
+def videos_index(media: dict[str, Media], course_title: str) -> str:
+    items = "\n".join(
+        f'<li><a href="/{item.page}">{item.title}</a></li>' for item in sorted(media.values(), key=lambda m: m.title)
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Videos — {course_title}</title></head>
+<body><h1>Videos</h1><ul>{items}</ul></body></html>
+"""
+
+
+def build_zim(course: Course, site: Path, target: Path, media: dict[str, Media] | None = None) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".part")
     partial.unlink(missing_ok=True)
@@ -190,6 +318,7 @@ def build_zim(course: Course, site: Path, target: Path) -> None:
         with data.open(encoding="utf-8", errors="replace") as handle:
             description = str(json.load(handle).get("course_description") or "").strip()
 
+    media = media or {}
     creator = Creator(partial)
     creator.config_indexing(True, LANGUAGE)
     creator.config_compression("zstd")
@@ -200,10 +329,12 @@ def build_zim(course: Course, site: Path, target: Path) -> None:
             creator.add_metadata("Language", LANGUAGE)
             creator.add_metadata("Scraper", SCRAPER)
             creator.add_metadata("Source", course.url)
+            tags = "_ftindex:yes"
+            if media:
+                tags += ";_videos:yes"
             if course.category:
-                creator.add_metadata("Tags", f"{course.category};_category:{course.category};_ftindex:yes")
-            else:
-                creator.add_metadata("Tags", "_ftindex:yes")
+                tags = f"{course.category};_category:{course.category};" + tags
+            creator.add_metadata("Tags", tags)
             if description:
                 creator.add_metadata("Description", description)
 
@@ -211,6 +342,7 @@ def build_zim(course: Course, site: Path, target: Path) -> None:
                 name = relative[path]
                 if name.endswith((".html", ".htm")):
                     html = rewrite(path.read_text(encoding="utf-8", errors="replace"), slug(course.url))
+                    html = rewrite_media(html, media)
                     path.write_text(html, encoding="utf-8")
                     creator.add_item(_HtmlItem(name, page_title(html, file_title(path)), html))
                 else:
@@ -222,6 +354,15 @@ def build_zim(course: Course, site: Path, target: Path) -> None:
                 if index in relative.values():
                     creator.add_redirection(f"{directory}/", directory, index, {})
                     creator.add_redirection(directory, directory, index, {})
+            if media:
+                creator.add_item(_HtmlItem("videos/index.html", "Videos", videos_index(media, course.title)))
+                for item in media.values():
+                    creator.add_item(_HtmlItem(item.page, item.title, player_html(item, course.title)))
+                    creator.add_item(_FileItem(item.path, item.video, item.title, "video/mp4", compress=False))
+                    if item.subtitle and item.subtitle_path:
+                        creator.add_item(
+                            _FileItem(item.subtitle_path, item.subtitle, f"{item.title} (subtitles)", "text/vtt", True)
+                        )
             creator.set_mainpath(INDEX_PATH)
     except BaseException:
         partial.unlink(missing_ok=True)
@@ -230,7 +371,7 @@ def build_zim(course: Course, site: Path, target: Path) -> None:
     partial.replace(target)
 
 
-def load_descriptor(path: Path) -> tuple[Path, Path, tuple[Course, ...]]:
+def load_descriptor(path: Path) -> tuple[Path, Path, str | None, tuple[Course, ...]]:
     import yaml
 
     try:
@@ -243,6 +384,9 @@ def load_descriptor(path: Path) -> tuple[Path, Path, tuple[Course, ...]]:
         raise CourseError(f"{path}: expected a mapping")
     cache = Path(str(raw.get("cache") or "cache/ocw")).expanduser()
     output = Path(str(raw.get("output") or "output")).expanduser()
+    cookies = raw.get("cookies_from_browser")
+    if cookies is not None and not isinstance(cookies, str):
+        raise CourseError(f"{path}: 'cookies_from_browser' must be a string")
     entries = raw.get("courses")
     if not isinstance(entries, list) or not entries:
         raise CourseError(f"{path}: 'courses' must be a non-empty list")
@@ -255,7 +399,7 @@ def load_descriptor(path: Path) -> tuple[Path, Path, tuple[Course, ...]]:
             raise CourseError(f"{path}: course #{index}: 'title' must be a string")
         category = str(entry["category"]).strip() if entry.get("category") else None
         courses.append(Course(url=entry["url"], title=title.strip(), category=category))
-    return output, cache, tuple(courses)
+    return output, cache, cookies.strip() if cookies else None, tuple(courses)
 
 
 def run_course(course: Course, options: Options) -> bool:
@@ -273,8 +417,11 @@ def run_course(course: Course, options: Options) -> bool:
             archive.write_bytes(fetch(zip_url(course, options.cache)))
         print(f"{name}: extracting {archive.stat().st_size // 2**20} MiB")
         extract(archive, site)
+    media = download_media(site, options.cache / slug(course.url), options.cookies)
+    if media:
+        print(f"{name}: {len(media)} video(s)")
     print(f"{name}: packing")
-    build_zim(course, site, target)
+    build_zim(course, site, target, media)
     print(f"wrote {target}")
     return True
 
@@ -287,6 +434,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--category", help="Kiwix shelf category for --url")
     parser.add_argument("--output", type=Path, help="output directory (overrides the descriptor)")
     parser.add_argument("--cache", type=Path, help="download cache (overrides the descriptor)")
+    parser.add_argument("--cookies-from-browser", help="yt-dlp browser spec for YouTube videos")
     parser.add_argument("--force", action="store_true", help="rebuild archives that already exist")
     parser.add_argument("--list", action="store_true", help="list courses without building")
     return parser
@@ -294,6 +442,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    cookies = None
     try:
         if args.url:
             output = args.output or Path("output")
@@ -301,14 +450,15 @@ def main(argv: list[str] | None = None) -> int:
             title = (args.title or slug(args.url).replace("-", " ").title()).strip()
             courses = (Course(url=args.url, title=title, category=args.category),)
         else:
-            output, cache, courses = load_descriptor(args.descriptor)
+            output, cache, cookies, courses = load_descriptor(args.descriptor)
             output = args.output or output
             cache = args.cache or cache
     except CourseError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    options = Options(descriptor=args.descriptor, output=output, cache=cache, force=args.force)
+    cookies = args.cookies_from_browser or cookies
+    options = Options(descriptor=args.descriptor, output=output, cache=cache, force=args.force, cookies=cookies)
     if args.list:
         for course in courses:
             print(f"{course.title}\n  {course.url}\n  category: {course.category or '-'}")

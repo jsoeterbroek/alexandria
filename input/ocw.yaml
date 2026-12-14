@@ -8,6 +8,10 @@
 output: output
 cache: cache/ocw
 
+# Videos referenced by the course pages (YouTube embeds, archive.org MP4s) are
+# downloaded and embedded; YouTube needs a signed-in browser profile.
+cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
+
 courses:
   - url: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-fall-2025/download/"
     title: "MIT 24.01 - Classics of Western Philosophy"

@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -37,6 +38,53 @@ class RewriteTests(unittest.TestCase):
     def test_other_courses_stay_external(self):
         html = '<a href="/courses/other-course/">o</a>'
         self.assertEqual(ocw2zim.rewrite(html, "24-01-x"), html)
+
+
+class MediaTests(unittest.TestCase):
+    def test_collect_finds_youtube_ids_and_archive_mp4s(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            (site / "pages").mkdir()
+            (site / "pages/index.html").write_text(
+                '<iframe src="https://www.youtube.com/embed/abc12345678"></iframe>'
+                '<a href="http://archive.org/download/x/lecture.mp4">v</a>',
+                encoding="utf-8",
+            )
+            youtube, archive = ocw2zim.collect_media(site)
+        self.assertEqual(youtube, ["abc12345678"])
+        self.assertEqual(archive, ["http://archive.org/download/x/lecture.mp4"])
+
+    def test_rewrite_media_points_at_local_players(self):
+        archive_url = "http://archive.org/download/x/lecture.mp4"
+        media = {
+            "abc12345678": ocw2zim.Media(
+                key="abc12345678",
+                video=Path("a.mp4"),
+                path="videos/abc12345678.mp4",
+                subtitle=None,
+                subtitle_path=None,
+                title="Lecture",
+            ),
+            archive_url: ocw2zim.Media(
+                key=archive_url,
+                video=Path("lecture.mp4"),
+                path="videos/lecture.mp4",
+                subtitle=None,
+                subtitle_path=None,
+                title="Excerpt",
+            ),
+        }
+        html = (
+            '<iframe src="https://www.youtube.com/embed/abc12345678?rel=0"></iframe>'
+            f'<video src="{archive_url}"></video>'
+            '<a href="https://www.youtube.com/watch?v=zzzzzzzzzzz">other</a>'
+        )
+        self.assertEqual(
+            ocw2zim.rewrite_media(html, media),
+            '<iframe src="/videos/abc12345678.html"></iframe>'
+            '<video src="/videos/lecture.mp4"></video>'
+            '<a href="https://www.youtube.com/watch?v=zzzzzzzzzzz">other</a>',
+        )
 
 
 class TitleTests(unittest.TestCase):
