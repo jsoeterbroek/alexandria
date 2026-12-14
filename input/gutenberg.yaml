@@ -422,7 +422,7 @@ books:
   - id: 3207
     title: "Leviathan"  # top-100 #33
     author: "Thomas Hobbes"
-    build: false
+    build: true
   - id: 3290
     title: "Valerius Terminus: of the Interpretation of Nature"
     author: "Francis Bacon"
