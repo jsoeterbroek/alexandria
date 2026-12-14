@@ -1,0 +1,20 @@
+# MIT OpenCourseWare courses converted to ZIM archives, one per course.
+#
+# `url` is a course's download page (or the course .zip directly); the script
+# reads the .zip link from that page. `title` names the archive and the
+# catalogue entry; `category` selects the Kiwix shelf. The download and the
+# extracted site are cached under `cache/ocw/<slug>/`.
+
+output: output
+cache: cache/ocw
+
+courses:
+  - url: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-fall-2025/download/"
+    title: "MIT 24.01 - Classics of Western Philosophy"
+    category: philosophy
+  - url: "https://ocw.mit.edu/courses/hst-161-molecular-biology-and-genetics-in-modern-medicine-fall-2007/"
+    title: "MIT HST.161 - Molecular Biology and Genetics in Modern Medicine"
+    category: science
+  - url: "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"
+    title: "MIT 7.01SC - Fundamentals of Biology"
+    category: science
