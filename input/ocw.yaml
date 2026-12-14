@@ -13,6 +13,9 @@ cache: cache/ocw
 cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
 
 courses:
+  - url: "https://ocw.mit.edu/courses/sts-310-history-of-science-fall-2015/"
+    title: "MIT STS.310 - History of Science"
+    category: science
   - url: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-fall-2025/download/"
     title: "MIT 24.01 - Classics of Western Philosophy"
     category: philosophy
