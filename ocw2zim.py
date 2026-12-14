@@ -343,7 +343,6 @@ def build_zim(course: Course, site: Path, target: Path, media: dict[str, Media] 
                 if name.endswith((".html", ".htm")):
                     html = rewrite(path.read_text(encoding="utf-8", errors="replace"), slug(course.url))
                     html = rewrite_media(html, media)
-                    path.write_text(html, encoding="utf-8")
                     creator.add_item(_HtmlItem(name, page_title(html, file_title(path)), html))
                 else:
                     compressed = not name.endswith((".png", ".jpg", ".jpeg", ".woff", ".woff2"))
