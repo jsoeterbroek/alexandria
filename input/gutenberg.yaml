@@ -541,6 +541,9 @@ books:
   - id: 5740
     title: "Tractatus Logico-Philosophicus"  # top-100 #75
     author: "Ludwig Wittgenstein"
+  - id: 5827
+    title: "The Problems of Philosophy"
+    author: "Bertrand Russell"
   - id: 7491
     title: "De Amicitia, Scipio's Dream"
     author: "Marcus Tullius Cicero"
@@ -1106,6 +1109,9 @@ books:
   - id: 36034
     title: "White nights, and other stories"  # top-100 #91
     author: "Fyodor Dostoevsky"
+  - id: 37090
+    title: "Our Knowledge of the External World as a Field for Scientific Method in Philosophy"
+    author: "Bertrand Russell"
   - id: 37106
     title: "Little Women; Or, Meg, Jo, Beth, and Amy"  # top-100 #26
     author: "Louisa May Alcott"
@@ -1385,12 +1391,18 @@ books:
   - id: 78000
     title: "Plutarch's Essays and Miscellanies, Vol. 5 (of 5)"
     author: "Plutarch"
+  - id: 78050
+    title: "Principia mathematica, vol. 1 (of 3)"
+    author: "Alfred North Whitehead and Bertrand Russell"
   - id: 78134
     title: "Plutarch's Essays and Miscellanies, Vol. 1 (of 5)"
     author: "Plutarch"
   - id: 78147
     title: "Plutarch's Essays and Miscellanies, Vol. 2 (of 5)"
     author: "Plutarch"
+  - id: 78255
+    title: "Principia mathematica, vol. 2 (of 3)"
+    author: "Alfred North Whitehead and Bertrand Russell"
   - id: 78618
     title: "The works of Plato, Volume 1 of 6"
     author: "Plato"
@@ -1723,6 +1735,7 @@ genres:
     - 5683
     - 5684
     - 5740
+    - 5827
     - 8438
     - 10615
     - 10616
@@ -1755,6 +1768,7 @@ genres:
     - 35628
     - 35629
     - 35630
+    - 37090
     - 37841
     - 38145
     - 38219
@@ -1803,6 +1817,8 @@ genres:
     - 70091
     - 70850
     - 76464
+    - 78050
+    - 78255
     - 78618
     - 79398
   science:
