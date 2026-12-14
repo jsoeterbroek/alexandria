@@ -1,0 +1,13 @@
+# Alexandria descriptor: every book listed here is downloaded from
+# sacred-texts.com and converted into a ZIM file in `output/`.
+#
+output: output
+cache: cache
+
+books:
+  - id: 0001
+    title: "Harmonies of the World"
+    author: "Johannes Kepler"
+    url: "https://sacred-texts.com/book/harmonies-of-the-world"
+    category: science
+    build: true

@@ -4,6 +4,7 @@ DESCRIPTOR ?= input/gutenberg.yaml
 OTHER ?= input/other.yaml
 YT ?= input/youtube.yaml
 OCW ?= input/ocw.yaml
+SACRED ?= input/sacred-texts.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
 PDFFLAGS ?=
@@ -11,7 +12,7 @@ YTFLAGS ?=
 PYTHON ?= $(UV) run python
 
 .DEFAULT_GOAL := help
-.PHONY: help sync rag rag_install gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one ocw ocw_all ocw_list test lint fmt fmt-check check clean refresh only collection serve
+.PHONY: help sync rag rag_install gutenberg gutenberg_all other other_all other_list gutenberg_list library verify check-toc pdfs pdfs_all youtube youtube_all youtube_list youtube_one ocw ocw_all ocw_list sacred sacred_all sacred_list test lint fmt fmt-check check clean refresh only collection serve
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -69,6 +70,15 @@ pdfs: sync ## Pack TruePrepper PDFs into ZIMs (PDFFLAGS=--force rebuilds)
 
 pdfs_all: sync ## Rebuild every TruePrepper ZIM, overwriting existing files
 	$(UV) run python pdf2zim.py --force
+
+sacred: sync ## Convert missing sacred-texts.com books
+	$(UV) run sacred2zim.py --descriptor $(SACRED)
+
+sacred_all: sync ## Rebuild every sacred-texts book, overwriting existing ZIMs
+	$(UV) run sacred2zim.py --descriptor $(SACRED) --force
+
+sacred_list: sync ## Books in the sacred-texts descriptor
+	$(UV) run sacred2zim.py --list --descriptor $(SACRED)
 
 ocw: sync ## Convert missing MIT OCW courses (skips ZIMs that already exist)
 	$(UV) run ocw2zim.py --descriptor $(OCW)
