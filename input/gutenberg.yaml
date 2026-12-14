@@ -808,6 +808,9 @@ books:
   - id: 58567
     title: "Plutarch on the Delay of the Divine Justice"
     author: "Plutarch"
+  - id: 58585
+    title: "The Prophet"
+    author: "Khalil Gibran"
   - id: 58783
     title: "The Letters of S. Ambrose, Bishop of Milan"
     author: "Saint Ambrose"
@@ -905,6 +908,9 @@ books:
   - id: 10907
     title: "The History of Rome, Books 09 to 26"
     author: "Livy"
+  - id: 11000
+    title: "An Old Babylonian Version of the Gilgamesh Epic"
+    author: "Jastrow and Clay"
   - id: 11136
     title: "A Discourse Upon the Origin and the Foundation of the Inequality Among Mankind"
     author: "Jean-Jacques Rousseau"
@@ -1260,6 +1266,9 @@ books:
   - id: 57333
     title: "Short Stories"
     author: "Anton Chekhov"
+  - id: 58393
+    title: "The Mirror of Alchimy"
+    author: "Roger Bacon"
   - id: 61985
     title: "Harrods for Everything"  # top-100 #64
     author: "Harrods Ltd."
@@ -1595,6 +1604,7 @@ genres:
     - 28054
     - 36034
     - 57333
+    - 58585
     - 63532
     - 64317
     - 67098
@@ -1631,6 +1641,7 @@ genres:
   religion:
     - 10
     - 3296
+    - 11000
     - 17147
     - 17611
     - 17897
@@ -1784,6 +1795,7 @@ genres:
     - 55108
     - 56075
     - 58169
+    - 58393
     - 64858
     - 65903
     - 66041
