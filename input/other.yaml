@@ -21,3 +21,6 @@ books:
   - title: "Discourse on Metaphysics"
     author: "Gottfried Wilhelm Leibniz"
     html: input/wikisource/discourse-on-metaphysics.html
+  - title: "The Principles of Mathematics"
+    author: "Bertrand Russell"
+    pdf: input/pdf/principles-of-mathematics-russell.pdf
