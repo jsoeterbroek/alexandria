@@ -22,3 +22,6 @@ courses:
   - url: "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/"
     title: "MIT 7.01SC - Fundamentals of Biology"
     category: science
+  - url: "https://ocw.mit.edu/courses/21h-433-the-age-of-reason-europe-from-the-17th-to-the-early-19th-centuries-spring-2011/"
+    title: "MIT 21H.433 - The Age of Reason: Europe from the 17th to the Early 19th Centuries"
+    category: humanities
