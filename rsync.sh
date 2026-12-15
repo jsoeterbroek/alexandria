@@ -40,7 +40,7 @@ for index in "$SRC"/*_rag_index; do
   fi
   [ -f "$SRC/$stem.zim" ] || continue
   target="${stem}_$(hash8 "$ZIM_DIR/$stem.zim")_rag_index"
-  rsync -a --delete "$index/" "$RHOST:$ZIM_DIR/$target/"
+  rsync -ahP --delete "$index/" "$RHOST:$ZIM_DIR/$target/"
 done
 
 # New files arrive as ktemata:ktemata (non-root rsync cannot map source group
