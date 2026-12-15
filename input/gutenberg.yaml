@@ -754,6 +754,9 @@ books:
   - id: 51935
     title: "Human, All-Too-Human, Part 1"
     author: "Friedrich Nietzsche"
+  - id: 52090
+    title: "Man a Machine"
+    author: "Julien Offray de La Mettrie"
   - id: 52124
     title: "The Joyful Wisdom"
     author: "Friedrich Nietzsche"
@@ -1797,6 +1800,7 @@ genres:
     - 51636
     - 51710
     - 51935
+    - 52090
     - 52124
     - 52166
     - 52190
