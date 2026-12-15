@@ -39,6 +39,12 @@ books:
     title: "Narrative of the Life of Frederick Douglass, an American Slave"  # top-100 #57
     author: "Frederick Douglass"
     build: false
+  - id: 26
+    title: "Paradise Lost"
+    author: "John Milton"
+  - id: 31
+    title: "Antigone"
+    author: "Sophocles"
   - id: 35
     title: "The Time Machine"  # top-100 #55
     author: "H. G. Wells"
@@ -85,6 +91,9 @@ books:
     title: "The Complete Works of William Shakespeare"  # top-100 #8
     author: "William Shakespeare"
     build: false
+  - id: 105
+    title: "Persuasion"
+    author: "Jane Austen"
   - id: 120
     title: "Treasure Island"  # top-100 #44
     author: "Robert Louis Stevenson"
@@ -108,6 +117,12 @@ books:
   - id: 159
     title: "The Island of Dr Moreau"
     author: "H. G. Wells"
+  - id: 161
+    title: "Sense and Sensibility"
+    author: "Jane Austen"
+  - id: 164
+    title: "Twenty Thousand Leagues Under the Sea"
+    author: "Jules Verne"
   - id: 174
     title: "The Picture of Dorian Gray"  # top-100 #12
     author: "Oscar Wilde"
@@ -162,15 +177,24 @@ books:
   - id: 711
     title: "Allan Quatermain"
     author: "H. Rider Haggard"
+  - id: 730
+    title: "Oliver Twist"
+    author: "Charles Dickens"
   - id: 766
     title: "David Copperfield"  # rebuild list
     author: "Charles Dickens"
   - id: 768
     title: "Wuthering Heights"  # top-100 #32
     author: "Emily Brontë"
+  - id: 779
+    title: "Dr. Faustus"
+    author: "Christopher Marlowe"
   - id: 785
     title: "Of The Nature of Things"
     author: "Lucretius"
+  - id: 786
+    title: "Hard Times"
+    author: "Charles Dickens"
   - id: 829
     title: "Gulliver's Travels into Several Remote Nations of the World"  # top-100 #90
     author: "Jonathan Swift"
@@ -189,6 +213,9 @@ books:
   - id: 920
     title: "The Ethics, Part 2"
     author: "Benedict de Spinoza"
+  - id: 944
+    title: "The Voyage of the Beagle"
+    author: "Charles Darwin"
   - id: 948
     title: "The Ethics, Part 3"
     author: "Benedict de Spinoza"
@@ -220,6 +247,9 @@ books:
     title: "A Modest Proposal"  # top-100 #31
     author: "Jonathan Swift"
     build: false
+  - id: 1114
+    title: "The Merchant of Venice"
+    author: "William Shakespeare"
   - id: 1170
     title: "Anabasis"
     author: "Xenophon"
@@ -235,6 +265,9 @@ books:
   - id: 1232
     title: "The Prince"  # top-100 #17
     author: "Niccolò Machiavelli"
+  - id: 1257
+    title: "The Three Musketeers"
+    author: "Alexandre Dumas"
   - id: 1259
     title: "Twenty years after"  # top-100 #45
     author: "Alexandre Dumas"
@@ -257,6 +290,9 @@ books:
   - id: 1513
     title: "Romeo and Juliet"  # top-100 #9
     author: "William Shakespeare"
+  - id: 1514
+    title: "A Midsummer Night's Dream"
+    author: "William Shakespeare"
   - id: 1523
     title: "As You Like It"
     author: "William Shakespeare"
@@ -272,9 +308,15 @@ books:
   - id: 1533
     title: "Macbeth"
     author: "William Shakespeare"
+  - id: 1656
+    title: "The Apology, or Defence of Socrates"
+    author: "Plato"
   - id: 1661
     title: "The Adventures of Sherlock Holmes"  # top-100 #5
     author: "Arthur Conan Doyle"
+  - id: 1666
+    title: "The Golden Ass"
+    author: "Apuleius"
   - id: 1682
     title: "Menexenus"
     author: "Plato"
@@ -372,6 +414,9 @@ books:
   - id: 2500
     title: "Siddhartha"
     author: "Herman Hesse"
+  - id: 2527
+    title: "The Sorrows of Young Werther"
+    author: "Johann Wolfgang von Goethe"
   - id: 2542
     title: "A Doll's House : a play"  # top-100 #54
     author: "Henrik Ibsen"
@@ -385,6 +430,9 @@ books:
   - id: 2600
     title: "War and Peace"  # top-100 #28
     author: "Leo Tolstoy"
+  - id: 2610
+    title: "Notre-Dame de Paris"
+    author: "Victor Hugo"
   - id: 2638
     title: "The Idiot"
     author: "Fyodor Dostoevsky"

@@ -30,11 +30,6 @@ books:
     status: external
     source_title: "The improvisatore"
     source_author: "Andersen, H. C. (Hans Christian), 1805-1875"
-  - title: "The Golden Ass"
-    author: "APULEIUS"
-    id: 1666
-    volumes: 1
-    status: gutenberg
   - title: "ARABIAN NIGHTS"
     author: ""
     id: 128
@@ -50,11 +45,6 @@ books:
     id: 33294
     volumes: 1
     status: gutenberg
-  - title: "Sense and Sensibility"
-    author: "AUSTEN, JANE"
-    id: 161
-    volumes: 1
-    status: gutenberg
   - title: "Northanger Abbey"
     author: "AUSTEN, JANE"
     id: 121
@@ -63,11 +53,6 @@ books:
   - title: "Mansfield Park"
     author: "AUSTEN, JANE"
     id: 141
-    volumes: 1
-    status: gutenberg
-  - title: "Persuasion"
-    author: "AUSTEN, JANE"
-    id: 105
     volumes: 1
     status: gutenberg
   - title: "Eugénie Grandet"
@@ -269,11 +254,6 @@ books:
     id: 821
     volumes: 3
     status: gutenberg
-  - title: "Hard Times"
-    author: "DICKENS, CHARLES"
-    id: 786
-    volumes: 3
-    status: gutenberg
   - title: "Little Dorrit"
     author: "DICKENS, CHARLES"
     id: 963
@@ -287,11 +267,6 @@ books:
   - title: "Nicholas Nickleby"
     author: "DICKENS, CHARLES"
     id: 967
-    volumes: 3
-    status: gutenberg
-  - title: "Oliver Twist"
-    author: "DICKENS, CHARLES"
-    id: 730
     volumes: 3
     status: gutenberg
   - title: "Old Curiosity Shop"
@@ -337,11 +312,6 @@ books:
   - title: "Corsican Brothers"
     author: "DUMAS, ALEXANDRE"
     id: 41881
-    volumes: 3
-    status: gutenberg
-  - title: "The Three Musketeers"
-    author: "DUMAS, ALEXANDRE"
-    id: 1257
     volumes: 3
     status: gutenberg
   - title: "An Egyptian Princess"
@@ -439,11 +409,6 @@ books:
     id: 11323
     volumes: 4
     status: gutenberg
-  - title: "Sorrows of Young Werther"
-    author: "GOETHE"
-    id: 2527
-    volumes: 4
-    status: gutenberg
   - title: "Wilhelm Meister"
     author: "GOETHE"
     id: 36483
@@ -511,11 +476,6 @@ books:
   - title: "Tom Brown at Oxford"
     author: "HUGHES, THOMAS"
     id: 26851
-    volumes: 5
-    status: gutenberg
-  - title: "Notre Dame de Paris"
-    author: "HUGO, VICTOR"
-    id: 2610
     volumes: 5
     status: gutenberg
   - title: "The Toilers of the Sea"
@@ -959,11 +919,6 @@ books:
   - title: "Smoke"
     author: "TURGENEV, IVAN"
     id: 40813
-    volumes: 8
-    status: gutenberg
-  - title: "Twenty Thousand Leagues Under the Sea"
-    author: "VERNE, JULES"
-    id: 164
     volumes: 8
     status: gutenberg
   - title: "Castle of Otranto"
@@ -1631,11 +1586,6 @@ books:
     id: 3600
     volumes: 14
     status: gutenberg
-  - title: "The Apology, or Defence of Socrates"
-    author: "PLATO"
-    id: 1656
-    volumes: 14
-    status: gutenberg
   - title: "Education"
     author: "SPENCER, HERBERT"
     id: 16510
@@ -1936,11 +1886,6 @@ books:
     status: external
     source_title: "Works of Ossian. 3"
     source_author: "Macpherson, James"
-  - title: "Dr. Faustus"
-    author: "MARLOWE, CHRISTOPHER"
-    id: 779
-    volumes: 17
-    status: gutenberg
   - title: "Epigrams, Epitaphs, and Poems"
     author: "MARTIAL"
     url: https://archive.org/details/epigramsmartial02bohngoog
@@ -1949,11 +1894,6 @@ books:
   - title: "New Way to Pay Old Debts"
     author: "MASSINGER, PHILIP"
     id: 77587
-    volumes: 17
-    status: gutenberg
-  - title: "Paradise Lost"
-    author: "MILTON"
-    id: 26
     volumes: 17
     status: gutenberg
   - title: "Paradise Regained"
@@ -2028,11 +1968,6 @@ books:
     status: external
     source_title: "A New Voyage Round The World: Describing particularly, The Isthmus of America, several Coasts and Islands in the West Indies, the Isles of Cape Verd, the Passage by Terra del Fuego, the South Sea Coasts of Chili, Peru, and Mexico .... 1"
     source_author: "Dampier, William"
-  - title: "Voyage of H. M. S. Beagle"
-    author: "DARWIN, CHARLES"
-    id: 944
-    volumes: 19
-    status: gutenberg
   - title: "Timbuctoo the Mysterious"
     author: "DUBOIS, FELIX"
     id: 78611
@@ -2488,16 +2423,6 @@ books:
     id: 573
     volumes: 18
     status: gutenberg
-  - title: "Merchant of Venice"
-    author: "SHAKESPEARE, WILLIAM"
-    id: 1114
-    volumes: 18
-    status: gutenberg
-  - title: "Midsummer Night's Dream, A"
-    author: "SHAKESPEARE, WILLIAM"
-    id: 1514
-    volumes: 18
-    status: gutenberg
   - title: "Revolt of Islam, The"
     author: "SHELLEY, PERCY BYSSHE"
     url: https://archive.org/details/39020024845805-therevoltofisla
@@ -2506,11 +2431,6 @@ books:
   - title: "School for Scandal, The"
     author: "SHERIDAN, RICHARD BRINSLEY"
     id: 1929
-    volumes: 18
-    status: gutenberg
-  - title: "Antigone"
-    author: "SOPHOCLES"
-    id: 31
     volumes: 18
     status: gutenberg
   - title: "Jerusalem Delivered"

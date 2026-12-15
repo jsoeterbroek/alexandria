@@ -6,12 +6,6 @@ books:
   - id: 19
     title: "Hiawatha"
     author: "Longfellow"  # vol. 17
-  - id: 26
-    title: "Paradise Lost"
-    author: "Milton"  # vol. 17
-  - id: 31
-    title: "Antigone"
-    author: "Sophocles"  # vol. 18
   - id: 58
     title: "Paradise Regained"
     author: "Milton"  # vol. 17
@@ -21,9 +15,6 @@ books:
   - id: 82
     title: "Ivanhoe"
     author: "Sir Walter Scott"  # vol. 7
-  - id: 105
-    title: "Persuasion"
-    author: "Jane Austen"  # vol. 1
   - id: 121
     title: "Northanger Abbey"
     author: "Jane Austen"  # vol. 1
@@ -39,12 +30,6 @@ books:
   - id: 141
     title: "Mansfield Park"
     author: "Jane Austen"  # vol. 1
-  - id: 161
-    title: "Sense and Sensibility"
-    author: "Jane Austen"  # vol. 1
-  - id: 164
-    title: "Twenty Thousand Leagues Under the Sea"
-    author: "Jules Verne"  # vol. 8
   - id: 203
     title: "Uncle Tom's Cabin"
     author: "Harriet Beecher Stowe"  # vol. 8
@@ -114,18 +99,9 @@ books:
   - id: 700
     title: "Old Curiosity Shop"
     author: "Charles Dickens"  # vol. 3
-  - id: 730
-    title: "Oliver Twist"
-    author: "Charles Dickens"  # vol. 3
   - id: 751
     title: "Autocrat of the Breakfast-Table"
     author: "Oliver Wendell Holmes"  # vol. 20
-  - id: 779
-    title: "Dr. Faustus"
-    author: "Christopher Marlowe"  # vol. 17
-  - id: 786
-    title: "Hard Times"
-    author: "Charles Dickens"  # vol. 3
   - id: 804
     title: "Sentimental Journey through France and Italy"
     author: "Laurence Sterne"  # vol. 19
@@ -147,9 +123,6 @@ books:
   - id: 940
     title: "Last of the Mohicans"
     author: "Fenimore Cooper"  # vol. 2
-  - id: 944
-    title: "Voyage of H. M. S. Beagle"
-    author: "Charles Darwin"  # vol. 19
   - id: 947
     title: "Life of Nelson"
     author: "Robert Southey"  # vol. 10
@@ -183,9 +156,6 @@ books:
   - id: 1091
     title: "On Heroes and Hero Worship"
     author: "Thomas Carlyle"  # vol. 20
-  - id: 1114
-    title: "Merchant of Venice"
-    author: "William Shakespeare"  # vol. 18
   - id: 1200
     title: "Gargantua and Pantagruel"
     author: "Rabelais"  # vol. 7
@@ -198,9 +168,6 @@ books:
   - id: 1251
     title: "Morte d'Arthur"
     author: "Sir Thomas Malory"  # vol. 6
-  - id: 1257
-    title: "The Three Musketeers"
-    author: "Alexandre Dumas"  # vol. 3
   - id: 1292
     title: "Way of the World, The"
     author: "William Congreve"  # vol. 16
@@ -231,9 +198,6 @@ books:
   - id: 1480
     title: "Tom Brown's Schooldays"
     author: "Thomas Hughes"  # vol. 5
-  - id: 1514
-    title: "Midsummer Night's Dream, A"
-    author: "William Shakespeare"  # vol. 18
   - id: 1565
     title: "Last Days of Pompeii"
     author: "Edward Bulwer Lytton"  # vol. 6
@@ -243,12 +207,6 @@ books:
   - id: 1653
     title: "Imitation of Christ"
     author: "Thomas à Kempis"  # vol. 13
-  - id: 1656
-    title: "The Apology, or Defence of Socrates"
-    author: "Plato"  # vol. 14
-  - id: 1666
-    title: "The Golden Ass"
-    author: "Apuleius"  # vol. 1
   - id: 1715
     title: "Eugénie Grandet"
     author: "Honoré de Balzac"  # vol. 1
@@ -318,18 +276,12 @@ books:
   - id: 2496
     title: "Our Village"
     author: "Mary Russell Mitford"  # vol. 6
-  - id: 2527
-    title: "Sorrows of Young Werther"
-    author: "Goethe"  # vol. 4
   - id: 2581
     title: "Modern Régime"
     author: "H.A. Taine"  # vol. 12
   - id: 2590
     title: "Guy Mannering"
     author: "Sir Walter Scott"  # vol. 7
-  - id: 2610
-    title: "Notre Dame de Paris"
-    author: "Victor Hugo"  # vol. 5
   - id: 2637
     title: "Childhood, Boyhood, Youth"
     author: "Leo Tolstoy"  # vol. 10
