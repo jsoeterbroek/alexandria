@@ -153,6 +153,9 @@ books:
   - id: 575
     title: "Essays of Francis Bacon"
     author: "Francis Bacon"
+  - id: 608
+    title: "Areopagitica"
+    author: "John Milton"
   - id: 657
     title: "The Anglo-Saxon Chronicle"
     author: "J. Ingram, J. A. Giles"

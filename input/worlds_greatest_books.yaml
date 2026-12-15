@@ -2253,11 +2253,6 @@ books:
     id: 73078
     volumes: 20
     status: gutenberg
-  - title: "Areopagitica"
-    author: "MILTON, JOHN"
-    id: 608
-    volumes: 20
-    status: gutenberg
   - title: "On Germany"
     author: "STAËL, MME. DE"
     url: https://archive.org/details/germanyhols03staeuoft

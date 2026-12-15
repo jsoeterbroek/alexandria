@@ -90,9 +90,6 @@ books:
   - id: 601
     title: "Ambrosio, or the Monk"
     author: "M.G. Lewis"  # vol. 6
-  - id: 608
-    title: "Areopagitica"
-    author: "John Milton"  # vol. 20
   - id: 610
     title: "Idylls of the King"
     author: "Alfred Lord Tennyson"  # vol. 18
