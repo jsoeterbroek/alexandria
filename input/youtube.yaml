@@ -19,6 +19,9 @@ cache: cache/youtube
 cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
 
 playlists:
+  - url: "https://www.youtube.com/playlist?list=PLh9mgdi4rNezUjm7niGdUWjnL0lHSDh0U"
+    title: "Yale - European Intellectual History since Nietzsche with Marci Shore"
+    category: philosofy
   - url: "https://www.youtube.com/playlist?list=PL77A337915A76F660"
     title: "Yale - The Early Middle Ages, 284--1000 with Paul Freedman"
     category: history
