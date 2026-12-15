@@ -19,6 +19,9 @@ cache: cache/youtube
 cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
 
 playlists:
+  - url: "https://www.youtube.com/playlist?list=PL6EF60E1027E1A10B"
+    title: "Yale - Game Theory with Ben Polak"
+    category: science
   - url: "https://www.youtube.com/playlist?list=PLh9mgdi4rNezUjm7niGdUWjnL0lHSDh0U"
     title: "Yale - European Intellectual History since Nietzsche with Marci Shore"
     category: philosophy
