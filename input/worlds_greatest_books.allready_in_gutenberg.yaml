@@ -1,0 +1,369 @@
+# Titles mentioned in The World’s Greatest Books (20 vols) that are already
+# present in input/gutenberg.yaml. Generated from the input catalog; not a build descriptor.
+
+books:
+  - title: "Decameron"
+    author: "BOCCACCIO"
+    volumes: 1
+    existing_id: 3726
+    existing_title: "The Decameron, Volume I"
+  - title: "Emma"
+    author: "AUSTEN, JANE"
+    volumes: 1
+    existing_id: 158
+    existing_title: "Emma"
+  - title: "Pride and Prejudice"
+    author: "AUSTEN, JANE"
+    volumes: 1
+    existing_id: 1342
+    existing_title: "Pride and Prejudice"
+  - title: "Alice's Adventures in Wonderland"
+    author: "CARROLL, LEWIS"
+    volumes: 2
+    existing_id: 11
+    existing_title: "Alice's Adventures in Wonderland"
+  - title: "Don Quixote"
+    author: "CERVANTES"
+    volumes: 2
+    existing_id: 996
+    existing_title: "Don Quixote"
+  - title: "Jane Eyre"
+    author: "BRONTË, CHARLOTTE"
+    volumes: 2
+    existing_id: 1260
+    existing_title: "Jane Eyre: An Autobiography"
+  - title: "Wuthering Heights"
+    author: "BRONTË, EMILY"
+    volumes: 2
+    existing_id: 768
+    existing_title: "Wuthering Heights"
+  - title: "Count of Monte Cristo"
+    author: "DUMAS, ALEXANDRE"
+    volumes: 3
+    existing_id: 1184
+    existing_title: "The Count of Monte Cristo"
+  - title: "David Copperfield"
+    author: "DICKENS, CHARLES"
+    volumes: 3
+    existing_id: 766
+    existing_title: "David Copperfield"
+  - title: "Great Expectations"
+    author: "DICKENS, CHARLES"
+    volumes: 3
+    existing_id: 1400
+    existing_title: "Great Expectations"
+  - title: "Robinson Crusoe"
+    author: "DEFOE, DANIEL"
+    volumes: 3
+    existing_id: 521
+    existing_title: "The Life and Adventures of Robinson Crusoe"
+  - title: "Tale of Two Cities"
+    author: "DICKENS, CHARLES"
+    volumes: 3
+    existing_id: 98
+    existing_title: "A Tale of Two Cities"
+  - title: "Twenty Years After"
+    author: "DUMAS, ALEXANDRE"
+    volumes: 3
+    existing_id: 1259
+    existing_title: "Twenty years after"
+  - title: "Cranford"
+    author: "GASKELL, MRS."
+    volumes: 4
+    existing_id: 394
+    existing_title: "Cranford"
+  - title: "Tom Jones"
+    author: "FIELDING, HENRY"
+    volumes: 4
+    existing_id: 6593
+    existing_title: "History of Tom Jones, a Foundling"
+  - title: "Les Misérables"
+    author: "HUGO, VICTOR"
+    volumes: 5
+    existing_id: 135
+    existing_title: "Les Misérables"
+  - title: "The Scarlet Letter"
+    author: "HAWTHORNE, NATHANIEL"
+    volumes: 5
+    existing_id: 25344
+    existing_title: "The Scarlet Letter"
+  - title: "New Heloise"
+    author: "ROUSSEAU, JEAN JACQUES"
+    volumes: 7
+    existing_id: 76639
+    existing_title: "Eloisa"
+  - title: "Anna Karenina"
+    author: "TOLSTOY, COUNT LYOF N."
+    volumes: 8
+    existing_id: 1399
+    existing_title: "Anna Karenina"
+  - title: "Frankenstein"
+    author: "SHELLEY, MARY WOLLSTONECRAFT"
+    volumes: 8
+    existing_id: 84
+    existing_title: "Frankenstein; or, The modern Prometheus"
+  - title: "Gulliver's Travels"
+    author: "SWIFT, JONATHAN"
+    volumes: 8
+    existing_id: 829
+    existing_title: "Gulliver's Travels into Several Remote Nations of the World"
+  - title: "Roderick Random"
+    author: "SMOLLETT, TOBIAS"
+    volumes: 8
+    existing_id: 4085
+    existing_title: "The Adventures of Roderick Random"
+  - title: "Autobiography"
+    author: "FRANKLIN, BENJAMIN"
+    volumes: 9
+    existing_id: 20203
+    existing_title: "Autobiography of Benjamin Franklin"
+  - title: "Confessions"
+    author: "AUGUSTINE, SAINT"
+    volumes: 9
+    existing_id: 3296
+    existing_title: "The Confessions of St. Augustine"
+  - title: "Confessions of an English Opium-Eater"
+    author: "DE QUINCEY, THOMAS"
+    volumes: 9
+    existing_id: 2040
+    existing_title: "Confessions of an English Opium-Eater"
+  - title: "Letters"
+    author: "CICERO, MARCUS TULLIUS"
+    volumes: 9
+    existing_id: 2812
+    existing_title: "Letters of Marcus Tullius Cicero"
+  - title: "Life of Samuel Johnson, LL.D."
+    author: "BOSWELL, JAMES"
+    volumes: 9
+    existing_id: 1564
+    existing_title: "Boswell's Life of Johnson"
+  - title: "Confessions"
+    author: "ROUSSEAU, JEAN JACQUES"
+    volumes: 10
+    existing_id: 3913
+    existing_title: "The Confessions of Jean Jacques Rousseau — Complete"
+  - title: "Diary"
+    author: "PEPYS, SAMUEL"
+    volumes: 10
+    existing_id: 4200
+    existing_title: "The Diary of Samuel Pepys - Complete"
+  - title: "Anabasis"
+    author: "XENOPHON"
+    volumes: 11
+    existing_id: 1170
+    existing_title: "Anabasis"
+  - title: "Commentaries on the Gallic War"
+    author: "CÆSAR, JULIUS"
+    volumes: 11
+    existing_id: 10657
+    existing_title: "De Bello Gallico"
+  - title: "Decline and Fall of the Roman Empire"
+    author: "GIBBON, EDWARD"
+    volumes: 11
+    existing_id: 25717
+    existing_title: "The History of the Decline and Fall of the Roman Empire"
+  - title: "History"
+    author: "HERODOTUS"
+    volumes: 11
+    existing_id: 2707
+    existing_title: "The History of Herodotus — Volume 1"
+  - title: "Peloponnesian War"
+    author: "THUCYDIDES"
+    volumes: 11
+    existing_id: 7142
+    existing_title: "The History of the Peloponnesian War"
+  - title: "The Holy Roman Empire"
+    author: "GIBBON, EDWARD"
+    volumes: 11
+    existing_id: 25717
+    existing_title: "The History of the Decline and Fall of the Roman Empire"
+  - title: "Advancement of Learning"
+    author: "BACON, FRANCIS"
+    volumes: 13
+    existing_id: 5500
+    existing_title: "The Advancement of Learning"
+  - title: "City of God"
+    author: "AUGUSTINE, ST."
+    volumes: 13
+    existing_id: 45304
+    existing_title: "The City of God, Volume I"
+  - title: "Discourse on Method"
+    author: "DESCARTES"
+    volumes: 13
+    existing_id: 59
+    existing_title: "A Discourse on Method"
+  - title: "Discourses and Encheiridion"
+    author: "EPICTETUS"
+    volumes: 13
+    existing_id: 10661
+    existing_title: "A Selection from the Discourses of Epictetus with the Encheiridion"
+  - title: "Discourses with Himself"
+    author: "AURELIUS, MARCUS"
+    volumes: 13
+    existing_id: 2680
+    existing_title: "Meditations"
+  - title: "Ethics"
+    author: "ARISTOTLE"
+    volumes: 13
+    existing_id: 8438
+    existing_title: "The Nicomachean Ethics of Aristotle"
+  - title: "Concerning the Human Understanding"
+    author: "LOCKE, JOHN"
+    volumes: 14
+    existing_id: 10615
+    existing_title: "An Essay Concerning Humane Understanding, Volume 1"
+  - title: "Ethics"
+    author: "SPINOZA, BENEDICT DE"
+    volumes: 14
+    existing_id: 3800
+    existing_title: "The Ethics"
+  - title: "On Benefits"
+    author: "SENECA, L. ANNAEUS"
+    volumes: 14
+    existing_id: 3794
+    existing_title: "L. Annaeus Seneca On Benefits"
+  - title: "Principles of Political Economy"
+    author: "MILL, JOHN STUART"
+    volumes: 14
+    existing_id: 30107
+    existing_title: "Principles of Political Economy"
+  - title: "The Critique of Practical Reason"
+    author: "KANT, IMMANUEL"
+    volumes: 14
+    existing_id: 5683
+    existing_title: "The Critique of Practical Reason"
+  - title: "The Critique of Pure Reason"
+    author: "KANT, IMMANUEL"
+    volumes: 14
+    existing_id: 4280
+    existing_title: "The Critique of Pure Reason"
+  - title: "The Leviathan"
+    author: "HOBBES, THOMAS"
+    volumes: 14
+    existing_id: 3207
+    existing_title: "Leviathan"
+  - title: "The Prince"
+    author: "MACHIAVELLI, NICCOLO"
+    volumes: 14
+    existing_id: 1232
+    existing_title: "The Prince"
+  - title: "The Republic"
+    author: "PLATO"
+    volumes: 14
+    existing_id: 1497
+    existing_title: "The Republic"
+  - title: "The Social Contract"
+    author: "ROUSSEAU, JEAN JACQUES"
+    volumes: 14
+    existing_id: 46333
+    existing_title: "The Social Contract & Discourses"
+  - title: "The World as Will and Idea"
+    author: "SCHOPENHAUER"
+    volumes: 14
+    existing_id: 38427
+    existing_title: "The World as Will and Idea, Volume 1 of 3"
+  - title: "Wealth of Nations"
+    author: "SMITH, ADAM"
+    volumes: 14
+    existing_id: 3300
+    existing_title: "An Inquiry into the Nature and Causes of the Wealth of Nations"
+  - title: "Experimental Researches in Electricity"
+    author: "FARADAY, MICHAEL"
+    volumes: 15
+    existing_id: 14986
+    existing_title: "Experimental Researches in Electricity, Volume 1"
+  - title: "Principia"
+    author: "NEWTON, SIR ISAAC"
+    volumes: 15
+    existing_id: 28233
+    existing_title: "Philosophiae Naturalis Principia Mathematica"
+  - title: "The Origin of Species"
+    author: "DARWIN, CHARLES"
+    volumes: 15
+    existing_id: 1228
+    existing_title: "On the Origin of Species By Means of Natural Selection"
+  - title: "Canterbury Tales, The"
+    author: "CHAUCER, GEOFFREY"
+    volumes: 16
+    existing_id: 2383
+    existing_title: "The Canterbury Tales, and Other Poems"
+  - title: "Divine Comedy, The"
+    author: "DANTE ALIGHIERI"
+    volumes: 16
+    existing_id: 8800
+    existing_title: "The Divine Comedy"
+  - title: "Faust"
+    author: "GOETHE, JOHANN WOLFGANG VON"
+    volumes: 16
+    existing_id: 14591
+    existing_title: "Faust, Part I"
+  - title: "Paradiso"
+    author: "DANTE ALIGHIERI"
+    volumes: 16
+    existing_id: 8800
+    existing_title: "The Divine Comedy"
+  - title: "Purgatorio"
+    author: "DANTE ALIGHIERI"
+    volumes: 16
+    existing_id: 8800
+    existing_title: "The Divine Comedy"
+  - title: "Iliad"
+    author: "HOMER"
+    volumes: 17
+    existing_id: 2199
+    existing_title: "The Iliad"
+  - title: "Odyssey"
+    author: "HOMER"
+    volumes: 17
+    existing_id: 1727
+    existing_title: "The Odyssey"
+  - title: "On the Nature of Things"
+    author: "LUCRETIUS"
+    volumes: 17
+    existing_id: 785
+    existing_title: "Of The Nature of Things"
+  - title: "Poems"
+    author: "HORACE"
+    volumes: 17
+    existing_id: 5432
+    existing_title: "The Odes and Carmen Saeculare of Horace"
+  - title: "Hamlet"
+    author: "SHAKESPEARE, WILLIAM"
+    volumes: 18
+    existing_id: 1524
+    existing_title: "Hamlet"
+  - title: "Macbeth"
+    author: "SHAKESPEARE, WILLIAM"
+    volumes: 18
+    existing_id: 1533
+    existing_title: "Macbeth"
+  - title: "Metamorphoses"
+    author: "OVID"
+    volumes: 18
+    existing_id: 21765
+    existing_title: "The Metamorphoses of Ovid, Books I-VII"
+  - title: "Romeo and Juliet"
+    author: "SHAKESPEARE, WILLIAM"
+    volumes: 18
+    existing_id: 1513
+    existing_title: "Romeo and Juliet"
+  - title: "Concerning Friendship"
+    author: "CICERO, MARCUS TULLIUS"
+    volumes: 20
+    existing_id: 2808
+    existing_title: "Treatises on Friendship and Old Age"
+  - title: "Essay on Liberty"
+    author: "MILL, JOHN STUART"
+    volumes: 20
+    existing_id: 34901
+    existing_title: "On Liberty"
+  - title: "Parallel Lives"
+    author: "PLUTARCH"
+    volumes: 20
+    existing_id: 14033
+    existing_title: "Plutarch's Lives, Volume 1 (of 4)"
+  - title: "Walden"
+    author: "THOREAU, HENRY DAVID"
+    volumes: 20
+    existing_id: 205
+    existing_title: "Walden, and On The Duty Of Civil Disobedience"
