@@ -1264,11 +1264,6 @@ books:
     id: 45190
     volumes: 11
     status: gutenberg
-  - title: "Annals"
-    author: "TACITUS, PUBLIUS CORNELIUS"
-    id: 7959
-    volumes: 11
-    status: gutenberg
   - title: "Conspiracy of Catiline"
     author: "SALLUST, CATOS CRISPUS"
     id: 7990
@@ -1450,11 +1445,6 @@ books:
     id: 58135
     volumes: 13
     status: gutenberg
-  - title: "BOOK OF THE DEAD"
-    author: ""
-    id: 7145
-    volumes: 13
-    status: gutenberg
   - title: "BRAHMANISM, BOOKS OF"
     author: ""
     url: https://archive.org/details/HorneCFTheSacredBooksAndEarlyLiteratureOfTheEastVol09IndiaBrahmanism1917
@@ -1515,11 +1505,6 @@ books:
   - title: "Apologia pro Vitâ Sua"
     author: "NEWMAN, CARDINAL"
     id: 19690
-    volumes: 13
-    status: gutenberg
-  - title: "Age of Reason"
-    author: "PAINE, THOMAS"
-    id: 3743
     volumes: 13
     status: gutenberg
   - title: "Letters to a Provincial"
@@ -1657,11 +1642,6 @@ books:
   - title: "Utopia Nowhere Land"
     author: "MORE, SIR THOMAS"
     id: 2130
-    volumes: 14
-    status: gutenberg
-  - title: "The Rights of Man"
-    author: "PAINE, THOMAS"
-    id: 3742
     volumes: 14
     status: gutenberg
   - title: "Hypnotism: Its History, Practice and Theory"
@@ -2088,11 +2068,6 @@ books:
     id: 47675
     volumes: 20
     status: gutenberg
-  - title: "Anatomy of Melancholy"
-    author: "BURTON, ROBERT"
-    id: 10800
-    volumes: 20
-    status: gutenberg
   - title: "On Heroes and Hero Worship"
     author: "CARLYLE, THOMAS"
     id: 1091
@@ -2218,16 +2193,6 @@ books:
   - title: "Cato: A Tragedy"
     author: "ADDISON, JOSEPH"
     id: 31592
-    volumes: 16
-    status: gutenberg
-  - title: "Agamemnon, The"
-    author: "AESCHYLUS"
-    id: 8604
-    volumes: 16
-    status: gutenberg
-  - title: "Persians, The"
-    author: "AESCHYLUS"
-    id: 8714
     volumes: 16
     status: gutenberg
   - title: "Prometheus Bound"

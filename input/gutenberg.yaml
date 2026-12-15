@@ -529,6 +529,12 @@ books:
   - id: 3726
     title: "The Decameron, Volume I"  # rebuild list
     author: "Giovanni Boccaccio"
+  - id: 3742
+    title: "The Rights of Man"
+    author: "Thomas Paine"
+  - id: 3743
+    title: "The Age of Reason"
+    author: "Thomas Paine"
   - id: 3794
     title: "L. Annaeus Seneca On Benefits"
     author: "Seneca"
@@ -597,9 +603,18 @@ books:
   - id: 7491
     title: "De Amicitia, Scipio's Dream"
     author: "Marcus Tullius Cicero"
+  - id: 7959
+    title: "The Annals"
+    author: "Tacitus"
   - id: 8147
     title: "The Man Who Would Be King"
     author: "Rudyard Kipling"
+  - id: 8604
+    title: "Agamemnon"
+    author: "Aeschylus"
+  - id: 8714
+    title: "The Persians"
+    author: "Aeschylus"
   - id: 8738
     title: "Fasti"
     author: "Ovid"
@@ -627,6 +642,9 @@ books:
   - id: 10741
     title: "The Wisdom of Life"
     author: "Arthur Schopenhauer"
+  - id: 10800
+    title: "The Anatomy of Melancholy"
+    author: "Robert Burton"
   - id: 10833
     title: "The Essays of Arthur Schopenhauer: Religion, a Dialogue, Etc."
     author: "Arthur Schopenhauer"
@@ -914,6 +932,9 @@ books:
   - id: 7142
     title: "The History of the Peloponnesian War"  # rebuild list
     author: "Thucydides"
+  - id: 7145
+    title: "The Book of the Dead"
+    author: "E. A. Wallis Budge"
   - id: 7178
     title: "Swann's Way"
     author: "Marcel Proust"

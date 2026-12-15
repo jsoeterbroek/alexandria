@@ -351,12 +351,6 @@ books:
   - id: 3735
     title: "Inspector-General"
     author: "Nicolai Gogol"  # vol. 17
-  - id: 3742
-    title: "The Rights of Man"
-    author: "Thomas Paine"  # vol. 14
-  - id: 3743
-    title: "Age of Reason"
-    author: "Thomas Paine"  # vol. 13
   - id: 3760
     title: "Sybil, or The Two Nations"
     author: "Benjamin Disraeli (Earl of Beaconsfield)"  # vol. 3
@@ -504,9 +498,6 @@ books:
   - id: 7116
     title: "Vestiges of Creation"
     author: "Robert Chambers"  # vol. 15
-  - id: 7145
-    title: "BOOK OF THE DEAD"
-    author: "Anonymous"  # vol. 13
   - id: 7182
     title: "Principal Navigations"
     author: "Richard Hakluyt"  # vol. 19
@@ -531,9 +522,6 @@ books:
   - id: 7853
     title: "Quentin Durward"
     author: "Sir Walter Scott"  # vol. 8
-  - id: 7959
-    title: "Annals"
-    author: "Publius Cornelius Tacitus"  # vol. 11
   - id: 7990
     title: "Conspiracy of Catiline"
     author: "Catos Crispus Sallust"  # vol. 11
@@ -564,18 +552,12 @@ books:
   - id: 8577
     title: "Charles O'Malley"
     author: "Charles Lever"  # vol. 6
-  - id: 8604
-    title: "Agamemnon, The"
-    author: "Aeschylus"  # vol. 16
   - id: 8688
     title: "Knights, The"
     author: "Aristophanes"  # vol. 16
   - id: 8700
     title: "The Evolution of Man"
     author: "Ernst Haeckel"  # vol. 15
-  - id: 8714
-    title: "Persians, The"
-    author: "Aeschylus"  # vol. 16
   - id: 8954
     title: "Lady Audley's Secret"
     author: "M.E. Braddon"  # vol. 2
@@ -615,9 +597,6 @@ books:
   - id: 10717
     title: "Odes of Pindar"
     author: "Pindar"  # vol. 18
-  - id: 10800
-    title: "Anatomy of Melancholy"
-    author: "Robert Burton"  # vol. 20
   - id: 10850
     title: "Philaster, or Love Lies A-Bleeding"
     author: "Beaumont and Fletcher"  # vol. 16
