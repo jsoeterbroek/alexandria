@@ -1,0 +1,1163 @@
+# Gutenberg additions for The World's Greatest Books (20 vols).
+# Snippet only: merge these entries into the books: list in input/gutenberg.yaml.
+# Sorted by id. One entry per id; combined volumes are noted in comments.
+
+books:
+  - id: 19
+    title: "Hiawatha"
+    author: "Longfellow"  # vol. 17
+  - id: 26
+    title: "Paradise Lost"
+    author: "Milton"  # vol. 17
+  - id: 31
+    title: "Antigone"
+    author: "Sophocles"  # vol. 18
+  - id: 58
+    title: "Paradise Regained"
+    author: "Milton"  # vol. 17
+  - id: 77
+    title: "House of the Seven Gables"
+    author: "Nathaniel Hawthorne"  # vol. 5
+  - id: 82
+    title: "Ivanhoe"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 105
+    title: "Persuasion"
+    author: "Jane Austen"  # vol. 1
+  - id: 121
+    title: "Northanger Abbey"
+    author: "Jane Austen"  # vol. 1
+  - id: 124
+    title: "APOCRYPHA"
+    author: "Anonymous"  # vol. 13
+  - id: 128
+    title: "ARABIAN NIGHTS"
+    author: "Anonymous"  # vol. 1
+  - id: 131
+    title: "Pilgrim's Progress"
+    author: "John Bunyan"  # vol. 2
+  - id: 141
+    title: "Mansfield Park"
+    author: "Jane Austen"  # vol. 1
+  - id: 161
+    title: "Sense and Sensibility"
+    author: "Jane Austen"  # vol. 1
+  - id: 164
+    title: "Twenty Thousand Leagues Under the Sea"
+    author: "Jules Verne"  # vol. 8
+  - id: 203
+    title: "Uncle Tom's Cabin"
+    author: "Harriet Beecher Stowe"  # vol. 8
+  - id: 376
+    title: "Journal of the Plague Year"
+    author: "Daniel Defoe"  # vol. 20
+  - id: 383
+    title: "She Stoops to Conquer"
+    author: "Oliver Goldsmith"  # vol. 17
+  - id: 392
+    title: "Jerusalem Delivered"
+    author: "Torquato Tasso"  # vol. 18
+  - id: 395
+    title: "Holy War"
+    author: "John Bunyan"  # vol. 2
+  - id: 415
+    title: "Bible in Spain"
+    author: "George Borrow"  # vol. 19
+  - id: 422
+    title: "Romany Rye"
+    author: "George Borrow"  # vol. 2
+  - id: 507
+    title: "Adam Bede"
+    author: "George Eliot"  # vol. 4
+  - id: 550
+    title: "Silas Marner"
+    author: "George Eliot"  # vol. 4
+  - id: 573
+    title: "Tales from Shakespeare"
+    author: "Charles and Mary Lamb"  # vol. 18
+  - id: 580
+    title: "Pickwick Papers"
+    author: "Charles Dickens"  # vol. 3
+  - id: 583
+    title: "The Woman in White"
+    author: "Wilkie Collins"  # vol. 2
+  - id: 586
+    title: "Religio Medici"
+    author: "Sir Thomas Browne"  # vol. 13
+  - id: 599
+    title: "Vanity Fair"
+    author: "William Makepeace Thackeray"  # vol. 8
+  - id: 601
+    title: "Ambrosio, or the Monk"
+    author: "M.G. Lewis"  # vol. 6
+  - id: 608
+    title: "Areopagitica"
+    author: "John Milton"  # vol. 20
+  - id: 610
+    title: "Idylls of the King"
+    author: "Alfred Lord Tennyson"  # vol. 18
+  - id: 615
+    title: "Orlando Furioso"
+    author: "Ludovico Ariosto"  # vol. 16
+  - id: 619
+    title: "The Warden"
+    author: "Anthony Trollope"  # vol. 8
+  - id: 652
+    title: "Rasselas"
+    author: "Samuel Johnson"  # vol. 5
+  - id: 654
+    title: "Grace Abounding"
+    author: "John Bunyan"  # vol. 9
+  - id: 683
+    title: "Complete Angler"
+    author: "Izaak Walton"  # vol. 20
+  - id: 696
+    title: "Castle of Otranto"
+    author: "Horace Walpole"  # vol. 8
+  - id: 700
+    title: "Old Curiosity Shop"
+    author: "Charles Dickens"  # vol. 3
+  - id: 730
+    title: "Oliver Twist"
+    author: "Charles Dickens"  # vol. 3
+  - id: 751
+    title: "Autocrat of the Breakfast-Table"
+    author: "Oliver Wendell Holmes"  # vol. 20
+  - id: 779
+    title: "Dr. Faustus"
+    author: "Christopher Marlowe"  # vol. 17
+  - id: 786
+    title: "Hard Times"
+    author: "Charles Dickens"  # vol. 3
+  - id: 804
+    title: "Sentimental Journey through France and Italy"
+    author: "Laurence Sterne"  # vol. 19
+  - id: 815
+    title: "Democracy in America"
+    author: "de Tocqueville"  # vol. 20
+  - id: 821
+    title: "Dombey and Son"
+    author: "Charles Dickens"  # vol. 3
+  - id: 840
+    title: "Lorna Doone"
+    author: "R.D. Blackmore"  # vol. 1
+  - id: 883
+    title: "Our Mutual Friend"
+    author: "Charles Dickens"  # vol. 3
+  - id: 917
+    title: "Barnaby Rudge"
+    author: "Charles Dickens"  # vol. 3
+  - id: 940
+    title: "Last of the Mohicans"
+    author: "Fenimore Cooper"  # vol. 2
+  - id: 944
+    title: "Voyage of H. M. S. Beagle"
+    author: "Charles Darwin"  # vol. 19
+  - id: 947
+    title: "Life of Nelson"
+    author: "Robert Southey"  # vol. 10
+  - id: 963
+    title: "Little Dorrit"
+    author: "Charles Dickens"  # vol. 3
+  - id: 965
+    title: "Black Tulip"
+    author: "Alexandre Dumas"  # vol. 3
+  - id: 967
+    title: "Nicholas Nickleby"
+    author: "Charles Dickens"  # vol. 3
+  - id: 968
+    title: "Martin Chuzzlewit"
+    author: "Charles Dickens"  # vol. 3
+  - id: 1018
+    title: "Water-Babies"
+    author: "Charles Kingsley"  # vol. 5
+  - id: 1023
+    title: "Bleak House"
+    author: "Charles Dickens"  # vol. 3
+  - id: 1039
+    title: "Missionary Travels and Researches"
+    author: "David Livingstone"  # vol. 19
+  - id: 1051
+    title: "Sartor Resartus"
+    author: "Thomas Carlyle"  # vol. 20
+  - id: 1079
+    title: "Tristram Shandy"
+    author: "Laurence Sterne"  # vol. 8
+  - id: 1091
+    title: "On Heroes and Hero Worship"
+    author: "Thomas Carlyle"  # vol. 20
+  - id: 1114
+    title: "Merchant of Venice"
+    author: "William Shakespeare"  # vol. 18
+  - id: 1200
+    title: "Gargantua and Pantagruel"
+    author: "Rabelais"  # vol. 7
+  - id: 1209
+    title: "History of the Conquest of Peru"
+    author: "W.H. Prescott"  # vol. 12
+  - id: 1237
+    title: "Old Goriot"
+    author: "Honoré de Balzac"  # vol. 1
+  - id: 1251
+    title: "Morte d'Arthur"
+    author: "Sir Thomas Malory"  # vol. 6
+  - id: 1257
+    title: "The Three Musketeers"
+    author: "Alexandre Dumas"  # vol. 3
+  - id: 1292
+    title: "Way of the World, The"
+    author: "William Congreve"  # vol. 16
+  - id: 1301
+    title: "History of the French Revolution"
+    author: "Thomas Carlyle"  # vol. 12
+  - id: 1307
+    title: "Magic Skin"
+    author: "Honoré de Balzac"  # vol. 1
+  - id: 1310
+    title: "Annals of the Parish"
+    author: "John Galt"  # vol. 4
+  - id: 1366
+    title: "The Cloister and the Hearth"
+    author: "Charles Reade"  # vol. 7
+  - id: 1377
+    title: "Talisman"
+    author: "Sir Walter Scott"  # vol. 8
+  - id: 1424
+    title: "Castle Rackrent"
+    author: "Marie Edgeworth"  # vol. 4
+  - id: 1438
+    title: "No Name"
+    author: "Wilkie Collins"  # vol. 2
+  - id: 1468
+    title: "History of England"
+    author: "Lord Macaulay"  # vol. 12
+  - id: 1480
+    title: "Tom Brown's Schooldays"
+    author: "Thomas Hughes"  # vol. 5
+  - id: 1514
+    title: "Midsummer Night's Dream, A"
+    author: "William Shakespeare"  # vol. 18
+  - id: 1565
+    title: "Last Days of Pompeii"
+    author: "Edward Bulwer Lytton"  # vol. 6
+  - id: 1606
+    title: "Kenilworth"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 1653
+    title: "Imitation of Christ"
+    author: "Thomas à Kempis"  # vol. 13
+  - id: 1656
+    title: "The Apology, or Defence of Socrates"
+    author: "Plato"  # vol. 14
+  - id: 1666
+    title: "The Golden Ass"
+    author: "Apuleius"  # vol. 1
+  - id: 1715
+    title: "Eugénie Grandet"
+    author: "Honoré de Balzac"  # vol. 1
+  - id: 1745
+    title: "Samson Agonistes"
+    author: "Milton"  # vol. 17
+  - id: 1827
+    title: "The Life of Charlotte Brontë"
+    author: "Elizabeth Gaskell"  # vol. 9
+  - id: 1860
+    title: "Westward Ho!"
+    author: "Charles Kingsley"  # vol. 5
+  - id: 1862
+    title: "Tartarin of Tarascon"
+    author: "Alphonse Daudet"  # vol. 3
+  - id: 1929
+    title: "School for Scandal, The"
+    author: "Richard Brinsley Sheridan"  # vol. 18
+  - id: 2027
+    title: "Tartuffe"
+    author: "Molière"  # vol. 18
+  - id: 2039
+    title: "Evangeline"
+    author: "Longfellow"  # vol. 17
+  - id: 2055
+    title: "Two Years before the Mast"
+    author: "Richard Henry Dana"  # vol. 2
+  - id: 2060
+    title: "History of the Caliph Vathek"
+    author: "William Beckford"  # vol. 1
+  - id: 2062
+    title: "All for Love"
+    author: "John Dryden"  # vol. 16
+  - id: 2127
+    title: "Paul and Virginia"
+    author: "Bernardin de Saint-Pierre"  # vol. 7
+  - id: 2130
+    title: "Utopia Nowhere Land"
+    author: "Sir Thomas More"  # vol. 14
+  - id: 2153
+    title: "Mary Barton"
+    author: "Elizabeth Gaskell"  # vol. 4
+  - id: 2194
+    title: "Mauprat"
+    author: "George Sand"  # vol. 7
+  - id: 2296
+    title: "Pillars of Society"
+    author: "Henrik Ibsen"  # vol. 17
+  - id: 2351
+    title: "John Halifax, Gentleman"
+    author: "Dinah Craik"  # vol. 2
+  - id: 2428
+    title: "Essay on Man"
+    author: "Alexander Pope"  # vol. 18
+  - id: 2432
+    title: "Barchester Towers"
+    author: "Anthony Trollope"  # vol. 8
+  - id: 2445
+    title: "Letters on the English"
+    author: "Voltaire"  # vol. 19
+  - id: 2465
+    title: "Carmen"
+    author: "Prosper Mérimée"  # vol. 6
+  - id: 2470
+    title: "Samuel Brohl & Co."
+    author: "Charles Victor Cherbuliez"  # vol. 2
+  - id: 2496
+    title: "Our Village"
+    author: "Mary Russell Mitford"  # vol. 6
+  - id: 2527
+    title: "Sorrows of Young Werther"
+    author: "Goethe"  # vol. 4
+  - id: 2581
+    title: "Modern Régime"
+    author: "H.A. Taine"  # vol. 12
+  - id: 2590
+    title: "Guy Mannering"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 2610
+    title: "Notre Dame de Paris"
+    author: "Victor Hugo"  # vol. 5
+  - id: 2637
+    title: "Childhood, Boyhood, Youth"
+    author: "Leo Tolstoy"  # vol. 10
+  - id: 2667
+    title: "Vicar of Wakefield"
+    author: "Oliver Goldsmith"  # vol. 4
+  - id: 2696
+    title: "Elsie Venner"
+    author: "Oliver Wendell Holmes"  # vol. 5
+  - id: 2800
+    title: "KORAN"
+    author: "Anonymous"  # vol. 13
+  - id: 2811
+    title: "Letters"
+    author: "Pliny the Younger"  # vol. 10
+  - id: 2825
+    title: "Undine"
+    author: "Friedrich de la Motte Fouqué"  # vol. 4
+  - id: 2846
+    title: "Autobiography"
+    author: "Flavius Josephus"  # vol. 10
+  - id: 2848
+    title: "Antiquities of the Jews"
+    author: "Flavius Josephus"  # vol. 11
+  - id: 2850
+    title: "Wars of the Jews"
+    author: "Flavius Josephus"  # vol. 11
+  - id: 2880
+    title: "Blot in the 'Scutcheon, A"
+    author: "Robert Browning"  # vol. 16
+  - id: 2995
+    title: "Germania"
+    author: "Tacitus"  # vol. 20
+  - id: 3011
+    title: "Lady of the Lake, The"
+    author: "Sir Walter Scott"  # vol. 18
+  - id: 3013
+    title: "Birds, The"
+    author: "Aristophanes"  # vol. 16
+  - id: 3067
+    title: "Hard Cash"
+    author: "Charles Reade"  # vol. 7
+  - id: 3284
+    title: "Discovery of the Source of the Nile"
+    author: "John Hanning Speke"  # vol. 19
+  - id: 3361
+    title: "Letters to His Son"
+    author: "Earl of Chesterfield"  # vol. 9
+  - id: 3465
+    title: "Under Two Flags"
+    author: "Ouida"  # vol. 6
+  - id: 3600
+    title: "Essays"
+    author: "Montaigne"  # vol. 14
+  - id: 3637
+    title: "The Garden of Allah"
+    author: "Robert Hichens"  # vol. 5
+  - id: 3668
+    title: "Albert N'yanza"
+    author: "Sir Samuel Baker"  # vol. 19
+  - id: 3694
+    title: "Every Man in His Humour"
+    author: "Ben Jonson"  # vol. 17
+  - id: 3698
+    title: "Task, The"
+    author: "William Cowper"  # vol. 16
+  - id: 3735
+    title: "Inspector-General"
+    author: "Nicolai Gogol"  # vol. 17
+  - id: 3742
+    title: "The Rights of Man"
+    author: "Thomas Paine"  # vol. 14
+  - id: 3743
+    title: "Age of Reason"
+    author: "Thomas Paine"  # vol. 13
+  - id: 3760
+    title: "Sybil, or The Two Nations"
+    author: "Benjamin Disraeli (Earl of Beaconsfield)"  # vol. 3
+  - id: 3786
+    title: "Geoffry Hamlyn"
+    author: "Henry Kingsley"  # vol. 5
+  - id: 3803
+    title: "File No."
+    author: "Emile Gaboriau"  # vol. 4
+  - id: 3820
+    title: "Nathan the Wise"
+    author: "Gotthold Ephraim Lessing"  # vol. 17
+  - id: 3957
+    title: "Abbé Constantin"
+    author: "Ludovic Halevy"  # vol. 5
+  - id: 4010
+    title: "Marmion"
+    author: "Sir Walter Scott"  # vol. 18
+  - id: 4028
+    title: "Autobiography"
+    author: "Benvenuto Cellini"  # vol. 9
+  - id: 4070
+    title: "Master Builder"
+    author: "Henrik Ibsen"  # vol. 17
+  - id: 4084
+    title: "Peregrine Pickle"
+    author: "Tobias Smollett"  # vol. 8
+  - id: 4094
+    title: "CONFUCIANISM"
+    author: "Anonymous"  # vol. 13
+  - id: 4208
+    title: "Journal to Stella"
+    author: "Jonathan Swift"  # vol. 10
+  - id: 4239
+    title: "On the Principle of Population"
+    author: "T.R. Malthus"  # vol. 14
+  - id: 4281
+    title: "Helen's Babies"
+    author: "John Habberton"  # vol. 5
+  - id: 4351
+    title: "English Constitution"
+    author: "Walter Bagehot"  # vol. 12
+  - id: 4382
+    title: "The Pit"
+    author: "Frank Norris"  # vol. 6
+  - id: 4606
+    title: "Never Too Late to Mend"
+    author: "Charles Reade"  # vol. 7
+  - id: 4644
+    title: "Adventures of Mr. Verdant Green"
+    author: "Edward Bradley (Cuthbert Bede)"  # vol. 2
+  - id: 4657
+    title: "Pilgrimage to El Medinah and Meccah"
+    author: "Sir Richard Burton"  # vol. 19
+  - id: 4723
+    title: "Principles of Human Knowledge"
+    author: "George Berkeley"  # vol. 13
+  - id: 4836
+    title: "Rise of the Dutch Republic"
+    author: "J.L. Motley"  # vol. 12
+  - id: 4937
+    title: "Hudibras"
+    author: "Samuel Butler"  # vol. 16
+  - id: 5083
+    title: "Man of Feeling"
+    author: "Henry Mackenzie"  # vol. 6
+  - id: 5131
+    title: "Childe Harold's Pilgrimage"
+    author: "Lord Byron"  # vol. 16
+  - id: 5256
+    title: "Jonathan Wild"
+    author: "Henry Fielding"  # vol. 4
+  - id: 5266
+    title: "Travels in the Interior of Africa"
+    author: "Mungo Park"  # vol. 19
+  - id: 5339
+    title: "Peter Schlemihl, the Shadowless Man"
+    author: "Adalbert von Chamisso"  # vol. 2
+  - id: 5416
+    title: "Memoirs of the Count De Grammont"
+    author: "Antony Hamilton"  # vol. 9
+  - id: 5460
+    title: "An Egyptian Princess"
+    author: "Georg Ebers"  # vol. 4
+  - id: 5959
+    title: "Peveril of the Peak"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 6018
+    title: "Journal of a Tour to the Hebrides"
+    author: "James Boswell"  # vol. 19
+  - id: 6031
+    title: "Memoirs"
+    author: "Edward Gibbon"  # vol. 9
+  - id: 6053
+    title: "Evelina"
+    author: "Fanny Burney"  # vol. 2
+  - id: 6081
+    title: "Biographia Literaria"
+    author: "Samuel Taylor Coleridge"  # vol. 9
+  - id: 6086
+    title: "Scottish Chiefs"
+    author: "Jane Porter"  # vol. 7
+  - id: 6098
+    title: "Amelia"
+    author: "Henry Fielding"  # vol. 4
+  - id: 6124
+    title: "Pamela"
+    author: "Samuel Richardson"  # vol. 7
+  - id: 6308
+    title: "Hypatia"
+    author: "Charles Kingsley"  # vol. 5
+  - id: 6312
+    title: "Representative Men"
+    author: "Ralph Waldo Emerson"  # vol. 20
+  - id: 6422
+    title: "Captain Singleton"
+    author: "Daniel Defoe"  # vol. 3
+  - id: 6629
+    title: "Mr. Midshipman Easy"
+    author: "Frederick Marryat"  # vol. 6
+  - id: 6688
+    title: "The Mill on the Floss"
+    author: "George Eliot"  # vol. 4
+  - id: 6788
+    title: "William Tell"
+    author: "Friedrich von Schiller"  # vol. 18
+  - id: 6918
+    title: "Reign of Ferdinand and Isabella"
+    author: "W.H. Prescott"  # vol. 12
+  - id: 6941
+    title: "Old Mortality"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 6944
+    title: "Heart of Midlothian"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 7002
+    title: "Life of George Washington"
+    author: "Washington Irving"  # vol. 10
+  - id: 7005
+    title: "Antiquary"
+    author: "Sir Walter Scott"  # vol. 7
+  - id: 7025
+    title: "Rob Roy"
+    author: "Sir Walter Scott"  # vol. 8
+  - id: 7116
+    title: "Vestiges of Creation"
+    author: "Robert Chambers"  # vol. 15
+  - id: 7145
+    title: "BOOK OF THE DEAD"
+    author: "Anonymous"  # vol. 13
+  - id: 7182
+    title: "Principal Navigations"
+    author: "Richard Hakluyt"  # vol. 19
+  - id: 7281
+    title: "Tom Cringle's Log"
+    author: "Michael Scott"  # vol. 7
+  - id: 7412
+    title: "Coningsby"
+    author: "Benjamin Disraeli (Earl of Beaconsfield)"  # vol. 3
+  - id: 7467
+    title: "Newcomes"
+    author: "William Makepeace Thackeray"  # vol. 8
+  - id: 7614
+    title: "Eugene Aram"
+    author: "Edward Bulwer Lytton"  # vol. 6
+  - id: 7727
+    title: "The Last of the Barons"
+    author: "Edward Bulwer Lytton"  # vol. 6
+  - id: 7815
+    title: "Hereward the Wake"
+    author: "Charles Kingsley"  # vol. 5
+  - id: 7853
+    title: "Quentin Durward"
+    author: "Sir Walter Scott"  # vol. 8
+  - id: 7959
+    title: "Annals"
+    author: "Publius Cornelius Tacitus"  # vol. 11
+  - id: 7990
+    title: "Conspiracy of Catiline"
+    author: "Catos Crispus Sallust"  # vol. 11
+  - id: 7998
+    title: "Frogs, The"
+    author: "Aristophanes"  # vol. 16
+  - id: 8090
+    title: "Our Old Home"
+    author: "Nathaniel Hawthorne"  # vol. 9
+  - id: 8123
+    title: "Virginians"
+    author: "William Makepeace Thackeray"  # vol. 8
+  - id: 8159
+    title: "Wanderings in South America"
+    author: "Charles Waterton"  # vol. 19
+  - id: 8374
+    title: "Alton Locke"
+    author: "Charles Kingsley"  # vol. 5
+  - id: 8519
+    title: "Life of Christopher Columbus"
+    author: "Washington Irving"  # vol. 10
+  - id: 8545
+    title: "Fragments of an Intimate Diary"
+    author: "H.F. Amiel"  # vol. 9
+  - id: 8558
+    title: "Drink"
+    author: "Émile Zola"  # vol. 8
+  - id: 8577
+    title: "Charles O'Malley"
+    author: "Charles Lever"  # vol. 6
+  - id: 8604
+    title: "Agamemnon, The"
+    author: "Aeschylus"  # vol. 16
+  - id: 8688
+    title: "Knights, The"
+    author: "Aristophanes"  # vol. 16
+  - id: 8700
+    title: "The Evolution of Man"
+    author: "Ernst Haeckel"  # vol. 15
+  - id: 8714
+    title: "Persians, The"
+    author: "Aeschylus"  # vol. 16
+  - id: 8954
+    title: "Lady Audley's Secret"
+    author: "M.E. Braddon"  # vol. 2
+  - id: 9105
+    title: "Reflections and Moral Maxims"
+    author: "La Rochefoucauld"  # vol. 20
+  - id: 9182
+    title: "Villette"
+    author: "Charlotte Brontë"  # vol. 2
+  - id: 9296
+    title: "Clarissa Harlowe"
+    author: "Samuel Richardson"  # vol. 7
+  - id: 9334
+    title: "Spectator"
+    author: "Joseph Addison"  # vol. 20
+  - id: 9455
+    title: "Belinda"
+    author: "Marie Edgeworth"  # vol. 4
+  - id: 9602
+    title: "History of the French Revolution"
+    author: "Francois Mignet"  # vol. 12
+  - id: 9611
+    title: "Joseph Andrews"
+    author: "Henry Fielding"  # vol. 4
+  - id: 9841
+    title: "Table Talk"
+    author: "Martin Luther"  # vol. 10
+  - id: 9909
+    title: "Nightmare Abbey"
+    author: "Thomas Love Peacock"  # vol. 7
+  - id: 10523
+    title: "Alcestis"
+    author: "Euripides"  # vol. 16
+  - id: 10706
+    title: "History of Rome"
+    author: "Theodor Mommsen"  # vol. 11
+  - id: 10717
+    title: "Odes of Pindar"
+    author: "Pindar"  # vol. 18
+  - id: 10800
+    title: "Anatomy of Melancholy"
+    author: "Robert Burton"  # vol. 20
+  - id: 10850
+    title: "Philaster, or Love Lies A-Bleeding"
+    author: "Beaumont and Fletcher"  # vol. 16
+  - id: 10920
+    title: "Two Years Ago"
+    author: "Charles Kingsley"  # vol. 5
+  - id: 11044
+    title: "Existence of God"
+    author: "Fénelon"  # vol. 13
+  - id: 11323
+    title: "Caleb Williams"
+    author: "William Godwin"  # vol. 4
+  - id: 12194
+    title: "A Nest of Nobles"
+    author: "Ivan Turgenev"  # vol. 8
+  - id: 12587
+    title: "The Man Who Laughs"
+    author: "Victor Hugo"  # vol. 5
+  - id: 12803
+    title: "Headlong Hall"
+    author: "Thomas Love Peacock"  # vol. 7
+  - id: 12861
+    title: "The Theory of the Earth"
+    author: "James Hutton"  # vol. 15
+  - id: 13511
+    title: "The Captain's Daughter"
+    author: "Pushkin"  # vol. 7
+  - id: 13884
+    title: "Sir Charles Grandison"
+    author: "Samuel Richardson"  # vol. 7
+  - id: 14031
+    title: "Familiar Colloquies"
+    author: "Erasmus"  # vol. 20
+  - id: 14368
+    title: "TALMUD"
+    author: "Anonymous"  # vol. 13
+  - id: 14474
+    title: "The Chemical History of a Candle"
+    author: "Michael Faraday"  # vol. 15
+  - id: 14565
+    title: "Cosmos, a Sketch of the Universe"
+    author: "Alexander von Humboldt"  # vol. 15
+  - id: 14851
+    title: "Uncle Silas"
+    author: "Sheridan le Fanu"  # vol. 6
+  - id: 14954
+    title: "Cid, The"
+    author: "Pierre Corneille"  # vol. 16
+  - id: 15401
+    title: "Great Lone Land"
+    author: "Sir William Butler"  # vol. 19
+  - id: 15510
+    title: "Advice to Young Men"
+    author: "William Cobbett"  # vol. 20
+  - id: 16018
+    title: "The Black Prophet"
+    author: "William Carleton"  # vol. 2
+  - id: 16209
+    title: "Lectures on the English Poets"
+    author: "William Hazlitt"  # vol. 20
+  - id: 16510
+    title: "Education"
+    author: "Herbert Spencer"  # vol. 14
+  - id: 16548
+    title: "Life of Byron"
+    author: "Thomas Moore"  # vol. 10
+  - id: 16581
+    title: "Life of Jesus"
+    author: "Ernest Renan"  # vol. 13
+  - id: 17322
+    title: "Struggle of the Nations"
+    author: "Gaston Maspero"  # vol. 11
+  - id: 17323
+    title: "Passing of the Empires"
+    author: "Gaston Maspero"  # vol. 11
+  - id: 17368
+    title: "Heaven and Hell"
+    author: "Emanuel Swedenborg"  # vol. 13
+  - id: 18094
+    title: "History of the Girondists"
+    author: "A.M.L. de Lamartine"  # vol. 12
+  - id: 18867
+    title: "Poems of Catullus"
+    author: "Gaius Valerius Catullus"  # vol. 16
+  - id: 19400
+    title: "Dawn of Civilization"
+    author: "Gaston Maspero"  # vol. 11
+  - id: 19481
+    title: "Everyman"
+    author: "Anonymous"  # vol. 16
+  - id: 19690
+    title: "Apologia pro Vitâ Sua"
+    author: "Cardinal Newman"  # vol. 13
+  - id: 20004
+    title: "Tancred, or The New Crusade"
+    author: "Benjamin Disraeli (Earl of Beaconsfield)"  # vol. 3
+  - id: 21331
+    title: "Hajji Baba"
+    author: "James Morier"  # vol. 6
+  - id: 21577
+    title: "Peter Simple"
+    author: "Frederick Marryat"  # vol. 6
+  - id: 21628
+    title: "Imaginary Conversations"
+    author: "Walter Savage Landor"  # vol. 20
+  - id: 21700
+    title: "Don Juan"
+    author: "Lord Byron"  # vol. 16
+  - id: 21817
+    title: "Handy Andy"
+    author: "Samuel Lover"  # vol. 6
+  - id: 22002
+    title: "A Simple Story"
+    author: "Elizabeth Inchbald"  # vol. 5
+  - id: 22877
+    title: "Lavengro"
+    author: "George Borrow"  # vol. 2
+  - id: 23209
+    title: "Life of Schiller"
+    author: "Thomas Carlyle"  # vol. 9
+  - id: 23227
+    title: "AUCASSIN AND NICOLETTE"
+    author: "Anonymous"  # vol. 1
+  - id: 23739
+    title: "Mansie Wauch"
+    author: "David Moir"  # vol. 6
+  - id: 24020
+    title: "Romola"
+    author: "George Eliot"  # vol. 4
+  - id: 24497
+    title: "Life of Sir Walter Scott"
+    author: "John Gibson Lockhart"  # vol. 10
+  - id: 24604
+    title: "Renée Mauperin"
+    author: "Edmond and Jules de Goncourt"  # vol. 4
+  - id: 25439
+    title: "Looking Backward"
+    author: "Edward Bellamy"  # vol. 14
+  - id: 26272
+    title: "The Spy"
+    author: "Fenimore Cooper"  # vol. 2
+  - id: 26851
+    title: "Tom Brown at Oxford"
+    author: "Thomas Hughes"  # vol. 5
+  - id: 27458
+    title: "Prometheus Bound"
+    author: "Aeschylus"  # vol. 16
+  - id: 28850
+    title: "History of the United Netherlands"
+    author: "J.L. Motley"  # vol. 12
+  - id: 29433
+    title: "Nature"
+    author: "Ralph Waldo Emerson"  # vol. 13
+  - id: 29687
+    title: "History of England"
+    author: "James Anthony Froude"  # vol. 11
+  - id: 29854
+    title: "Oroonoko"
+    author: "Aphra Behn"  # vol. 1
+  - id: 30201
+    title: "In Praise of Folly"
+    author: "Erasmus"  # vol. 20
+  - id: 30274
+    title: "Sandford and Merton"
+    author: "Thomas Day"  # vol. 3
+  - id: 30486
+    title: "Shirley"
+    author: "Charlotte Brontë"  # vol. 2
+  - id: 30934
+    title: "Venice Preserved"
+    author: "Thomas Otway"  # vol. 18
+  - id: 31289
+    title: "Waterloo"
+    author: "Erckmann-chatrian"  # vol. 4
+  - id: 31305
+    title: "Atta Troll"
+    author: "Heinrich Heine"  # vol. 17
+  - id: 31409
+    title: "Timar's Two Worlds"
+    author: "Maurice Jokai"  # vol. 5
+  - id: 31592
+    title: "Cato: A Tragedy"
+    author: "Joseph Addison"  # vol. 16
+  - id: 31901
+    title: "Tom Burke of Ours"
+    author: "Charles Lever"  # vol. 6
+  - id: 32338
+    title: "The Toilers of the Sea"
+    author: "Victor Hugo"  # vol. 5
+  - id: 33224
+    title: "The Principles of Geology"
+    author: "Sir Charles Lyell"  # vol. 15
+  - id: 33294
+    title: "On the Height"
+    author: "Berthold Auerbach"  # vol. 1
+  - id: 33540
+    title: "View of the State of Europe During the Middle Ages"
+    author: "Henry Hallam"  # vol. 11
+  - id: 33609
+    title: "Marguerite de Valois"
+    author: "Alexandre Dumas"  # vol. 3
+  - id: 33800
+    title: "Mysteries of Paris"
+    author: "Eugène Sue"  # vol. 8
+  - id: 35155
+    title: "The Betrothed"
+    author: "Alessandro Manzoni"  # vol. 6
+  - id: 35246
+    title: "Arne"
+    author: "Björnstjerne Björnson"  # vol. 1
+  - id: 35664
+    title: "Titan"
+    author: "Jean Paul Richter"  # vol. 7
+  - id: 36059
+    title: "Tour in Lapland"
+    author: "Carolus Linnaeus"  # vol. 19
+  - id: 36071
+    title: "Hesperus"
+    author: "Jean Paul Richter"  # vol. 7
+  - id: 36120
+    title: "Essays, Moral and Political"
+    author: "David Hume"  # vol. 14
+  - id: 36483
+    title: "Wilhelm Meister"
+    author: "Goethe"  # vol. 4
+  - id: 37170
+    title: "Lost Sir Massingberd"
+    author: "James Payn"  # vol. 6
+  - id: 37311
+    title: "Journal"
+    author: "John Woolman"  # vol. 10
+  - id: 37665
+    title: "Wild Wales"
+    author: "George Borrow"  # vol. 19
+  - id: 37726
+    title: "In God's Way"
+    author: "Björnstjerne Björnson"  # vol. 1
+  - id: 39133
+    title: "Marion de Lorme"
+    author: "Victor Hugo"  # vol. 17
+  - id: 39862
+    title: "English Traits"
+    author: "Ralph Waldo Emerson"  # vol. 20
+  - id: 40227
+    title: "Love-Letters"
+    author: "Abélard and Héloïse"  # vol. 9
+  - id: 40813
+    title: "Smoke"
+    author: "Ivan Turgenev"  # vol. 8
+  - id: 40882
+    title: "Felix Holt"
+    author: "George Eliot"  # vol. 4
+  - id: 41218
+    title: "Diary"
+    author: "John Evelyn"  # vol. 9
+  - id: 41636
+    title: "Ravenshoe"
+    author: "Henry Kingsley"  # vol. 5
+  - id: 41881
+    title: "Corsican Brothers"
+    author: "Alexandre Dumas"  # vol. 3
+  - id: 41941
+    title: "Urania"
+    author: "Camille Flammarion"  # vol. 4
+  - id: 42096
+    title: "King of the Mountains"
+    author: "Edmond About"  # vol. 1
+  - id: 42540
+    title: "Russia under Peter the Great"
+    author: "Voltaire"  # vol. 12
+  - id: 43684
+    title: "Eothen"
+    author: "A. W. Kinglake"  # vol. 19
+  - id: 43868
+    title: "Introduction to the Literature of Europe"
+    author: "Henry Hallam"  # vol. 20
+  - id: 44427
+    title: "Atala"
+    author: "François René de Chateaubriand"  # vol. 2
+  - id: 44495
+    title: "History of Civilization in England"
+    author: "Henry Buckle"  # vol. 12
+  - id: 44700
+    title: "Chronicles of England, Scotland and Ireland"
+    author: "Raphael Holinshed"  # vol. 11
+  - id: 44792
+    title: "Natural History"
+    author: "Comte de Buffon"  # vol. 15
+  - id: 44795
+    title: "Aids to Reflection"
+    author: "S.T. Coleridge"  # vol. 13
+  - id: 45001
+    title: "Institution of the Christian Religion"
+    author: "John Calvin"  # vol. 13
+  - id: 45187
+    title: "Household of Sir Thomas More"
+    author: "Anne Manning"  # vol. 6
+  - id: 45190
+    title: "Troy and Its Remains"
+    author: "Heinrich Schliemann"  # vol. 11
+  - id: 45200
+    title: "Romance of a Poor Young Man"
+    author: "Octave Feuillet"  # vol. 4
+  - id: 46492
+    title: "Death of the Gods"
+    author: "Dmitri Merezhkovsky"  # vol. 6
+  - id: 46547
+    title: "Voyage to the Moon"
+    author: "Cyrano de Bergerac"  # vol. 1
+  - id: 46633
+    title: "Characters"
+    author: "Jean de La Bruyère"  # vol. 20
+  - id: 46915
+    title: "Treatise on Painting"
+    author: "Leonardo da Vinci"  # vol. 20
+  - id: 47168
+    title: "Papers of the Forest Schoolmaster"
+    author: "Peter Rosegger"  # vol. 7
+  - id: 47675
+    title: "Main Currents of Nineteenth Century Literature"
+    author: "George Brandes"  # vol. 20
+  - id: 47790
+    title: "Letters"
+    author: "William Cowper"  # vol. 9
+  - id: 47935
+    title: "Fathers and Sons"
+    author: "Ivan Turgenev"  # vol. 8
+  - id: 48214
+    title: "Rheingold"
+    author: "Richard Wagner"  # vol. 18  # contains: Rheingold; Valkyrie
+  - id: 49507
+    title: "Siegfried"
+    author: "Richard Wagner"  # vol. 18  # contains: Siegfried; Götterdämmerung
+  - id: 49678
+    title: "Memoirs"
+    author: "Alexandre Dumas"  # vol. 9
+  - id: 49850
+    title: "Tower of London"
+    author: "Harrison Ainsworth"  # vol. 1
+  - id: 50657
+    title: "Satires"
+    author: "Juvenal"  # vol. 17
+  - id: 51521
+    title: "The Prolongation of Life"
+    author: "Elie Metchnikoff"  # vol. 15
+  - id: 52077
+    title: "Corinne"
+    author: "Madame de Staël"  # vol. 8
+  - id: 52654
+    title: "Poetry and Truth"
+    author: "J.W. von Goethe"  # vol. 9
+  - id: 53103
+    title: "Fables"
+    author: "Aesop"  # vol. 20
+  - id: 53177
+    title: "Travels on the Amazon"
+    author: "Alfred Russel Wallace"  # vol. 19
+  - id: 53311
+    title: "Life of Sir Isaac Newton"
+    author: "Sir David Brewster"  # vol. 9
+  - id: 53489
+    title: "Lazarillo de Tormes"
+    author: "Diego de Mendoza"  # vol. 6
+  - id: 53559
+    title: "Courtships of Elizabeth"
+    author: "Martin Hume"  # vol. 10
+  - id: 53685
+    title: "Melmoth the Wanderer"
+    author: "Charles Maturin"  # vol. 6
+  - id: 54180
+    title: "Travels to Discover the Source of the Nile"
+    author: "James Bruce"  # vol. 19
+  - id: 54612
+    title: "Principles of Biology"
+    author: "Herbert Spencer"  # vol. 14
+  - id: 55308
+    title: "Progress and Poverty"
+    author: "Henry George"  # vol. 14
+  - id: 55527
+    title: "Bothwell"
+    author: "James Grant"  # vol. 4
+  - id: 55986
+    title: "Letters"
+    author: "Thomas Gray"  # vol. 9
+  - id: 56342
+    title: "History of Greece"
+    author: "George Grote"  # vol. 11
+  - id: 56621
+    title: "Aurora Leigh"
+    author: "Elizabeth Barrett Browning"  # vol. 16
+  - id: 56750
+    title: "Salathiel, or Tarry Thou Till I Come"
+    author: "George Croly"  # vol. 2
+  - id: 57638
+    title: "Chartreuse of Parma"
+    author: "Stendhal (henri Beyle)"  # vol. 8
+  - id: 58135
+    title: "Saints' Everlasting Rest"
+    author: "Richard Baxter"  # vol. 13
+  - id: 58655
+    title: "GESTA ROMANORUM"
+    author: "Anonymous"  # vol. 20
+  - id: 59755
+    title: "History of the Conquest of Mexico"
+    author: "W.H. Prescott"  # vol. 12
+  - id: 60112
+    title: "Festus: A Poem"
+    author: "Philip James Bailey"  # vol. 16
+  - id: 61308
+    title: "History of English Literature"
+    author: "Taine"  # vol. 20
+  - id: 61572
+    title: "History of Civilization in Europe"
+    author: "F.P.G. Guizot"  # vol. 11
+  - id: 62095
+    title: "Voyages Round the World"
+    author: "James Cook"  # vol. 19
+  - id: 62338
+    title: "Consuelo"
+    author: "George Sand"  # vol. 7
+  - id: 62519
+    title: "A Journey Round my Room"
+    author: "Count Xavier de Maistre"  # vol. 6
+  - id: 63776
+    title: "Mayor of Zalamea, The"
+    author: "Pedro Calderón de la Barca"  # vol. 16
+  - id: 63923
+    title: "The Old Red Sandstone"
+    author: "Hugh Miller"  # vol. 15
+  - id: 64953
+    title: "Marriage of Figaro, The"
+    author: "P.A. Caron de Beaumarchais"  # vol. 16
+  - id: 66296
+    title: "Wild North Land"
+    author: "Sir William Butler"  # vol. 19
+  - id: 66677
+    title: "Gil Blas"
+    author: "René Lesage"  # vol. 6
+  - id: 67065
+    title: "On the Motion of the Heart and Blood"
+    author: "William Harvey"  # vol. 15
+  - id: 68963
+    title: "Norman Conquest of England"
+    author: "E.A. Freeman"  # vol. 11
+  - id: 70854
+    title: "Arcadia"
+    author: "Sir Philip Sidney"  # vol. 8
+  - id: 70950
+    title: "In Memoriam"
+    author: "Alfred Lord Tennyson"  # vol. 18
+  - id: 71129
+    title: "Travels in Nubia"
+    author: "John Lewis Burckhardt"  # vol. 19
+  - id: 72971
+    title: "A Dead Man's Diary"
+    author: "Coulson Kernahan"  # vol. 5
+  - id: 73078
+    title: "Laocoon"
+    author: "Gotthold Ephraim Lessing"  # vol. 20
+  - id: 73122
+    title: "History of Charles XII"
+    author: "Voltaire"  # vol. 12
+  - id: 73802
+    title: "Essays in Eugenics"
+    author: "Sir Francis Galton"  # vol. 15
+  - id: 73959
+    title: "Letters to a Provincial"
+    author: "Blaise Pascal"  # vol. 13
+  - id: 75505
+    title: "The Nature of Man"
+    author: "Elie Metchnikoff"  # vol. 15
+  - id: 75559
+    title: "Journal"
+    author: "George Fox"  # vol. 9
+  - id: 77244
+    title: "Essays in Criticism"
+    author: "Matthew Arnold"  # vol. 20
+  - id: 77587
+    title: "New Way to Pay Old Debts"
+    author: "Philip Massinger"  # vol. 17
+  - id: 77747
+    title: "Daughter of Heth"
+    author: "William Black"  # vol. 1
+  - id: 78579
+    title: "Letters"
+    author: "Madame de Sévigné"  # vol. 10
+  - id: 78611
+    title: "Timbuctoo the Mysterious"
+    author: "Felix Dubois"  # vol. 19
+  - id: 79661
+    title: "Travels"
+    author: "Marco Polo"  # vol. 19

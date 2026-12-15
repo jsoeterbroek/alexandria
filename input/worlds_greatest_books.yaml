@@ -1,0 +1,2562 @@
+# Books and titles mentioned in The World's Greatest Books (20 volumes,
+# edited by Arthur Mee and J. A. Hammerton, 1910).
+#
+# Sources: the tables of contents of the 18 volumes available from Project
+# Gutenberg, plus volumes 16 and 18 (not digitized there) reconstructed from
+# the master index in Volume 20 and the Internet Archive scans.
+#
+# Entries already present in input/gutenberg.yaml are omitted.
+#
+# status: gutenberg  -> free text at Project Gutenberg; see `id`.
+#         external   -> free downloadable text elsewhere; see `url`.
+#         not_found  -> no free English text located.
+# volumes: volume number(s) in the anthology where the title is mentioned.
+
+books:
+  - title: "King of the Mountains"
+    author: "ABOUT, EDMOND"
+    id: 42096
+    volumes: 1
+    status: gutenberg
+  - title: "Tower of London"
+    author: "AINSWORTH, HARRISON"
+    id: 49850
+    volumes: 1
+    status: gutenberg
+  - title: "Improvisatore"
+    author: "ANDERSEN, HANS"
+    url: https://archive.org/details/improvisatore00andegoog
+    volumes: 1
+    status: external
+    source_title: "The improvisatore"
+    source_author: "Andersen, H. C. (Hans Christian), 1805-1875"
+  - title: "The Golden Ass"
+    author: "APULEIUS"
+    id: 1666
+    volumes: 1
+    status: gutenberg
+  - title: "ARABIAN NIGHTS"
+    author: ""
+    id: 128
+    volumes: 1
+    status: gutenberg
+  - title: "AUCASSIN AND NICOLETTE"
+    author: ""
+    id: 23227
+    volumes: 1
+    status: gutenberg
+  - title: "On the Height"
+    author: "AUERBACH, BERTHOLD"
+    id: 33294
+    volumes: 1
+    status: gutenberg
+  - title: "Sense and Sensibility"
+    author: "AUSTEN, JANE"
+    id: 161
+    volumes: 1
+    status: gutenberg
+  - title: "Northanger Abbey"
+    author: "AUSTEN, JANE"
+    id: 121
+    volumes: 1
+    status: gutenberg
+  - title: "Mansfield Park"
+    author: "AUSTEN, JANE"
+    id: 141
+    volumes: 1
+    status: gutenberg
+  - title: "Persuasion"
+    author: "AUSTEN, JANE"
+    id: 105
+    volumes: 1
+    status: gutenberg
+  - title: "Eugénie Grandet"
+    author: "BALZAC, HONORÉ DE"
+    id: 1715
+    volumes: 1
+    status: gutenberg
+  - title: "Old Goriot"
+    author: "BALZAC, HONORÉ DE"
+    id: 1237
+    volumes: 1
+    status: gutenberg
+  - title: "Magic Skin"
+    author: "BALZAC, HONORÉ DE"
+    id: 1307
+    volumes: 1
+    status: gutenberg
+  - title: "Quest of the Absolute"
+    author: "BALZAC, HONORÉ DE"
+    url: https://archive.org/details/questabsolutela00balzgoog
+    volumes: 1
+    status: external
+  - title: "History of the Caliph Vathek"
+    author: "BECKFORD, WILLIAM"
+    id: 2060
+    volumes: 1
+    status: gutenberg
+  - title: "Oroonoko"
+    author: "BEHN, APHRA"
+    id: 29854
+    volumes: 1
+    status: gutenberg
+  - title: "Voyage to the Moon"
+    author: "BERGERAC, CYRANO DE"
+    id: 46547
+    volumes: 1
+    status: gutenberg
+  - title: "Arne"
+    author: "BJÖRNSON, BJÖRNSTJERNE"
+    id: 35246
+    volumes: 1
+    status: gutenberg
+  - title: "In God's Way"
+    author: "BJÖRNSON, BJÖRNSTJERNE"
+    id: 37726
+    volumes: 1
+    status: gutenberg
+  - title: "Daughter of Heth"
+    author: "BLACK, WILLIAM"
+    id: 77747
+    volumes: 1
+    status: gutenberg
+  - title: "Lorna Doone"
+    author: "BLACKMORE, R.D."
+    id: 840
+    volumes: 1
+    status: gutenberg
+  - title: "Lavengro"
+    author: "BORROW, GEORGE"
+    id: 22877
+    volumes: 2
+    status: gutenberg
+  - title: "Romany Rye"
+    author: "BORROW, GEORGE"
+    id: 422
+    volumes: 2
+    status: gutenberg
+  - title: "Lady Audley's Secret"
+    author: "BRADDON, M.E."
+    id: 8954
+    volumes: 2
+    status: gutenberg
+  - title: "Adventures of Mr. Verdant Green"
+    author: "BRADLEY, EDWARD (\"COTHBERT BEDE\")"
+    id: 4644
+    volumes: 2
+    status: gutenberg
+  - title: "Shirley"
+    author: "BRONTË, CHARLOTTE"
+    id: 30486
+    volumes: 2
+    status: gutenberg
+  - title: "Villette"
+    author: "BRONTË, CHARLOTTE"
+    id: 9182
+    volumes: 2
+    status: gutenberg
+  - title: "Shadow of the Sword"
+    author: "BUCHANAN, ROBERT"
+    url: https://archive.org/details/24149123.1827.emory.edu
+    volumes: 2
+    status: external
+    source_title: "The shadow of the sword : a romance"
+    source_author: "Buchanan, Robert Williams, 1841-1901"
+  - title: "Holy War"
+    author: "BUNYAN, JOHN"
+    id: 395
+    volumes: 2
+    status: gutenberg
+  - title: "Pilgrim's Progress"
+    author: "BUNYAN, JOHN"
+    id: 131
+    volumes: 2
+    status: gutenberg
+  - title: "Evelina"
+    author: "BURNEY, FANNY"
+    id: 6053
+    volumes: 2
+    status: gutenberg
+  - title: "The Black Prophet"
+    author: "CARLETON, WILLIAM"
+    id: 16018
+    volumes: 2
+    status: gutenberg
+  - title: "Peter Schlemihl, the Shadowless Man"
+    author: "CHAMISSO, ADALBERT VON"
+    id: 5339
+    volumes: 2
+    status: gutenberg
+  - title: "Atala"
+    author: "CHATEAUBRIAND, FRANÇOIS RENÉ DE"
+    id: 44427
+    volumes: 2
+    status: gutenberg
+  - title: "Samuel Brohl & Co."
+    author: "CHERBULIEZ, CHARLES VICTOR"
+    id: 2470
+    volumes: 2
+    status: gutenberg
+  - title: "No Name"
+    author: "COLLINS, WILKIE"
+    id: 1438
+    volumes: 2
+    status: gutenberg
+  - title: "The Woman in White"
+    author: "COLLINS, WILKIE"
+    id: 583
+    volumes: 2
+    status: gutenberg
+  - title: "Called Back"
+    author: "CONWAY, HUGH"
+    url: https://archive.org/details/india.history.resource.87340
+    volumes: 2
+    status: external
+    source_title: "Called Back"
+    source_author: "Conway, Hugh; Barnard, Fred. (Illus.)"
+  - title: "Last of the Mohicans"
+    author: "COOPER, FENIMORE"
+    id: 940
+    volumes: 2
+    status: gutenberg
+  - title: "The Spy"
+    author: "COOPER, FENIMORE"
+    id: 26272
+    volumes: 2
+    status: gutenberg
+  - title: "John Halifax, Gentleman"
+    author: "CRAIK, MRS."
+    id: 2351
+    volumes: 2
+    status: gutenberg
+  - title: "Salathiel, or Tarry Thou Till I Come"
+    author: "CROLY, GEORGE"
+    id: 56750
+    volumes: 2
+    status: gutenberg
+  - title: "Two Years before the Mast"
+    author: "DANA, RICHARD HENRY"
+    id: 2055
+    volumes: 2
+    status: gutenberg
+  - title: "Tartarin of Tarascon"
+    author: "DAUDET, ALPHONSE"
+    id: 1862
+    volumes: 3
+    status: gutenberg
+  - title: "Sandford and Merton"
+    author: "DAY, THOMAS"
+    id: 30274
+    volumes: 3
+    status: gutenberg
+  - title: "Captain Singleton"
+    author: "DEFOE, DANIEL"
+    id: 6422
+    volumes: 3
+    status: gutenberg
+  - title: "Barnaby Rudge"
+    author: "DICKENS, CHARLES"
+    id: 917
+    volumes: 3
+    status: gutenberg
+  - title: "Bleak House"
+    author: "DICKENS, CHARLES"
+    id: 1023
+    volumes: 3
+    status: gutenberg
+  - title: "Dombey and Son"
+    author: "DICKENS, CHARLES"
+    id: 821
+    volumes: 3
+    status: gutenberg
+  - title: "Hard Times"
+    author: "DICKENS, CHARLES"
+    id: 786
+    volumes: 3
+    status: gutenberg
+  - title: "Little Dorrit"
+    author: "DICKENS, CHARLES"
+    id: 963
+    volumes: 3
+    status: gutenberg
+  - title: "Martin Chuzzlewit"
+    author: "DICKENS, CHARLES"
+    id: 968
+    volumes: 3
+    status: gutenberg
+  - title: "Nicholas Nickleby"
+    author: "DICKENS, CHARLES"
+    id: 967
+    volumes: 3
+    status: gutenberg
+  - title: "Oliver Twist"
+    author: "DICKENS, CHARLES"
+    id: 730
+    volumes: 3
+    status: gutenberg
+  - title: "Old Curiosity Shop"
+    author: "DICKENS, CHARLES"
+    id: 700
+    volumes: 3
+    status: gutenberg
+  - title: "Our Mutual Friend"
+    author: "DICKENS, CHARLES"
+    id: 883
+    volumes: 3
+    status: gutenberg
+  - title: "Pickwick Papers"
+    author: "DICKENS, CHARLES"
+    id: 580
+    volumes: 3
+    status: gutenberg
+  - title: "Coningsby"
+    author: "DISRAELI, BENJAMIN (Earl of Beaconsfield)"
+    id: 7412
+    volumes: 3
+    status: gutenberg
+  - title: "Sybil, or The Two Nations"
+    author: "DISRAELI, BENJAMIN (Earl of Beaconsfield)"
+    id: 3760
+    volumes: 3
+    status: gutenberg
+  - title: "Tancred, or The New Crusade"
+    author: "DISRAELI, BENJAMIN (Earl of Beaconsfield)"
+    id: 20004
+    volumes: 3
+    status: gutenberg
+  - title: "Marguerite de Valois"
+    author: "DUMAS, ALEXANDRE"
+    id: 33609
+    volumes: 3
+    status: gutenberg
+  - title: "Black Tulip"
+    author: "DUMAS, ALEXANDRE"
+    id: 965
+    volumes: 3
+    status: gutenberg
+  - title: "Corsican Brothers"
+    author: "DUMAS, ALEXANDRE"
+    id: 41881
+    volumes: 3
+    status: gutenberg
+  - title: "The Three Musketeers"
+    author: "DUMAS, ALEXANDRE"
+    id: 1257
+    volumes: 3
+    status: gutenberg
+  - title: "An Egyptian Princess"
+    author: "EBERS, GEORG"
+    id: 5460
+    volumes: 4
+    status: gutenberg
+  - title: "Belinda"
+    author: "EDGEWORTH, MARIE"
+    id: 9455
+    volumes: 4
+    status: gutenberg
+  - title: "Castle Rackrent"
+    author: "EDGEWORTH, MARIE"
+    id: 1424
+    volumes: 4
+    status: gutenberg
+  - title: "Adam Bede"
+    author: "ELIOT, GEORGE"
+    id: 507
+    volumes: 4
+    status: gutenberg
+  - title: "Felix Holt"
+    author: "ELIOT, GEORGE"
+    id: 40882
+    volumes: 4
+    status: gutenberg
+  - title: "Romola"
+    author: "ELIOT, GEORGE"
+    id: 24020
+    volumes: 4
+    status: gutenberg
+  - title: "Silas Marner"
+    author: "ELIOT, GEORGE"
+    id: 550
+    volumes: 4
+    status: gutenberg
+  - title: "The Mill on the Floss"
+    author: "ELIOT, GEORGE"
+    id: 6688
+    volumes: 4
+    status: gutenberg
+  - title: "Waterloo"
+    author: "ERCKMANN-CHATRIAN"
+    id: 31289
+    volumes: 4
+    status: gutenberg
+  - title: "Romance of a Poor Young Man"
+    author: "FEUILLET, OCTAVE"
+    id: 45200
+    volumes: 4
+    status: gutenberg
+  - title: "Amelia"
+    author: "FIELDING, HENRY"
+    id: 6098
+    volumes: 4
+    status: gutenberg
+  - title: "Jonathan Wild"
+    author: "FIELDING, HENRY"
+    id: 5256
+    volumes: 4
+    status: gutenberg
+  - title: "Joseph Andrews"
+    author: "FIELDING, HENRY"
+    id: 9611
+    volumes: 4
+    status: gutenberg
+  - title: "Urania"
+    author: "FLAMMARION, CAMILLE"
+    id: 41941
+    volumes: 4
+    status: gutenberg
+  - title: "Undine"
+    author: "FOUQUÉ, DE LA MOTTE"
+    id: 2825
+    volumes: 4
+    status: gutenberg
+  - title: "File No."
+    author: "GABORIAU, EMILE"
+    id: 3803
+    volumes: 4
+    status: gutenberg
+  - title: "Annals of the Parish"
+    author: "GALT, JOHN"
+    id: 1310
+    volumes: 4
+    status: gutenberg
+  - title: "Mary Barton"
+    author: "GASKELL, MRS."
+    id: 2153
+    volumes: 4
+    status: gutenberg
+  - title: "Caleb Williams"
+    author: "GODWIN, WILLIAM"
+    id: 11323
+    volumes: 4
+    status: gutenberg
+  - title: "Sorrows of Young Werther"
+    author: "GOETHE"
+    id: 2527
+    volumes: 4
+    status: gutenberg
+  - title: "Wilhelm Meister"
+    author: "GOETHE"
+    id: 36483
+    volumes: 4
+    status: gutenberg
+  - title: "Vicar of Wakefield"
+    author: "GOLDSMITH, OLIVER"
+    id: 2667
+    volumes: 4
+    status: gutenberg
+  - title: "Renée Mauperin"
+    author: "GONCOURT, EDMOND AND JULES DE"
+    id: 24604
+    volumes: 4
+    status: gutenberg
+  - title: "Bothwell"
+    author: "GRANT, JAMES"
+    id: 55527
+    volumes: 4
+    status: gutenberg
+  - title: "Silence of Dean Maitland"
+    author: "GRAY, MAXWELL"
+    url: https://archive.org/details/silenceofdeanmai01gray
+    volumes: 5
+    status: external
+    source_title: "The silence of Dean Maitland : a novel"
+    source_author: "Gray, Maxwell, d. 1923"
+  - title: "The Collegians"
+    author: "GRIFFIN, GERALD"
+    url: https://archive.org/details/in.ernet.dli.2015.91166
+    volumes: 5
+    status: external
+    source_title: "The Collegians"
+    source_author: "Griffin, Gerald"
+  - title: "Helen's Babies"
+    author: "HABBERTON, JOHN"
+    id: 4281
+    volumes: 5
+    status: gutenberg
+  - title: "Abbé Constantin"
+    author: "HALEVY, LUDOVIC"
+    id: 3957
+    volumes: 5
+    status: gutenberg
+  - title: "House of the Seven Gables"
+    author: "HAWTHORNE, NATHANIEL"
+    id: 77
+    volumes: 5
+    status: gutenberg
+  - title: "The Garden of Allah"
+    author: "HICHENS, ROBERT"
+    id: 3637
+    volumes: 5
+    status: gutenberg
+  - title: "Elsie Venner"
+    author: "HOLMES, OLIVER WENDELL"
+    id: 2696
+    volumes: 5
+    status: gutenberg
+  - title: "Tom Brown's Schooldays"
+    author: "HUGHES, THOMAS"
+    id: 1480
+    volumes: 5
+    status: gutenberg
+  - title: "Tom Brown at Oxford"
+    author: "HUGHES, THOMAS"
+    id: 26851
+    volumes: 5
+    status: gutenberg
+  - title: "Notre Dame de Paris"
+    author: "HUGO, VICTOR"
+    id: 2610
+    volumes: 5
+    status: gutenberg
+  - title: "The Toilers of the Sea"
+    author: "HUGO, VICTOR"
+    id: 32338
+    volumes: 5
+    status: gutenberg
+  - title: "The Man Who Laughs"
+    author: "HUGO, VICTOR"
+    id: 12587
+    volumes: 5
+    status: gutenberg
+  - title: "A Simple Story"
+    author: "INCHBALD, ELIZABETH"
+    id: 22002
+    volumes: 5
+    status: gutenberg
+  - title: "Henry Masterton"
+    author: "JAMES, G.P.R."
+    url: https://archive.org/details/henrymastertonor02jame
+    volumes: 5
+    status: external
+    source_title: "Henry Masterton; or, The adventures of a young Cavalier"
+    source_author: "James, G. P. R. (George Payne Rainsford), 1801?-1860"
+  - title: "Rasselas"
+    author: "JOHNSON, SAMUEL"
+    id: 652
+    volumes: 5
+    status: gutenberg
+  - title: "Timar's Two Worlds"
+    author: "JOKAI, MAURICE"
+    id: 31409
+    volumes: 5
+    status: gutenberg
+  - title: "A Dead Man's Diary"
+    author: "KERNAHAN, COULSON"
+    id: 72971
+    volumes: 5
+    status: gutenberg
+  - title: "Alton Locke"
+    author: "KINGSLEY, CHARLES"
+    id: 8374
+    volumes: 5
+    status: gutenberg
+  - title: "Hereward the Wake"
+    author: "KINGSLEY, CHARLES"
+    id: 7815
+    volumes: 5
+    status: gutenberg
+  - title: "Hypatia"
+    author: "KINGSLEY, CHARLES"
+    id: 6308
+    volumes: 5
+    status: gutenberg
+  - title: "Two Years Ago"
+    author: "KINGSLEY, CHARLES"
+    id: 10920
+    volumes: 5
+    status: gutenberg
+  - title: "Water-Babies"
+    author: "KINGSLEY, CHARLES"
+    id: 1018
+    volumes: 5
+    status: gutenberg
+  - title: "Westward Ho!"
+    author: "KINGSLEY, CHARLES"
+    id: 1860
+    volumes: 5
+    status: gutenberg
+  - title: "Geoffry Hamlyn"
+    author: "KINGSLEY, HENRY"
+    id: 3786
+    volumes: 5
+    status: gutenberg
+  - title: "Ravenshoe"
+    author: "KINGSLEY, HENRY"
+    id: 41636
+    volumes: 5
+    status: gutenberg
+  - title: "Uncle Silas"
+    author: "LE FANU, SHERIDAN"
+    id: 14851
+    volumes: 6
+    status: gutenberg
+  - title: "Gil Blas"
+    author: "LESAGE, RENÉ"
+    id: 66677
+    volumes: 6
+    status: gutenberg
+  - title: "Charles O'Malley"
+    author: "LEVER, CHARLES"
+    id: 8577
+    volumes: 6
+    status: gutenberg
+  - title: "Tom Burke of Ours"
+    author: "LEVER, CHARLES"
+    id: 31901
+    volumes: 6
+    status: gutenberg
+  - title: "Ambrosio, or the Monk"
+    author: "LEWIS, M.G."
+    id: 601
+    volumes: 6
+    status: gutenberg
+  - title: "Joshua Davidson"
+    author: "LINTON, MRS. LYNN"
+    url: https://archive.org/details/india.history.resource.85398
+    volumes: 6
+    status: external
+    source_title: "True History of Joshua Davidson, 3rd ed."
+    source_author: "Linton, Eliza Lynn"
+  - title: "Handy Andy"
+    author: "LOVER, SAMUEL"
+    id: 21817
+    volumes: 6
+    status: gutenberg
+  - title: "Eugene Aram"
+    author: "LYTTON, EDWARD BULWER"
+    id: 7614
+    volumes: 6
+    status: gutenberg
+  - title: "Last Days of Pompeii"
+    author: "LYTTON, EDWARD BULWER"
+    id: 1565
+    volumes: 6
+    status: gutenberg
+  - title: "The Last of the Barons"
+    author: "LYTTON, EDWARD BULWER"
+    id: 7727
+    volumes: 6
+    status: gutenberg
+  - title: "Man of Feeling"
+    author: "MACKENZIE, HENRY"
+    id: 5083
+    volumes: 6
+    status: gutenberg
+  - title: "A Journey Round my Room"
+    author: "MAISTRE, COUNT XAVIER DE"
+    id: 62519
+    volumes: 6
+    status: gutenberg
+  - title: "Morte d'Arthur"
+    author: "MALORY, SIR THOMAS"
+    id: 1251
+    volumes: 6
+    status: gutenberg
+  - title: "Household of Sir Thomas More"
+    author: "MANNING, ANNE"
+    id: 45187
+    volumes: 6
+    status: gutenberg
+  - title: "The Betrothed"
+    author: "MANZONI, ALESSANDRO"
+    id: 35155
+    volumes: 6
+    status: gutenberg
+  - title: "Mr. Midshipman Easy"
+    author: "MARRYAT, CAPT"
+    id: 6629
+    volumes: 6
+    status: gutenberg
+  - title: "Peter Simple"
+    author: "MARRYAT, CAPT"
+    id: 21577
+    volumes: 6
+    status: gutenberg
+  - title: "Melmoth the Wanderer"
+    author: "MATURIN, CHARLES"
+    id: 53685
+    volumes: 6
+    status: gutenberg
+  - title: "Lazarillo de Tormes"
+    author: "MENDOZA, DIEGO DE"
+    id: 53489
+    volumes: 6
+    status: gutenberg
+  - title: "Death of the Gods"
+    author: "MEREZHKOVSKY, DMITRI"
+    id: 46492
+    volumes: 6
+    status: gutenberg
+  - title: "Carmen"
+    author: "MÉRIMÉE, PROSPER"
+    id: 2465
+    volumes: 6
+    status: gutenberg
+  - title: "Our Village"
+    author: "MITFORD, MARY RUSSELL"
+    id: 2496
+    volumes: 6
+    status: gutenberg
+  - title: "Mansie Wauch"
+    author: "MOIR, DAVID"
+    id: 23739
+    volumes: 6
+    status: gutenberg
+  - title: "Hajji Baba"
+    author: "MORIER, JAMES"
+    id: 21331
+    volumes: 6
+    status: gutenberg
+  - title: "Way of the World"
+    author: "MURRAY, DAVID CHRISTIE"
+    url: https://archive.org/details/wayworld00chrigoog
+    volumes: 6
+    status: external
+    source_title: "The way of the world"
+    source_author: "Murray, David Christie, 1847-1907"
+  - title: "The Pit"
+    author: "NORRIS, FRANK"
+    id: 4382
+    volumes: 6
+    status: gutenberg
+  - title: "The Ironmaster"
+    author: "OHNET, GEORGES"
+    url: https://archive.org/details/ironmasterorlove00ohneuoft
+    volumes: 6
+    status: external
+    source_title: "The ironmaster; or, Love and pride. Translated from the 146th French edition"
+    source_author: "Ohnet, Georges, 1848-1918"
+  - title: "Under Two Flags"
+    author: "OUIDA"
+    id: 3465
+    volumes: 6
+    status: gutenberg
+  - title: "Lost Sir Massingberd"
+    author: "PAYN, JAMES"
+    id: 37170
+    volumes: 6
+    status: gutenberg
+  - title: "Headlong Hall"
+    author: "PEACOCK, THOMAS LOVE"
+    id: 12803
+    volumes: 7
+    status: gutenberg
+  - title: "Nightmare Abbey"
+    author: "PEACOCK, THOMAS LOVE"
+    id: 9909
+    volumes: 7
+    status: gutenberg
+  - title: "Scottish Chiefs"
+    author: "PORTER, JANE"
+    id: 6086
+    volumes: 7
+    status: gutenberg
+  - title: "The Captain's Daughter"
+    author: "PUSHKIN"
+    id: 13511
+    volumes: 7
+    status: gutenberg
+  - title: "Gargantua and Pantagruel"
+    author: "RABELAIS"
+    id: 1200
+    volumes: 7
+    status: gutenberg
+  - title: "Hard Cash"
+    author: "READE, CHARLES"
+    id: 3067
+    volumes: 7
+    status: gutenberg
+  - title: "Never Too Late to Mend"
+    author: "READE, CHARLES"
+    id: 4606
+    volumes: 7
+    status: gutenberg
+  - title: "The Cloister and the Hearth"
+    author: "READE, CHARLES"
+    id: 1366
+    volumes: 7
+    status: gutenberg
+  - title: "Pamela"
+    author: "RICHARDSON, SAMUEL"
+    id: 6124
+    volumes: 7
+    status: gutenberg
+  - title: "Clarissa Harlowe"
+    author: "RICHARDSON, SAMUEL"
+    id: 9296
+    volumes: 7
+    status: gutenberg
+  - title: "Sir Charles Grandison"
+    author: "RICHARDSON, SAMUEL"
+    id: 13884
+    volumes: 7
+    status: gutenberg
+  - title: "Hesperus"
+    author: "RICHTER, JEAN PAUL"
+    id: 36071
+    volumes: 7
+    status: gutenberg
+  - title: "Titan"
+    author: "RICHTER, JEAN PAUL"
+    id: 35664
+    volumes: 7
+    status: gutenberg
+  - title: "Papers of the Forest Schoolmaster"
+    author: "ROSEGGER, PETER"
+    id: 47168
+    volumes: 7
+    status: gutenberg
+  - title: "Paul and Virginia"
+    author: "SAINT PIERRE, BERNARDIN DE"
+    id: 2127
+    volumes: 7
+    status: gutenberg
+  - title: "Consuelo"
+    author: "SAND, GEORGE"
+    id: 62338
+    volumes: 7
+    status: gutenberg
+  - title: "Mauprat"
+    author: "SAND, GEORGE"
+    id: 2194
+    volumes: 7
+    status: gutenberg
+  - title: "Tom Cringle's Log"
+    author: "SCOTT, MICHAEL"
+    id: 7281
+    volumes: 7
+    status: gutenberg
+  - title: "Antiquary"
+    author: "SCOTT, SIR WALTER"
+    id: 7005
+    volumes: 7
+    status: gutenberg
+  - title: "Guy Mannering"
+    author: "SCOTT, SIR WALTER"
+    id: 2590
+    volumes: 7
+    status: gutenberg
+  - title: "Heart of Midlothian"
+    author: "SCOTT, SIR WALTER"
+    id: 6944
+    volumes: 7
+    status: gutenberg
+  - title: "Ivanhoe"
+    author: "SCOTT, SIR WALTER"
+    id: 82
+    volumes: 7
+    status: gutenberg
+  - title: "Kenilworth"
+    author: "SCOTT, SIR WALTER"
+    id: 1606
+    volumes: 7
+    status: gutenberg
+  - title: "Old Mortality"
+    author: "SCOTT, SIR WALTER"
+    id: 6941
+    volumes: 7
+    status: gutenberg
+  - title: "Peveril of the Peak"
+    author: "SCOTT, SIR WALTER"
+    id: 5959
+    volumes: 7
+    status: gutenberg
+  - title: "Quentin Durward"
+    author: "SCOTT, SIR WALTER (_Continued_)"
+    id: 7853
+    volumes: 8
+    status: gutenberg
+  - title: "Rob Roy"
+    author: "SCOTT, SIR WALTER (_Continued_)"
+    id: 7025
+    volumes: 8
+    status: gutenberg
+  - title: "Talisman"
+    author: "SCOTT, SIR WALTER (_Continued_)"
+    id: 1377
+    volumes: 8
+    status: gutenberg
+  - title: "Arcadia"
+    author: "SIDNEY, SIR PHILIP"
+    id: 70854
+    volumes: 8
+    status: gutenberg
+  - title: "Peregrine Pickle"
+    author: "SMOLLETT, TOBIAS"
+    id: 4084
+    volumes: 8
+    status: gutenberg
+  - title: "Corinne"
+    author: "STAËL, MME. DE"
+    id: 52077
+    volumes: 8
+    status: gutenberg
+  - title: "Chartreuse of Parma"
+    author: "STENDHAL (HENRI BEYLE)"
+    id: 57638
+    volumes: 8
+    status: gutenberg
+  - title: "Tristram Shandy"
+    author: "STERNE, LAURENCE"
+    id: 1079
+    volumes: 8
+    status: gutenberg
+  - title: "Uncle Tom's Cabin"
+    author: "STOWE, HARRIET BEECHER"
+    id: 203
+    volumes: 8
+    status: gutenberg
+  - title: "Mysteries of Paris"
+    author: "SUE, EUGÈNE"
+    id: 33800
+    volumes: 8
+    status: gutenberg
+  - title: "Newcomes"
+    author: "THACKERAY, WILLIAM MAKEPEACE"
+    id: 7467
+    volumes: 8
+    status: gutenberg
+  - title: "Virginians"
+    author: "THACKERAY, WILLIAM MAKEPEACE"
+    id: 8123
+    volumes: 8
+    status: gutenberg
+  - title: "Vanity Fair"
+    author: "THACKERAY, WILLIAM MAKEPEACE"
+    id: 599
+    volumes: 8
+    status: gutenberg
+  - title: "The Warden"
+    author: "TROLLOPE, ANTHONY"
+    id: 619
+    volumes: 8
+    status: gutenberg
+  - title: "Barchester Towers"
+    author: "TROLLOPE, ANTHONY"
+    id: 2432
+    volumes: 8
+    status: gutenberg
+  - title: "Fathers and Sons"
+    author: "TURGENEV, IVAN"
+    id: 47935
+    volumes: 8
+    status: gutenberg
+  - title: "A Nest of Nobles"
+    author: "TURGENEV, IVAN"
+    id: 12194
+    volumes: 8
+    status: gutenberg
+  - title: "Smoke"
+    author: "TURGENEV, IVAN"
+    id: 40813
+    volumes: 8
+    status: gutenberg
+  - title: "Twenty Thousand Leagues Under the Sea"
+    author: "VERNE, JULES"
+    id: 164
+    volumes: 8
+    status: gutenberg
+  - title: "Castle of Otranto"
+    author: "WALPOLE, HORACE"
+    id: 696
+    volumes: 8
+    status: gutenberg
+  - title: "Drink"
+    author: "ZOLA, ÉMILE"
+    id: 8558
+    volumes: 8
+    status: gutenberg
+  - title: "Love-Letters"
+    author: "ABÉLARD AND HÉLOÏSE"
+    id: 40227
+    volumes: 9
+    status: gutenberg
+  - title: "Fragments of an Intimate Diary"
+    author: "AMIEL, H.F."
+    id: 8545
+    volumes: 9
+    status: gutenberg
+  - title: "Life of Sir Isaac Newton"
+    author: "BREWSTER, SIR DAVID"
+    id: 53311
+    volumes: 9
+    status: gutenberg
+  - title: "Grace Abounding"
+    author: "BUNYAN, JOHN"
+    id: 654
+    volumes: 9
+    status: gutenberg
+  - title: "Autobiography"
+    author: "CARLYLE, ALEXANDER"
+    url: https://archive.org/details/autobiography00carlgoog
+    volumes: 9
+    status: external
+    source_title: "Autobiography"
+    source_author: "John Stuart Mill , Thomas Carlyle"
+  - title: "Letters and Speeches of Oliver Cromwell"
+    author: "CARLYLE, THOMAS"
+    url: https://archive.org/details/bwb_S0-BPV-498
+    volumes: 9
+    status: external
+    source_title: "oliver cromwell`s letters and speeches"
+    source_author: "thomas carlyle"
+  - title: "Life of Schiller"
+    author: "CARLYLE, THOMAS"
+    id: 23209
+    volumes: 9
+    status: gutenberg
+  - title: "Autobiography"
+    author: "CELLINI, BENVENUTO"
+    id: 4028
+    volumes: 9
+    status: gutenberg
+  - title: "Memoirs from Beyond the Grave"
+    author: "CHATEAUBRIAND, FRANÇOIS RENÉ DE"
+    url: https://archive.org/details/memoirs-from-beyond-the-grave
+    volumes: 9
+    status: external
+    source_title: "Memoirs from Beyond the Grave"
+    source_author: "François-René de Chateaubriand"
+  - title: "Letters to His Son"
+    author: "CHESTERFIELD, EARL OF"
+    id: 3361
+    volumes: 9
+    status: gutenberg
+  - title: "Biographia Literaria"
+    author: "COLERIDGE, SAMUEL TAYLOR"
+    id: 6081
+    volumes: 9
+    status: gutenberg
+  - title: "Letters"
+    author: "COWPER, WILLIAM"
+    id: 47790
+    volumes: 9
+    status: gutenberg
+  - title: "Memoirs"
+    author: "DUMAS, ALEXANDRE"
+    id: 49678
+    volumes: 9
+    status: gutenberg
+  - title: "Diary"
+    author: "EVELYN, JOHN"
+    id: 41218
+    volumes: 9
+    status: gutenberg
+  - title: "Life of Goldsmith"
+    author: "FORSTER, JOHN"
+    url: https://archive.org/details/lifetimesofolive00fors
+    volumes: 9
+    status: external
+    source_title: "The life and times of Oliver Goldsmith"
+    source_author: "Forster, John, 1812-1876"
+  - title: "Journal"
+    author: "FOX, GEORGE"
+    id: 75559
+    volumes: 9
+    status: gutenberg
+  - title: "The Life of Charlotte Brontë"
+    author: "GASKELL, MRS."
+    id: 1827
+    volumes: 9
+    status: gutenberg
+  - title: "Memoirs"
+    author: "GIBBON, EDWARD"
+    id: 6031
+    volumes: 9
+    status: gutenberg
+  - title: "Letters to Zelter"
+    author: "GOETHE, J.W. VON"
+    url: https://archive.org/details/cu31924026192819
+    volumes: 9
+    status: external
+    source_title: "Letters to Zelter"
+    source_author: "Goethe, J. W"
+  - title: "Poetry and Truth"
+    author: "GOETHE, J.W. VON"
+    id: 52654
+    volumes: 9
+    status: gutenberg
+  - title: "Conversations with Eckermann"
+    author: "GOETHE, J.W. VON"
+    url: https://archive.org/details/bwb_P9-CDP-235
+    volumes: 9
+    status: external
+    source_title: "Conversations With Eckermann"
+    source_author: "Johann Wolfgang Von Goethe"
+  - title: "Letters"
+    author: "GRAY, THOMAS"
+    id: 55986
+    volumes: 9
+    status: gutenberg
+  - title: "Memoirs of the Count De Grammont"
+    author: "HAMILTON, ANTONY"
+    id: 5416
+    volumes: 9
+    status: gutenberg
+  - title: "Our Old Home"
+    author: "HAWTHORNE, NATHANIEL"
+    id: 8090
+    volumes: 9
+    status: gutenberg
+  - title: "Deeds and Words"
+    author: "HUGO, VICTOR"
+    volumes: 10
+    status: not_found
+  - title: "Courtships of Elizabeth"
+    author: "HUME, MARTIN"
+    id: 53559
+    volumes: 10
+    status: gutenberg
+  - title: "Love Affairs of Mary Queen of Scots"
+    author: "HUME, MARTIN"
+    url: https://archive.org/details/in.ernet.dli.2015.524649
+    volumes: 10
+    status: external
+    source_title: "The Love Affairs Of Mary Queen Of Scots"
+    source_author: "Martin Hume"
+  - title: "Life of Christopher Columbus"
+    author: "IRVING, WASHINGTON"
+    id: 8519
+    volumes: 10
+    status: gutenberg
+  - title: "Life of George Washington"
+    author: "IRVING, WASHINGTON"
+    id: 7002
+    volumes: 10
+    status: gutenberg
+  - title: "Autobiography"
+    author: "JOSEPHUS, FLAVIUS"
+    id: 2846
+    volumes: 10
+    status: gutenberg
+  - title: "Life of Sir Walter Scott"
+    author: "LOCKHART, JOHN GIBSON"
+    id: 24497
+    volumes: 10
+    status: gutenberg
+  - title: "Life of Robert Burns"
+    author: "LOCKHART, JOHN GIBSON"
+    url: https://archive.org/details/bwb_S0-BKB-386
+    volumes: 10
+    status: external
+    source_title: "Life of Robert Burns"
+    source_author: "J.G. Lockhart"
+  - title: "Table Talk"
+    author: "LUTHER, MARTIN"
+    id: 9841
+    volumes: 10
+    status: gutenberg
+  - title: "Memoirs"
+    author: "MIRABEAU, COMTE DE"
+    url: https://archive.org/details/secretmemoirsco02miragoog
+    volumes: 10
+    status: external
+    source_title: "Secret Memoirs of the Court of Berlin"
+    source_author: "Gabriel-Honoré de Riquetti Mirabeau"
+  - title: "Life of Byron"
+    author: "MOORE, THOMAS"
+    id: 16548
+    volumes: 10
+    status: gutenberg
+  - title: "Life of St. Bernard"
+    author: "MORISON, J.A.C."
+    url: https://archive.org/details/lifetimesofsain00mori
+    volumes: 10
+    status: external
+    source_title: "The life and times of Saint Bernard, Abbot of Clairvaux, A.D. 1091-1153"
+    source_author: "Morison, James Cotter, 1832-1888"
+  - title: "Life of Cobden"
+    author: "MORLEY, JOHN"
+    url: https://archive.org/details/lifeofrichardcob02morluoft
+    volumes: 10
+    status: external
+    source_title: "The life of Richard Cobden"
+    source_author: "Morley, John, 1838-1923"
+  - title: "Letters"
+    author: "PLINY THE YOUNGER"
+    id: 2811
+    volumes: 10
+    status: gutenberg
+  - title: "Political Testament"
+    author: "RICHELIEU, CARDINAL"
+    url: https://archive.org/details/political-testament-of-cardinal-richelieu
+    volumes: 10
+    status: external
+  - title: "Memoirs"
+    author: "ROCHEFOUCAULD, FRANÇOIS DUC de LA"
+    url: https://archive.org/details/bim_early-english-books-1641-1700_the-memoirs-of-the-duke-_la-rochefoucauld-franco_1683
+    volumes: 10
+    status: external
+    source_title: "The memoirs of the duke, ... 1683"
+    source_author: "La Rochefoucauld, Francois, duc de."
+  - title: "Letters"
+    author: "SÉVIGNÉ, Mme. de"
+    id: 78579
+    volumes: 10
+    status: gutenberg
+  - title: "Life of Nelson"
+    author: "SOUTHEY, ROBERT"
+    id: 947
+    volumes: 10
+    status: gutenberg
+  - title: "Memoirs"
+    author: "STAAL, Mme. de"
+    url: https://archive.org/details/bim_eighteenth-century_memoirs-of-madame-de-sta_staal-marguerite-jeanne_1759
+    volumes: 10
+    status: external
+    source_title: "Memoirs of Madame de Stahl. In two parts. Containing, a particular account of the plot, for which ... great numbers of the French nobility, and Madame de Stahl, were committed prisoners ... Her conduct under confinement; ... Written by herself, in her last illness. Translated from the French. To which are added, ... notes, by the translator. 1759"
+    source_author: "Staal, Marguerite-Jeanne, baronne"
+  - title: "Life of Pitt"
+    author: "STANHOPE, EARL"
+    url: https://archive.org/details/india.history.resource.74561
+    volumes: 10
+    status: external
+    source_title: "Life of the Right Honourable William Pitt, Vol. III"
+    source_author: "Stanhope, Earl"
+  - title: "Life of Thomas Arnold, D.D."
+    author: "STANLEY, A.P."
+    url: https://archive.org/details/lifecorresponden00staniala
+    volumes: 10
+    status: external
+    source_title: "The life and correspondence of Thomas Arnold, D. D. : two volumes in one"
+    source_author: "Stanley, Arthur Penrhyn, 1815-1881"
+  - title: "Life of Queen Elizabeth"
+    author: "STRICKLAND, AGNES"
+    url: https://archive.org/details/livesofqueensofe06striiala
+    volumes: 10
+    status: external
+  - title: "Journal to Stella"
+    author: "SWIFT, JONATHAN"
+    id: 4208
+    volumes: 10
+    status: gutenberg
+  - title: "Childhood, Boyhood, Youth"
+    author: "TOLSTOY, COUNT LYOF N."
+    id: 2637
+    volumes: 10
+    status: gutenberg
+  - title: "My Confession"
+    author: "TOLSTOY, COUNT LYOF N."
+    url: https://archive.org/details/myconfessiondogm00tols
+    volumes: 10
+    status: external
+    source_title: "My confession ; Dogmatic theology ; My religion ; On life"
+    source_author: "Tolstoy, Leo, graf, 1828-1910"
+  - title: "Life of Girolamo Savanarola"
+    author: "VILLARI, PASQUALE"
+    url: https://archive.org/details/lifeandtimesofgirolapopu
+    volumes: 10
+    status: external
+  - title: "Journal"
+    author: "WESLEY, JOHN"
+    url: https://archive.org/details/a613690405wesluoft
+    volumes: 10
+    status: external
+  - title: "Journal"
+    author: "WOOLMAN, JOHN"
+    id: 37311
+    volumes: 10
+    status: gutenberg
+  - title: "Dawn of Civilization"
+    author: "MASPERO, GASTON"
+    id: 19400
+    volumes: 11
+    status: gutenberg
+  - title: "Struggle of the Nations"
+    author: "MASPERO, GASTON"
+    id: 17322
+    volumes: 11
+    status: gutenberg
+  - title: "Passing of the Empires"
+    author: "MASPERO, GASTON"
+    id: 17323
+    volumes: 11
+    status: gutenberg
+  - title: "Antiquities of the Jews"
+    author: "JOSEPHUS, FLAVIUS"
+    id: 2848
+    volumes: 11
+    status: gutenberg
+  - title: "Wars of the Jews"
+    author: "JOSEPHUS, FLAVIUS"
+    id: 2850
+    volumes: 11
+    status: gutenberg
+  - title: "History of the Jews"
+    author: "MILMAN, HENRY"
+    url: https://archive.org/details/10570651bsb
+    volumes: 11
+    status: external
+    source_title: "The history of the Jews: from the earliest period down to modern times ; three volumes. 3"
+    source_author: "Milman, Henry Hart"
+  - title: "History of Greece"
+    author: "GROTE, GEORGE"
+    id: 56342
+    volumes: 11
+    status: gutenberg
+  - title: "Troy and Its Remains"
+    author: "SCHLIEMANN, HEINRICH"
+    id: 45190
+    volumes: 11
+    status: gutenberg
+  - title: "Annals"
+    author: "TACITUS, PUBLIUS CORNELIUS"
+    id: 7959
+    volumes: 11
+    status: gutenberg
+  - title: "Conspiracy of Catiline"
+    author: "SALLUST, CATOS CRISPUS"
+    id: 7990
+    volumes: 11
+    status: gutenberg
+  - title: "History of Rome"
+    author: "MOMMSEN, THEODOR"
+    id: 10706
+    volumes: 11
+    status: gutenberg
+  - title: "History of Civilization in Europe"
+    author: "GUIZOT, F.P.G."
+    id: 61572
+    volumes: 11
+    status: gutenberg
+  - title: "View of the State of Europe During the Middle Ages"
+    author: "HALLAM, HENRY"
+    id: 33540
+    volumes: 11
+    status: gutenberg
+  - title: "Egypt in the Middle Ages"
+    author: "LANE-POOLE, STANLEY"
+    url: https://archive.org/details/historyofegyptin00lane
+    volumes: 11
+    status: external
+    source_title: "A history of Egypt in the Middle Ages"
+    source_author: "Lane-Poole, Stanley, 1854-1931"
+  - title: "Chronicles of England, Scotland and Ireland"
+    author: "HOLINSHED, RAPHAEL"
+    id: 44700
+    volumes: 11
+    status: gutenberg
+  - title: "Norman Conquest of England"
+    author: "FREEMAN, E.A."
+    id: 68963
+    volumes: 11
+    status: gutenberg
+  - title: "History of England"
+    author: "FROUDE, JAMES ANTHONY"
+    id: 29687
+    volumes: 11
+    status: gutenberg
+  - title: "History of the United States"
+    author: "ELIOT, SAMUEL"
+    url: https://archive.org/details/historyofuniteds00elio_0
+    volumes: 12
+    status: external
+  - title: "History of the Conquest of Mexico"
+    author: "PRESCOTT, W.H."
+    id: 59755
+    volumes: 12
+    status: gutenberg
+  - title: "History of the Conquest of Peru"
+    author: "PRESCOTT, W.H."
+    id: 1209
+    volumes: 12
+    status: gutenberg
+  - title: "History of the Rebellion"
+    author: "EDWARD HYDE, E. OF CLARENDON"
+    url: https://archive.org/details/10279066bsb
+    volumes: 12
+    status: external
+    source_title: "The history of the Rebellion and Civil Wars in England: to which is added an historical view of the affairs of Ireland. 4"
+    source_author: "Clarendon, Edward Hyde of"
+  - title: "History of England"
+    author: "MACAULAY, LORD"
+    id: 1468
+    volumes: 12
+    status: gutenberg
+  - title: "History of Civilization in England"
+    author: "BUCKLE, HENRY"
+    id: 44495
+    volumes: 12
+    status: gutenberg
+  - title: "English Constitution"
+    author: "BAGEHOT, WALTER"
+    id: 4351
+    volumes: 12
+    status: gutenberg
+  - title: "Age of Louis XIV"
+    author: "VOLTAIRE"
+    url: https://archive.org/details/bim_eighteenth-century_siecle-de-louis-xiv-en_voltaire_1753_2
+    volumes: 12
+    status: external
+  - title: "Old Régime"
+    author: "TOCQUEVILLE, DE"
+    url: https://archive.org/details/oldregimeandrev02tocqgoog
+    volumes: 12
+    status: external
+    source_title: "The Old Regime and the Revolution"
+    source_author: "Tocqueville, Alexis de, 1805-1859; Furet, François, 1927-; Mélonio, Françoise"
+  - title: "History of the French Revolution"
+    author: "MIGNET, FRANCOIS"
+    id: 9602
+    volumes: 12
+    status: gutenberg
+  - title: "History of the French Revolution"
+    author: "CARLYLE, THOMAS"
+    id: 1301
+    volumes: 12
+    status: gutenberg
+  - title: "History of the Girondists"
+    author: "LAMARTINE, A.M.L. DE"
+    id: 18094
+    volumes: 12
+    status: gutenberg
+  - title: "Modern Régime"
+    author: "TAINE, H.A."
+    id: 2581
+    volumes: 12
+    status: gutenberg
+  - title: "Frederick the Great"
+    author: "CARLYLE, THOMAS"
+    url: https://archive.org/details/in.ernet.dli.2015.88255
+    volumes: 12
+    status: external
+    source_title: "History Of Friedrich Ii Of Prussia Called Frederick The Great Vol Viii"
+    source_author: "Thomas Carlyle"
+  - title: "History of Greece"
+    author: "FINLAY, GEORGE"
+    url: https://archive.org/details/historyofgreecef01finl
+    volumes: 12
+    status: external
+    source_title: "A history of Greece, from its conquest by the Romans to the present time, B.C. 146 to A.D. 1864"
+    source_author: "Finlay, George, 1799-1875; Tozer, Henry Fanshawe, 1829-1916"
+  - title: "Rise of the Dutch Republic"
+    author: "MOTLEY, J.L."
+    id: 4836
+    volumes: 12
+    status: gutenberg
+  - title: "History of the United Netherlands"
+    author: "MOTLEY, J.L."
+    id: 28850
+    volumes: 12
+    status: gutenberg
+  - title: "History of India"
+    author: "ELPHINSTONE, MOUNTSTUART"
+    url: https://archive.org/details/historyindia01elph
+    volumes: 12
+    status: external
+    source_title: "The history of India"
+    source_author: "Elphinstone, Mounstuart, Hon., 1779-1859"
+  - title: "Russia under Peter the Great"
+    author: "VOLTAIRE"
+    id: 42540
+    volumes: 12
+    status: gutenberg
+  - title: "Reign of Ferdinand and Isabella"
+    author: "PRESCOTT, W.H."
+    id: 6918
+    volumes: 12
+    status: gutenberg
+  - title: "History of Charles XII"
+    author: "VOLTAIRE"
+    id: 73122
+    volumes: 12
+    status: gutenberg
+  - title: "History of Latin Christianity"
+    author: "MILMAN, HENRY"
+    url: https://archive.org/details/latinchristianity08milmrich
+    volumes: 12
+    status: external
+    source_title: "History of Latin Christianity : including that of the popes to the pontificate of Nicholas V"
+    source_author: "Milman, Henry Hart, 1791-1868; Making of America Project"
+  - title: "History of the Popes"
+    author: "VON RANKE, LEOPOLD"
+    url: https://archive.org/details/bwb_P9-BTZ-056_2
+    volumes: 12
+    status: external
+    source_title: "History of the Popes"
+    source_author: "Leopols Von Ranke"
+  - title: "APOCRYPHA"
+    author: ""
+    id: 124
+    volumes: 13
+    status: gutenberg
+  - title: "Saints' Everlasting Rest"
+    author: "BAXTER, RICHARD"
+    id: 58135
+    volumes: 13
+    status: gutenberg
+  - title: "BOOK OF THE DEAD"
+    author: ""
+    id: 7145
+    volumes: 13
+    status: gutenberg
+  - title: "BRAHMANISM, BOOKS OF"
+    author: ""
+    url: https://archive.org/details/HorneCFTheSacredBooksAndEarlyLiteratureOfTheEastVol09IndiaBrahmanism1917
+    volumes: 13
+    status: external
+    source_title: "Horne C F The Sacred Books And Early Literature Of The East Vol 09 India & Brahmanism 1917"
+  - title: "Religio Medici"
+    author: "BROWNE, SIR THOMAS"
+    id: 586
+    volumes: 13
+    status: gutenberg
+  - title: "Institution of the Christian Religion"
+    author: "CALVIN, JOHN"
+    id: 45001
+    volumes: 13
+    status: gutenberg
+  - title: "Aids to Reflection"
+    author: "COLERIDGE, S.T."
+    id: 44795
+    volumes: 13
+    status: gutenberg
+  - title: "CONFUCIANISM"
+    author: ""
+    id: 4094
+    volumes: 13
+    status: gutenberg
+  - title: "Existence of God"
+    author: "FÉNELON"
+    id: 11044
+    volumes: 13
+    status: gutenberg
+  - title: "Authority of Scripture"
+    author: "GALILEO GALILEI"
+    volumes: 13
+    status: not_found
+  - title: "Philosophy of Religion"
+    author: "HEGEL, G.W.F."
+    url: https://archive.org/details/cu31924095630954
+    volumes: 13
+    status: external
+  - title: "HINDUISM, BOOKS OF"
+    author: ""
+    url: https://archive.org/details/greatindianrelig0000bett
+    volumes: 13
+    status: external
+    source_title: "... The great Indian religions, being a popular account of Brahmanism, Hinduism, Buddhism, and Zoroastrianism. With accounts of the Vedas and other Indian sacred books, the Zendabesta, Sikhism, Jainism, Mithraism, etc."
+    source_author: "Bettany, G. T. (George Thomas), 1850-1891"
+  - title: "Imitation of Christ"
+    author: "KEMPIS, THOMAS À"
+    id: 1653
+    volumes: 13
+    status: gutenberg
+  - title: "KORAN"
+    author: ""
+    id: 2800
+    volumes: 13
+    status: gutenberg
+  - title: "Apologia pro Vitâ Sua"
+    author: "NEWMAN, CARDINAL"
+    id: 19690
+    volumes: 13
+    status: gutenberg
+  - title: "Age of Reason"
+    author: "PAINE, THOMAS"
+    id: 3743
+    volumes: 13
+    status: gutenberg
+  - title: "Letters to a Provincial"
+    author: "PASCAL, BLAISE"
+    id: 73959
+    volumes: 13
+    status: gutenberg
+  - title: "Some Fruits of Solitude"
+    author: "PENN, WILLIAM"
+    url: https://archive.org/details/bim_early-english-books-1641-1700_some-fruits-of-solitude_penn-william_1693
+    volumes: 13
+    status: external
+    source_title: "Some fruits of solitude: in reflections and maxims relating to the conduct of human life. 1693"
+    source_author: "Penn, William"
+  - title: "Life of Jesus"
+    author: "RENAN, ERNEST"
+    id: 16581
+    volumes: 13
+    status: gutenberg
+  - title: "Heaven and Hell"
+    author: "SWEDENBORG, EMANUEL"
+    id: 17368
+    volumes: 13
+    status: gutenberg
+  - title: "TALMUD"
+    author: ""
+    id: 14368
+    volumes: 13
+    status: gutenberg
+  - title: "ZOROASTRIANISM"
+    author: ""
+    url: https://archive.org/details/passages-in-greek-and-latin-literature-relating-to-zoroaster
+    volumes: 13
+    status: external
+    source_title: "Passages in Greek and Latin Literature Relating to Zoroaster & Zoroastrianism"
+    source_author: "William Sherwood Fox, R. E. K. Pemberton"
+  - title: "Principles of Human Knowledge"
+    author: "BERKELEY, GEORGE"
+    id: 4723
+    volumes: 13
+    status: gutenberg
+  - title: "Nature"
+    author: "EMERSON, RALPH WALDO"
+    id: 29433
+    volumes: 13
+    status: gutenberg
+  - title: "The Philosophy of History"
+    author: "HEGEL, G.W.F."
+    url: https://archive.org/details/philosophyofhist0000geor_a3w1
+    volumes: 14
+    status: external
+  - title: "Essays, Moral and Political"
+    author: "HUME, DAVID"
+    id: 36120
+    volumes: 14
+    status: gutenberg
+  - title: "A History of Philosophy"
+    author: "LEWES, GEORGE HENRY"
+    url: https://archive.org/details/india.history.resource.52845
+    volumes: 14
+    status: external
+  - title: "Essays"
+    author: "MONTAIGNE"
+    id: 3600
+    volumes: 14
+    status: gutenberg
+  - title: "The Apology, or Defence of Socrates"
+    author: "PLATO"
+    id: 1656
+    volumes: 14
+    status: gutenberg
+  - title: "Education"
+    author: "SPENCER, HERBERT"
+    id: 16510
+    volumes: 14
+    status: gutenberg
+  - title: "Principles of Biology"
+    author: "SPENCER, HERBERT"
+    id: 54612
+    volumes: 14
+    status: gutenberg
+  - title: "Principles of Sociology"
+    author: "SPENCER, HERBERT"
+    url: https://archive.org/details/cu31924024758983
+    volumes: 14
+    status: external
+    source_title: "The principles of sociology"
+    source_author: "Spencer, Herbert, 1820-1903"
+  - title: "Looking Backward"
+    author: "BELLAMY, EDWARD"
+    id: 25439
+    volumes: 14
+    status: gutenberg
+  - title: "Principles of Morals and Legislation"
+    author: "BENTHAM, JEREMY"
+    url: https://archive.org/details/in.ernet.dli.2015.201924
+    volumes: 14
+    status: external
+  - title: "The Future of War"
+    author: "BLOCH, JEAN"
+    url: https://archive.org/details/futureofwarinits00bloc_2
+    volumes: 14
+    status: external
+    source_title: "The future of war : in its technical, economic, and political relations"
+    source_author: "Bloch, Jan, 1836-1902"
+  - title: "Reflections on the Revolution in France"
+    author: "BURKE, EDMUND"
+    url: https://archive.org/details/india.history.resource.74006
+    volumes: 14
+    status: external
+    source_title: "The Works of the Right Honourable Edmund Burke; Political Miscellanies; Reflections on the Revolution in France; Letter to a Member of the National Assembly, Vol. II"
+    source_author: "Burke, Edmund"
+  - title: "A Course of Positive Philosophy"
+    author: "COMTE, AUGUSTE"
+    url: https://archive.org/details/positivephilosop01comtuoft
+    volumes: 14
+    status: external
+  - title: "Progress and Poverty"
+    author: "GEORGE, HENRY"
+    id: 55308
+    volumes: 14
+    status: gutenberg
+  - title: "On the Principle of Population"
+    author: "MALTHUS, T.R."
+    id: 4239
+    volumes: 14
+    status: gutenberg
+  - title: "Capital: A Critical Analysis"
+    author: "MARX, KARL"
+    url: https://archive.org/details/bwb_Y0-BMB-521
+    volumes: 14
+    status: external
+  - title: "The Spirit of Laws"
+    author: "MONTESQUIEU"
+    url: https://archive.org/details/spiritoflaws0002baro_t5p6
+    volumes: 14
+    status: external
+    source_title: "the spirit of laws"
+    source_author: "baron de montesquieu"
+  - title: "Utopia Nowhere Land"
+    author: "MORE, SIR THOMAS"
+    id: 2130
+    volumes: 14
+    status: gutenberg
+  - title: "The Rights of Man"
+    author: "PAINE, THOMAS"
+    id: 3742
+    volumes: 14
+    status: gutenberg
+  - title: "Hypnotism: Its History, Practice and Theory"
+    author: "BRAMWELL, JOHN MILNE"
+    url: https://archive.org/details/b28082928
+    volumes: 15
+    status: external
+    source_title: "Hypnotism : its history, practice and theory"
+    source_author: "Bramwell, J. Milne (John Milne), 1852-"
+  - title: "Natural History"
+    author: "BUFFON, COMTE DE"
+    id: 44792
+    volumes: 15
+    status: gutenberg
+  - title: "Vestiges of Creation"
+    author: "CHAMBERS, ROBERT"
+    id: 7116
+    volumes: 15
+    status: gutenberg
+  - title: "The Surface of the Globe"
+    author: "CUVIER, GEORGES"
+    url: https://archive.org/details/60741090R.nlm.nih.gov
+    volumes: 15
+    status: external
+    source_title: "A discourse on the revolutions of the surface of the globe, and the changes thereby produced in the animal kingdom"
+    source_author: "Cuvier, Georges, baron, 1769-1832"
+  - title: "Elements of Chemical Philosophy"
+    author: "DAVY, SIR HUMPHRY"
+    url: https://archive.org/details/ElementschemicaVol1Davy
+    volumes: 15
+    status: external
+    source_title: "Elements of chemical philosophy"
+    source_author: "Davy, Humphry, Sir, 1778-1829"
+  - title: "The Chemical History of a Candle"
+    author: "FARADAY, MICHAEL"
+    id: 14474
+    volumes: 15
+    status: gutenberg
+  - title: "The Senses of Insects"
+    author: "FOREL, AUGUSTE"
+    url: https://archive.org/details/bub_gb_JNXPAAAAMAAJ
+    volumes: 15
+    status: external
+  - title: "Dialogues on the System of the World"
+    author: "GALILEO"
+    url: https://archive.org/details/GalileiGalileoDialogueConcerningTheTwoChiefWorldSystemsEN155P.
+    volumes: 15
+    status: external
+  - title: "Essays in Eugenics"
+    author: "GALTON, SIR FRANCIS"
+    id: 73802
+    volumes: 15
+    status: gutenberg
+  - title: "The Evolution of Man"
+    author: "HAECKEL, ERNST"
+    id: 8700
+    volumes: 15
+    status: gutenberg
+  - title: "On the Motion of the Heart and Blood"
+    author: "HARVEY, WILLIAM"
+    id: 67065
+    volumes: 15
+    status: gutenberg
+  - title: "Outlines of Astronomy"
+    author: "HERSCHEL, SIR JOHN"
+    url: https://archive.org/details/outlinesastrono10hersgoog
+    volumes: 15
+    status: external
+    source_title: "Outlines of astronomy"
+    source_author: "Herschel, John F. W. (John Frederick William), 1792-1871"
+  - title: "Cosmos, a Sketch of the Universe"
+    author: "HUMBOLDT, ALEXANDER VON"
+    id: 14565
+    volumes: 15
+    status: gutenberg
+  - title: "The Theory of the Earth"
+    author: "HUTTON, JAMES"
+    id: 12861
+    volumes: 15
+    status: gutenberg
+  - title: "Zoological Philosophy"
+    author: "LAMARCK"
+    url: https://archive.org/details/bwb_S0-BWL-053
+    volumes: 15
+    status: external
+    source_title: "Zoological Philosophy"
+    source_author: "J. B. Lamarck"
+  - title: "Physiognomical Fragments"
+    author: "LAVATER, JOHANN"
+    url: https://archive.org/details/b28772295_0001
+    volumes: 15
+    status: external
+  - title: "Animal Chemistry"
+    author: "LIEBIG, JUSTUS VON"
+    url: https://archive.org/details/101505507.nlm.nih.gov
+    volumes: 15
+    status: external
+    source_title: "Animal chemistry, or, Chemistry in its applications to physiology and pathology"
+    source_author: "Liebig, Justus, Freiherr von, 1803-1873; Gregory, William, 1803-1858, editor"
+  - title: "The Principles of Geology"
+    author: "LYELL, SIR CHARLES"
+    id: 33224
+    volumes: 15
+    status: gutenberg
+  - title: "A Treatise on Electricity and Magnetism"
+    author: "MAXWELL, JAMES CLERK"
+    url: https://archive.org/details/atreatiseonelec07maxwgoog
+    volumes: 15
+    status: external
+    source_title: "A treatise on electricity and magnetism. Vol. 1"
+    source_author: "Maxwell, James Clerk, 1831-1879"
+  - title: "The Nature of Man"
+    author: "METCHNIKOFF, ELIE"
+    id: 75505
+    volumes: 15
+    status: gutenberg
+  - title: "The Prolongation of Life"
+    author: "METCHNIKOFF, ELIE"
+    id: 51521
+    volumes: 15
+    status: gutenberg
+  - title: "The Old Red Sandstone"
+    author: "MILLER, HUGH"
+    id: 63923
+    volumes: 15
+    status: gutenberg
+  - title: "Anatomy of Vertebrates"
+    author: "OWEN, SIR RICHARD"
+    url: https://archive.org/details/onanatomyverteb04owengoog
+    volumes: 15
+    status: external
+  - title: "Cellular Pathology"
+    author: "VIRCHOW, RUDOLF"
+    url: https://archive.org/details/cellularpatholo00vircgoog
+    volumes: 15
+    status: external
+    source_title: "Cellular pathology"
+    source_author: "Virchow, Rudolf, 1821-1902"
+  - title: "Inspector-General"
+    author: "GOGOL, NICOLAI"
+    id: 3735
+    volumes: 17
+    status: gutenberg
+  - title: "She Stoops to Conquer"
+    author: "GOLDSMITH, OLIVER"
+    id: 383
+    volumes: 17
+    status: gutenberg
+  - title: "Atta Troll"
+    author: "HEINE, HEINRICH"
+    id: 31305
+    volumes: 17
+    status: gutenberg
+  - title: "Hernani"
+    author: "HUGO, VICTOR"
+    volumes: 17
+    status: not_found
+  - title: "Marion de Lorme"
+    author: "HUGO, VICTOR"
+    id: 39133
+    volumes: 17
+    status: gutenberg
+  - title: "Ruy Blas"
+    author: "HUGO, VICTOR"
+    url: https://archive.org/details/bwb_G5-AKA-072
+    volumes: 17
+    status: external
+  - title: "The King Amuses Himself"
+    author: "HUGO, VICTOR"
+    volumes: 17
+    status: not_found
+  - title: "The Legend of the Alps"
+    author: "HUGO, VICTOR"
+    volumes: 17
+    status: not_found
+  - title: "Master Builder"
+    author: "IBSEN, HENRIK"
+    id: 4070
+    volumes: 17
+    status: gutenberg
+  - title: "Pillars of Society"
+    author: "IBSEN, HENRIK"
+    id: 2296
+    volumes: 17
+    status: gutenberg
+  - title: "Every Man in His Humour"
+    author: "JONSON, BEN"
+    id: 3694
+    volumes: 17
+    status: gutenberg
+  - title: "Satires"
+    author: "JUVENAL"
+    id: 50657
+    volumes: 17
+    status: gutenberg
+  - title: "Messiah"
+    author: "KLOPSTOCK, FRIEDRICH GOTTLIEB"
+    url: https://archive.org/details/messiahklopstock00klopiala
+    volumes: 17
+    status: external
+    source_title: "The Messiah"
+    source_author: "Klopstock, Friedrich Gottlieb, 1724-1803"
+  - title: "Nathan the Wise"
+    author: "LESSING, GOTTHOLD EPHRAIM"
+    id: 3820
+    volumes: 17
+    status: gutenberg
+  - title: "Evangeline"
+    author: "LONGFELLOW"
+    id: 2039
+    volumes: 17
+    status: gutenberg
+  - title: "Hiawatha"
+    author: "LONGFELLOW"
+    id: 19
+    volumes: 17
+    status: gutenberg
+  - title: "Ossian"
+    author: "MACPHERSON, JAMES"
+    url: https://archive.org/details/11715548bsb
+    volumes: 17
+    status: external
+    source_title: "Works of Ossian. 3"
+    source_author: "Macpherson, James"
+  - title: "Dr. Faustus"
+    author: "MARLOWE, CHRISTOPHER"
+    id: 779
+    volumes: 17
+    status: gutenberg
+  - title: "Epigrams, Epitaphs, and Poems"
+    author: "MARTIAL"
+    url: https://archive.org/details/epigramsmartial02bohngoog
+    volumes: 17
+    status: external
+  - title: "New Way to Pay Old Debts"
+    author: "MASSINGER, PHILIP"
+    id: 77587
+    volumes: 17
+    status: gutenberg
+  - title: "Paradise Lost"
+    author: "MILTON"
+    id: 26
+    volumes: 17
+    status: gutenberg
+  - title: "Paradise Regained"
+    author: "MILTON"
+    id: 58
+    volumes: 17
+    status: gutenberg
+  - title: "Samson Agonistes"
+    author: "MILTON"
+    id: 1745
+    volumes: 17
+    status: gutenberg
+  - title: "The Doctor in Spite of Himself"
+    author: "MOLIÈRE"
+    url: https://archive.org/details/kiltartanmoliere00moli
+    volumes: 17
+    status: external
+  - title: "Albert N'yanza"
+    author: "BAKER, SIR SAMUEL"
+    id: 3668
+    volumes: 19
+    status: gutenberg
+  - title: "Wild Wales"
+    author: "BORROW, GEORGE"
+    id: 37665
+    volumes: 19
+    status: gutenberg
+  - title: "Bible in Spain"
+    author: "BORROW, GEORGE"
+    id: 415
+    volumes: 19
+    status: gutenberg
+  - title: "Journal of a Tour to the Hebrides"
+    author: "BOSWELL, JAMES"
+    id: 6018
+    volumes: 19
+    status: gutenberg
+  - title: "Travels to Discover the Source of the Nile"
+    author: "BRUCE, JAMES"
+    id: 54180
+    volumes: 19
+    status: gutenberg
+  - title: "Travels in Nubia"
+    author: "BURCKHARDT, JOHN LEWIS"
+    id: 71129
+    volumes: 19
+    status: gutenberg
+  - title: "Pilgrimage to El Medinah and Meccah"
+    author: "BURTON, SIR RICHARD"
+    id: 4657
+    volumes: 19
+    status: gutenberg
+  - title: "Great Lone Land"
+    author: "BUTLER, SIR WILLIAM"
+    id: 15401
+    volumes: 19
+    status: gutenberg
+  - title: "Wild North Land"
+    author: "BUTLER, SIR WILLIAM"
+    id: 66296
+    volumes: 19
+    status: gutenberg
+  - title: "Voyages Round the World"
+    author: "COOK, JAMES"
+    id: 62095
+    volumes: 19
+    status: gutenberg
+  - title: "New Voyage Round the World"
+    author: "DAMPIER, WILLIAM"
+    url: https://archive.org/details/11347171bsb
+    volumes: 19
+    status: external
+    source_title: "A New Voyage Round The World: Describing particularly, The Isthmus of America, several Coasts and Islands in the West Indies, the Isles of Cape Verd, the Passage by Terra del Fuego, the South Sea Coasts of Chili, Peru, and Mexico .... 1"
+    source_author: "Dampier, William"
+  - title: "Voyage of H. M. S. Beagle"
+    author: "DARWIN, CHARLES"
+    id: 944
+    volumes: 19
+    status: gutenberg
+  - title: "Timbuctoo the Mysterious"
+    author: "DUBOIS, FELIX"
+    id: 78611
+    volumes: 19
+    status: gutenberg
+  - title: "Principal Navigations"
+    author: "HAKLUYT, RICHARD"
+    id: 7182
+    volumes: 19
+    status: gutenberg
+  - title: "Eothen"
+    author: "KINGLAKE, A. W."
+    id: 43684
+    volumes: 19
+    status: gutenberg
+  - title: "Nineveh and Its Remains"
+    author: "LAYARD, AUSTEN HENRY"
+    url: https://archive.org/details/ninevehanditsre12layagoog
+    volumes: 19
+    status: external
+    source_title: "Nineveh and its remains; with an account of a visit to the Chaldaean Christians of Kurdistan, and the Yezidis, or devil-worshippers; and an enquiry into the manners and arts of the ancient Assyrians"
+    source_author: "Layard, Austen Henry, 1817-1894"
+  - title: "Tour in Lapland"
+    author: "LINNAEUS, CAROLUS"
+    id: 36059
+    volumes: 19
+    status: gutenberg
+  - title: "Missionary Travels and Researches"
+    author: "LIVINGSTONE, DAVID"
+    id: 1039
+    volumes: 19
+    status: gutenberg
+  - title: "Desert"
+    author: "LOTI, PIERRE"
+    url: https://archive.org/details/bwb_S0-DUL-315
+    volumes: 19
+    status: external
+    source_title: "Le Desert"
+    source_author: "Pierre Loti"
+  - title: "Voyage and Travel"
+    author: "MANDEVILLE, SIR JOHN"
+    url: https://archive.org/details/MarvellousAdventuresOfSirJohnMaundevileKt
+    volumes: 19
+    status: external
+    source_title: "The Marvellous Adventures of Sir John Maundevile Kt: Being His Voyage and Travel Which Treateth of the Way to Jerusalem and of the Marvels of Ind with Other Islands and Countries; Edited and Profusely Illustrated by Arthur Layard, with a Preface by John Cameron Grant"
+    source_author: "Mandeville, John, Sir"
+  - title: "Travels in the Interior of Africa"
+    author: "PARK, MUNGO"
+    id: 5266
+    volumes: 19
+    status: gutenberg
+  - title: "Travels"
+    author: "POLO, MARCO"
+    id: 79661
+    volumes: 19
+    status: gutenberg
+  - title: "Voyage to the Isle of France"
+    author: "SAINT PIERRE, BERNADIN DE"
+    url: https://archive.org/details/bim_eighteenth-century_a-voyage-to-the-isle-of-_saint-pierre-bernardin-_1800
+    volumes: 19
+    status: external
+    source_title: "A voyage to the Isle of France, the Isle of Bourbon, and the Cape of Good Hope; with observations and reflections upon nature and mankind. By J. H. B. de Saint Pierre, ... Translated from the French. To which is added some account of the author. 1800"
+    source_author: "Saint Pierre, Bernardin de"
+  - title: "Discovery of the Source of the Nile"
+    author: "SPEKE, JOHN HANNING"
+    id: 3284
+    volumes: 19
+    status: gutenberg
+  - title: "Sentimental Journey through France and Italy"
+    author: "STERNE, LAURENCE"
+    id: 804
+    volumes: 19
+    status: gutenberg
+  - title: "Letters on the English"
+    author: "VOLTAIRE"
+    id: 2445
+    volumes: 19
+    status: gutenberg
+  - title: "Travels on the Amazon"
+    author: "WALLACE, ALFRED RUSSEL"
+    id: 53177
+    volumes: 19
+    status: gutenberg
+  - title: "Crescent and the Cross"
+    author: "WARBURTON, ELIOT"
+    url: https://archive.org/details/crescentcrossor01warbuoft
+    volumes: 19
+    status: external
+    source_title: "The crescent and the cross; or, Romance and realities of eastern travel"
+    source_author: "Warburton, Eliot, 1810-1852"
+  - title: "Wanderings in South America"
+    author: "WATERTON, CHARLES"
+    id: 8159
+    volumes: 19
+    status: gutenberg
+  - title: "Travels in France"
+    author: "YOUNG, ARTHUR"
+    url: https://archive.org/details/arthuryoungstra00edwgoog
+    volumes: 19
+    status: external
+  - title: "Spectator"
+    author: "ADDISON, JOSEPH"
+    id: 9334
+    volumes: 20
+    status: gutenberg
+  - title: "Fables"
+    author: "ÆSOP"
+    id: 53103
+    volumes: 20
+    status: gutenberg
+  - title: "Essays in Criticism"
+    author: "ARNOLD, MATTHEW"
+    id: 77244
+    volumes: 20
+    status: gutenberg
+  - title: "Main Currents of Nineteenth Century Literature"
+    author: "BRANDES, GEORGE"
+    id: 47675
+    volumes: 20
+    status: gutenberg
+  - title: "Anatomy of Melancholy"
+    author: "BURTON, ROBERT"
+    id: 10800
+    volumes: 20
+    status: gutenberg
+  - title: "On Heroes and Hero Worship"
+    author: "CARLYLE, THOMAS"
+    id: 1091
+    volumes: 20
+    status: gutenberg
+  - title: "Sartor Resartus"
+    author: "CARLYLE, THOMAS"
+    id: 1051
+    volumes: 20
+    status: gutenberg
+  - title: "Advice to Young Men"
+    author: "COBBETT, WILLIAM"
+    id: 15510
+    volumes: 20
+    status: gutenberg
+  - title: "Journal of the Plague Year"
+    author: "DEFOE, DANIEL"
+    id: 376
+    volumes: 20
+    status: gutenberg
+  - title: "Philippics"
+    author: "DEMOSTHENES"
+    url: https://archive.org/details/crownphilippicst00demo
+    volumes: 20
+    status: external
+  - title: "English Traits"
+    author: "EMERSON, RALPH WALDO"
+    id: 39862
+    volumes: 20
+    status: gutenberg
+  - title: "Representative Men"
+    author: "EMERSON, RALPH WALDO"
+    id: 6312
+    volumes: 20
+    status: gutenberg
+  - title: "Familiar Colloquies"
+    author: "ERASMUS"
+    id: 14031
+    volumes: 20
+    status: gutenberg
+  - title: "In Praise of Folly"
+    author: "ERASMUS"
+    id: 30201
+    volumes: 20
+    status: gutenberg
+  - title: "GESTA ROMANORUM"
+    author: ""
+    id: 58655
+    volumes: 20
+    status: gutenberg
+  - title: "Citizen of the World"
+    author: "GOLDSMITH, OLIVER"
+    url: https://archive.org/details/lettersfromcitiz00golduoft
+    volumes: 20
+    status: external
+  - title: "Introduction to the Literature of Europe"
+    author: "HALLAM, HENRY"
+    id: 43868
+    volumes: 20
+    status: gutenberg
+  - title: "Lectures on the English Poets"
+    author: "HAZLITT, WILLIAM"
+    id: 16209
+    volumes: 20
+    status: gutenberg
+  - title: "Autocrat of the Breakfast-Table"
+    author: "HOLMES, OLIVER WENDELL"
+    id: 751
+    volumes: 20
+    status: gutenberg
+  - title: "Characters"
+    author: "LA BRUYÈRE"
+    id: 46633
+    volumes: 20
+    status: gutenberg
+  - title: "Imaginary Conversations"
+    author: "LANDOR, WALTER SAVAGE"
+    id: 21628
+    volumes: 20
+    status: gutenberg
+  - title: "Reflections and Moral Maxims"
+    author: "LA ROCHEFOUCAULD"
+    id: 9105
+    volumes: 20
+    status: gutenberg
+  - title: "Treatise on Painting"
+    author: "LEONARDO DA VINCI"
+    id: 46915
+    volumes: 20
+    status: gutenberg
+  - title: "Laocoon"
+    author: "LESSING, GOTTHOLD EPHRAIM"
+    id: 73078
+    volumes: 20
+    status: gutenberg
+  - title: "Areopagitica"
+    author: "MILTON, JOHN"
+    id: 608
+    volumes: 20
+    status: gutenberg
+  - title: "On Germany"
+    author: "STAËL, MME. DE"
+    url: https://archive.org/details/germanyhols03staeuoft
+    volumes: 20
+    status: external
+    source_title: "Germany"
+    source_author: "Staël, Madame de (Anne-Louise-Germaine), 1766-1817"
+  - title: "Germania"
+    author: "TACITUS"
+    id: 2995
+    volumes: 20
+    status: gutenberg
+  - title: "History of English Literature"
+    author: "TAINE"
+    id: 61308
+    volumes: 20
+    status: gutenberg
+  - title: "Democracy in America"
+    author: "TOCQUEVILLE, DE"
+    id: 815
+    volumes: 20
+    status: gutenberg
+  - title: "Complete Angler"
+    author: "WALTON, IZAAK"
+    id: 683
+    volumes: 20
+    status: gutenberg
+  - title: "Cato: A Tragedy"
+    author: "ADDISON, JOSEPH"
+    id: 31592
+    volumes: 16
+    status: gutenberg
+  - title: "Agamemnon, The"
+    author: "AESCHYLUS"
+    id: 8604
+    volumes: 16
+    status: gutenberg
+  - title: "Persians, The"
+    author: "AESCHYLUS"
+    id: 8714
+    volumes: 16
+    status: gutenberg
+  - title: "Prometheus Bound"
+    author: "AESCHYLUS"
+    id: 27458
+    volumes: 16
+    status: gutenberg
+  - title: "Orlando Furioso"
+    author: "ARIOSTO, LUDOVICO"
+    id: 615
+    volumes: 16
+    status: gutenberg
+  - title: "Birds, The"
+    author: "ARISTOPHANES"
+    id: 3013
+    volumes: 16
+    status: gutenberg
+  - title: "Frogs, The"
+    author: "ARISTOPHANES"
+    id: 7998
+    volumes: 16
+    status: gutenberg
+  - title: "Knights, The"
+    author: "ARISTOPHANES"
+    id: 8688
+    volumes: 16
+    status: gutenberg
+  - title: "Festus: A Poem"
+    author: "BAILEY, PHILIP JAMES"
+    id: 60112
+    volumes: 16
+    status: gutenberg
+  - title: "Barber of Seville, The"
+    author: "BEAUMARCHAIS, P.A. CARON DE"
+    url: https://archive.org/details/bim_eighteenth-century_barbier-de-sville-eng_beaumarchais-pierre-aug_1776
+    volumes: 16
+    status: external
+  - title: "Marriage of Figaro, The"
+    author: "BEAUMARCHAIS, P.A. CARON DE"
+    id: 64953
+    volumes: 16
+    status: gutenberg
+  - title: "Philaster, or Love Lies A-Bleeding"
+    author: "BEAUMONT AND FLETCHER"
+    id: 10850
+    volumes: 16
+    status: gutenberg
+  - title: "Aurora Leigh"
+    author: "BROWNING, ELIZABETH BARRETT"
+    id: 56621
+    volumes: 16
+    status: gutenberg
+  - title: "Blot in the 'Scutcheon, A"
+    author: "BROWNING, ROBERT"
+    id: 2880
+    volumes: 16
+    status: gutenberg
+  - title: "Stafford"
+    author: "BROWNING, ROBERT"
+    volumes: 16
+    status: not_found
+  - title: "Hudibras"
+    author: "BUTLER, SAMUEL"
+    id: 4937
+    volumes: 16
+    status: gutenberg
+  - title: "Childe Harold's Pilgrimage"
+    author: "BYRON, LORD"
+    id: 5131
+    volumes: 16
+    status: gutenberg
+  - title: "Don Juan"
+    author: "BYRON, LORD"
+    id: 21700
+    volumes: 16
+    status: gutenberg
+  - title: "Mayor of Zalamea, The"
+    author: "CALDERON DE LA BARCA"
+    id: 63776
+    volumes: 16
+    status: gutenberg
+  - title: "Poems of Catullus"
+    author: "CATULLUS, GAIUS VALERIUS"
+    id: 18867
+    volumes: 16
+    status: gutenberg
+  - title: "Mourning Bride, The"
+    author: "CONGREVE, WILLIAM"
+    url: https://archive.org/details/10923607bsb
+    volumes: 16
+    status: external
+    source_title: "The mourning bride"
+    source_author: "Congreve, William"
+  - title: "Way of the World, The"
+    author: "CONGREVE, WILLIAM"
+    id: 1292
+    volumes: 16
+    status: gutenberg
+  - title: "Cid, The"
+    author: "CORNEILLE, PIERRE"
+    id: 14954
+    volumes: 16
+    status: gutenberg
+  - title: "Liar, The"
+    author: "CORNEILLE, PIERRE"
+    url: https://archive.org/details/lementeur0000corn_k2j7
+    volumes: 16
+    status: external
+  - title: "Task, The"
+    author: "COWPER, WILLIAM"
+    id: 3698
+    volumes: 16
+    status: gutenberg
+  - title: "All for Love"
+    author: "DRYDEN, JOHN"
+    id: 2062
+    volumes: 16
+    status: gutenberg
+  - title: "Alcestis"
+    author: "EURIPIDES"
+    id: 10523
+    volumes: 16
+    status: gutenberg
+  - title: "Everyman"
+    author: ""
+    id: 19481
+    volumes: 16
+    status: gutenberg
+  - title: "Misanthrope, The"
+    author: "MOLIÈRE"
+    url: https://archive.org/details/misanthropecomed00molirich
+    volumes: 18
+    status: external
+  - title: "School for Wives, The"
+    author: "MOLIÈRE"
+    url: https://archive.org/details/bim_eighteenth-century_plays-by-moliere-the-r_molire_1770
+    volumes: 18
+    status: external
+  - title: "Tartuffe"
+    author: "MOLIÈRE"
+    id: 2027
+    volumes: 18
+    status: gutenberg
+  - title: "Nibelungenlied, The"
+    author: "NIBELUNGENLIED"
+    url: https://archive.org/details/the-nibelungenlied-berserker-books
+    volumes: 18
+    status: external
+    source_title: "The Nibelungenlied"
+    source_author: "Nibelungenlied"
+  - title: "Venice Preserved"
+    author: "OTWAY, THOMAS"
+    id: 30934
+    volumes: 18
+    status: gutenberg
+  - title: "Odes of Pindar"
+    author: "PINDAR"
+    id: 10717
+    volumes: 18
+    status: gutenberg
+  - title: "Essay on Man"
+    author: "POPE, ALEXANDER"
+    id: 2428
+    volumes: 18
+    status: gutenberg
+  - title: "Bérénice"
+    author: "RACINE, JEAN"
+    url: https://archive.org/details/berenicetragedy00raciiala
+    volumes: 18
+    status: external
+  - title: "Romance of the Rose"
+    author: "LORRIS and DE MEUN, DE"
+    url: https://archive.org/details/TheRomanceOfTheRoseVol.3
+    volumes: 18
+    status: external
+  - title: "William Tell"
+    author: "SCHILLER, FRIEDRICH VON"
+    id: 6788
+    volumes: 18
+    status: gutenberg
+  - title: "Marmion"
+    author: "SCOTT, SIR WALTER"
+    id: 4010
+    volumes: 18
+    status: gutenberg
+  - title: "Lady of the Lake, The"
+    author: "SCOTT, SIR WALTER"
+    id: 3011
+    volumes: 18
+    status: gutenberg
+  - title: "Tales from Shakespeare"
+    author: "LAMB, CHARLES and MARY"
+    id: 573
+    volumes: 18
+    status: gutenberg
+  - title: "Merchant of Venice"
+    author: "SHAKESPEARE, WILLIAM"
+    id: 1114
+    volumes: 18
+    status: gutenberg
+  - title: "Midsummer Night's Dream, A"
+    author: "SHAKESPEARE, WILLIAM"
+    id: 1514
+    volumes: 18
+    status: gutenberg
+  - title: "Revolt of Islam, The"
+    author: "SHELLEY, PERCY BYSSHE"
+    url: https://archive.org/details/39020024845805-therevoltofisla
+    volumes: 18
+    status: external
+  - title: "School for Scandal, The"
+    author: "SHERIDAN, RICHARD BRINSLEY"
+    id: 1929
+    volumes: 18
+    status: gutenberg
+  - title: "Antigone"
+    author: "SOPHOCLES"
+    id: 31
+    volumes: 18
+    status: gutenberg
+  - title: "Jerusalem Delivered"
+    author: "TASSO, TORQUATO"
+    id: 392
+    volumes: 18
+    status: gutenberg
+  - title: "Idylls of the King"
+    author: "TENNYSON, ALFRED LORD"
+    id: 610
+    volumes: 18
+    status: gutenberg
+  - title: "In Memoriam"
+    author: "TENNYSON, ALFRED LORD"
+    id: 70950
+    volumes: 18
+    status: gutenberg
+  - title: "City of Dreadful Night, The"
+    author: "THOMSON, JAMES"
+    url: https://archive.org/details/citydreadfulnig00thomgoog
+    volumes: 18
+    status: external
+    source_title: "The City of Dreadful Night: And Other Poems"
+    source_author: "James Thomson"
+  - title: "Rheingold"
+    author: "WAGNER, WILHELM RICHARD"
+    id: 48214
+    volumes: 18
+    status: gutenberg
+  - title: "Valkyrie"
+    author: "WAGNER, WILHELM RICHARD"
+    id: 48214
+    volumes: 18
+    status: gutenberg
+  - title: "Siegfried"
+    author: "WAGNER, WILHELM RICHARD"
+    id: 49507
+    volumes: 18
+    status: gutenberg
+  - title: "Götterdämmerung"
+    author: "WAGNER, WILHELM RICHARD"
+    id: 49507
+    volumes: 18
+    status: gutenberg
