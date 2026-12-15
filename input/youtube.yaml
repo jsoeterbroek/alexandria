@@ -37,3 +37,6 @@ playlists:
   - url: "https://www.youtube.com/playlist?list=PLlwDyTIHvxgZwoiRPJ70KzjcrC7iW3xvl"
     title: "Richard Feynman Lectures"
     category: science
+  - url: "https://www.youtube.com/playlist?list=PL848F2368C90DDC3D"
+    title: "Stanford - Human Behavioral Biology with Robert Sapolsky"
+    category: science
