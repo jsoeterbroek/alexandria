@@ -105,7 +105,6 @@ books:
   - id: 158
     title: "Emma"  # top-100 #63
     author: "Jane Austen"
-    build: false
   - id: 159
     title: "The Island of Dr Moreau"
     author: "H. G. Wells"
