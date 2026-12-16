@@ -126,6 +126,9 @@ books:
   - id: 174
     title: "The Picture of Dorian Gray"  # top-100 #12
     author: "Oscar Wilde"
+  - id: 201
+    title: "Flatland: A Romance of Many Dimensions"
+    author: "Edwin Abbott Abbott"
   - id: 205
     title: "Walden, and On The Duty Of Civil Disobedience"  # top-100 #25
     author: "Henry David Thoreau"
