@@ -864,6 +864,9 @@ books:
   - id: 51220
     title: "Crito"
     author: "Plato"
+  - id: 51326
+    title: "The Principles of Chemistry, Volume I"
+    author: "Dmitry Ivanovich Mendeleyev"
   - id: 51356
     title: "The Birth of Tragedy"
     author: "Friedrich Nietzsche"
@@ -909,6 +912,9 @@ books:
   - id: 54161
     title: "The republic of Cicero"
     author: "Marcus Tullius Cicero"
+  - id: 54210
+    title: "The Principles of Chemistry, Volume II"
+    author: "Dmitry Ivanovich Mendeleyev"
   - id: 56075
     title: "Seneca's Morals of a Happy Life, Benefits, Anger and Clemency"
     author: "Seneca"
