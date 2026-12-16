@@ -239,11 +239,6 @@ books:
     id: 6422
     volumes: 3
     status: gutenberg
-  - title: "Barnaby Rudge"
-    author: "DICKENS, CHARLES"
-    id: 917
-    volumes: 3
-    status: gutenberg
   - title: "Bleak House"
     author: "DICKENS, CHARLES"
     id: 1023
@@ -269,19 +264,9 @@ books:
     id: 967
     volumes: 3
     status: gutenberg
-  - title: "Old Curiosity Shop"
-    author: "DICKENS, CHARLES"
-    id: 700
-    volumes: 3
-    status: gutenberg
   - title: "Our Mutual Friend"
     author: "DICKENS, CHARLES"
     id: 883
-    volumes: 3
-    status: gutenberg
-  - title: "Pickwick Papers"
-    author: "DICKENS, CHARLES"
-    id: 580
     volumes: 3
     status: gutenberg
   - title: "Coningsby"
@@ -726,11 +711,6 @@ books:
     id: 13511
     volumes: 7
     status: gutenberg
-  - title: "Gargantua and Pantagruel"
-    author: "RABELAIS"
-    id: 1200
-    volumes: 7
-    status: gutenberg
   - title: "Hard Cash"
     author: "READE, CHARLES"
     id: 3067
@@ -904,21 +884,6 @@ books:
   - title: "Barchester Towers"
     author: "TROLLOPE, ANTHONY"
     id: 2432
-    volumes: 8
-    status: gutenberg
-  - title: "Fathers and Sons"
-    author: "TURGENEV, IVAN"
-    id: 47935
-    volumes: 8
-    status: gutenberg
-  - title: "A Nest of Nobles"
-    author: "TURGENEV, IVAN"
-    id: 12194
-    volumes: 8
-    status: gutenberg
-  - title: "Smoke"
-    author: "TURGENEV, IVAN"
-    id: 40813
     volumes: 8
     status: gutenberg
   - title: "Castle of Otranto"
@@ -1269,11 +1234,6 @@ books:
     id: 7990
     volumes: 11
     status: gutenberg
-  - title: "History of Rome"
-    author: "MOMMSEN, THEODOR"
-    id: 10706
-    volumes: 11
-    status: gutenberg
   - title: "History of Civilization in Europe"
     author: "GUIZOT, F.P.G."
     id: 61572
@@ -1358,11 +1318,6 @@ books:
   - title: "History of the French Revolution"
     author: "MIGNET, FRANCOIS"
     id: 9602
-    volumes: 12
-    status: gutenberg
-  - title: "History of the French Revolution"
-    author: "CARLYLE, THOMAS"
-    id: 1301
     volumes: 12
     status: gutenberg
   - title: "History of the Girondists"
@@ -1556,21 +1511,11 @@ books:
     url: https://archive.org/details/philosophyofhist0000geor_a3w1
     volumes: 14
     status: external
-  - title: "Essays, Moral and Political"
-    author: "HUME, DAVID"
-    id: 36120
-    volumes: 14
-    status: gutenberg
   - title: "A History of Philosophy"
     author: "LEWES, GEORGE HENRY"
     url: https://archive.org/details/india.history.resource.52845
     volumes: 14
     status: external
-  - title: "Essays"
-    author: "MONTAIGNE"
-    id: 3600
-    volumes: 14
-    status: gutenberg
   - title: "Education"
     author: "SPENCER, HERBERT"
     id: 16510
@@ -1639,11 +1584,6 @@ books:
     status: external
     source_title: "the spirit of laws"
     source_author: "baron de montesquieu"
-  - title: "Utopia Nowhere Land"
-    author: "MORE, SIR THOMAS"
-    id: 2130
-    volumes: 14
-    status: gutenberg
   - title: "Hypnotism: Its History, Practice and Theory"
     author: "BRAMWELL, JOHN MILNE"
     url: https://archive.org/details/b28082928
@@ -1712,11 +1652,6 @@ books:
     status: external
     source_title: "Outlines of astronomy"
     source_author: "Herschel, John F. W. (John Frederick William), 1792-1871"
-  - title: "Cosmos, a Sketch of the Universe"
-    author: "HUMBOLDT, ALEXANDER VON"
-    id: 14565
-    volumes: 15
-    status: gutenberg
   - title: "The Theory of the Earth"
     author: "HUTTON, JAMES"
     id: 12861
@@ -2108,11 +2043,6 @@ books:
     id: 14031
     volumes: 20
     status: gutenberg
-  - title: "In Praise of Folly"
-    author: "ERASMUS"
-    id: 30201
-    volumes: 20
-    status: gutenberg
   - title: "GESTA ROMANORUM"
     author: ""
     id: 58655
@@ -2170,11 +2100,6 @@ books:
     status: external
     source_title: "Germany"
     source_author: "Staël, Madame de (Anne-Louise-Germaine), 1766-1817"
-  - title: "Germania"
-    author: "TACITUS"
-    id: 2995
-    volumes: 20
-    status: gutenberg
   - title: "History of English Literature"
     author: "TAINE"
     id: 61308
@@ -2264,11 +2189,6 @@ books:
     id: 5131
     volumes: 16
     status: gutenberg
-  - title: "Don Juan"
-    author: "BYRON, LORD"
-    id: 21700
-    volumes: 16
-    status: gutenberg
   - title: "Mayor of Zalamea, The"
     author: "CALDERON DE LA BARCA"
     id: 63776
@@ -2331,11 +2251,6 @@ books:
     url: https://archive.org/details/bim_eighteenth-century_plays-by-moliere-the-r_molire_1770
     volumes: 18
     status: external
-  - title: "Tartuffe"
-    author: "MOLIÈRE"
-    id: 2027
-    volumes: 18
-    status: gutenberg
   - title: "Nibelungenlied, The"
     author: "NIBELUNGENLIED"
     url: https://archive.org/details/the-nibelungenlied-berserker-books
@@ -2351,11 +2266,6 @@ books:
   - title: "Odes of Pindar"
     author: "PINDAR"
     id: 10717
-    volumes: 18
-    status: gutenberg
-  - title: "Essay on Man"
-    author: "POPE, ALEXANDER"
-    id: 2428
     volumes: 18
     status: gutenberg
   - title: "Bérénice"

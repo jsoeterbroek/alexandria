@@ -168,12 +168,18 @@ books:
   - id: 575
     title: "Essays of Francis Bacon"
     author: "Francis Bacon"
+  - id: 580
+    title: "Pickwick Papers"
+    author: "Charles Dickens"
   - id: 608
     title: "Areopagitica"
     author: "John Milton"
   - id: 657
     title: "The Anglo-Saxon Chronicle"
     author: "J. Ingram, J. A. Giles"
+  - id: 700
+    title: "Old Curiosity Shop"
+    author: "Charles Dickens"
   - id: 711
     title: "Allan Quatermain"
     author: "H. Rider Haggard"
@@ -207,6 +213,9 @@ books:
   - id: 910
     title: "White Fang"
     author: "Jack London"
+  - id: 917
+    title: "Barnaby Rudge"
+    author: "Charles Dickens"
   - id: 919
     title: "The Ethics, Part 1"
     author: "Benedict de Spinoza"
@@ -259,6 +268,9 @@ books:
   - id: 1184
     title: "The Count of Monte Cristo"  # top-100 #22
     author: "Alexandre Dumas"
+  - id: 1200
+    title: "Gargantua and Pantagruel"
+    author: "François Rabelais"
   - id: 1228
     title: "On the Origin of Species By Means of Natural Selection"  # top-100 #79
     author: "Charles Darwin"
@@ -275,6 +287,9 @@ books:
     title: "Jane Eyre: An Autobiography"  # top-100 #14
     author: "Charlotte Brontë"
     build: false
+  - id: 1301
+    title: "History of the French Revolution"
+    author: "Thomas Carlyle"
   - id: 1342
     title: "Pride and Prejudice"  # top-100 #1
     author: "Jane Austen"
@@ -356,12 +371,18 @@ books:
   - id: 1998
     title: "Thus Spake Zarathustra: A Book for All and None"  # top-100 #65
     author: "Friedrich Nietzsche"
+  - id: 2027
+    title: "Tartuffe"
+    author: "Molière"
   - id: 2040
     title: "Confessions of an English Opium-Eater"
     author: "Thomas De Quincey"
   - id: 2085
     title: "Cyropaedia: The Education of Cyrus"
     author: "Xenophon"
+  - id: 2130
+    title: "Utopia"
+    author: "Sir Thomas More"
   - id: 2131
     title: "An Account of Egypt"
     author: "Herodotus"
@@ -405,6 +426,9 @@ books:
   - id: 2413
     title: "Madame Bovary"
     author: "Gustave Flaubert"
+  - id: 2428
+    title: "Essay on Man"
+    author: "Alexander Pope"
   - id: 2429
     title: "Lost Face"
     author: "Jack London"
@@ -463,6 +487,9 @@ books:
   - id: 2852
     title: "The Hound of the Baskervilles"  # top-100 #81
     author: "Arthur Conan Doyle"
+  - id: 2995
+    title: "Germania"
+    author: "Tacitus"
   - id: 3090
     title: "Complete Short Stories"
     author: "Guy De Maupassant"
@@ -526,6 +553,9 @@ books:
     title: "The Book of the Thousand Nights and a Night — Volume 10 (of 10)"
     author: "Richard Francis Burton"
     modernize: true
+  - id: 3600
+    title: "Essays"
+    author: "Michel de Montaigne"
   - id: 3726
     title: "The Decameron, Volume I"  # rebuild list
     author: "Giovanni Boccaccio"
@@ -624,6 +654,9 @@ books:
   - id: 10001
     title: "Apocolocyntosis"
     author: "Seneca"
+  - id: 10706
+    title: "History of Rome"
+    author: "Theodor Mommsen"
   - id: 10714
     title: "The Art of Literature"
     author: "Arthur Schopenhauer"
@@ -654,9 +687,15 @@ books:
   - id: 11945
     title: "Essays of Schopenhauer"
     author: "Arthur Schopenhauer"
+  - id: 12194
+    title: "A Nest of Nobles"
+    author: "Ivan Turgenev"
   - id: 14020
     title: "The Works of Horace"
     author: "Horace"
+  - id: 14565
+    title: "Cosmos, a Sketch of the Universe"
+    author: "Alexander von Humboldt"
   - id: 14945
     title: "Cato Maior de Senectute"
     author: "Marcus Tullius Cicero"
@@ -684,6 +723,9 @@ books:
   - id: 21200
     title: "The Letters of Cicero, Volume 1"
     author: "Marcus Tullius Cicero"
+  - id: 21700
+    title: "Don Juan"
+    author: "Lord Byron"
   - id: 21765
     title: "The Metamorphoses of Ovid, Books I-VII"
     author: "Ovid"
@@ -708,6 +750,9 @@ books:
   - id: 30123
     title: "Romans -- Volume 3: Micromegas"
     author: "Voltaire"
+  - id: 30201
+    title: "In Praise of Folly"
+    author: "Erasmus"
   - id: 30345
     title: "Octavia Praetexta"
     author: "Seneca"
@@ -741,6 +786,9 @@ books:
   - id: 35630
     title: "A Philosophical Dictionary, Volume 10 (of 10)"
     author: "Voltaire"
+  - id: 36120
+    title: "Essays, Moral and Political"
+    author: "David Hume"
   - id: 37841
     title: "Human, All-Too-Human, Part II"
     author: "Friedrich Nietzsche"
@@ -768,6 +816,9 @@ books:
   - id: 40097
     title: "The World as Will and Idea, Volume 2 of 3"
     author: "Arthur Schopenhauer"
+  - id: 40813
+    title: "Smoke"
+    author: "Ivan Turgenev"
   - id: 40868
     title: "The World as Will and Idea, Volume 3 of 3"
     author: "Arthur Schopenhauer"
@@ -795,6 +846,9 @@ books:
   - id: 47678
     title: "Remedia Amoris, or The Remedy of Love"
     author: "Ovid"
+  - id: 47935
+    title: "Fathers and Sons"
+    author: "Ivan Turgenev"
   - id: 50692
     title: "Letters to Atticus, Vol. 2 of 3"
     author: "Marcus Tullius Cicero"
@@ -1630,6 +1684,13 @@ genres:
     - 78851
     - 79588
     - 56842
+    - 26
+    - 31
+    - 1666
+    - 2527
+    - 8604
+    - 8714
+    - 1200
   literature:
     - 11
     - 12
@@ -1700,6 +1761,26 @@ genres:
     - 75201
     - 75756
     - 76911
+    - 105
+    - 158
+    - 161
+    - 730
+    - 779
+    - 786
+    - 1114
+    - 1257
+    - 1514
+    - 2610
+    - 10800
+    - 21700
+    - 580
+    - 700
+    - 917
+    - 2027
+    - 2428
+    - 12194
+    - 40813
+    - 47935
   gothic_scifi:
     - 35
     - 36
@@ -1724,6 +1805,7 @@ genres:
     - 73181
     - 73547
     - 68283
+    - 164
   religion:
     - 10
     - 3296
@@ -1738,6 +1820,7 @@ genres:
     - 45304
     - 45305
     - 58783
+    - 7145
   history:
     - 23
     - 408
@@ -1779,6 +1862,10 @@ genres:
     - 74955
     - 78980
     - 79877
+    - 7959
+    - 1301
+    - 2995
+    - 10706
   philosophy:
     - 59
     - 919
@@ -1896,6 +1983,11 @@ genres:
     - 78255
     - 78618
     - 79398
+    - 1656
+    - 3743
+    - 3600
+    - 30201
+    - 36120
   science:
     - 1228
     - 7825
@@ -1918,6 +2010,8 @@ genres:
     - 62704
     - 71292
     - 76392
+    - 944
+    - 14565
   technology:
     - 20763
     - 24076
@@ -1941,12 +2035,15 @@ genres:
     - 46333
     - 50922
     - 55201
+    - 608
+    - 3742
   social_sciences:
     - 61
     - 3300
     - 27827
     - 30107
     - 45188
+    - 2130
   medicine:
     - 12439
     - 47836

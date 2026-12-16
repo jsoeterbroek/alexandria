@@ -60,9 +60,6 @@ books:
   - id: 573
     title: "Tales from Shakespeare"
     author: "Charles and Mary Lamb"  # vol. 18
-  - id: 580
-    title: "Pickwick Papers"
-    author: "Charles Dickens"  # vol. 3
   - id: 583
     title: "The Woman in White"
     author: "Wilkie Collins"  # vol. 2
@@ -96,9 +93,6 @@ books:
   - id: 696
     title: "Castle of Otranto"
     author: "Horace Walpole"  # vol. 8
-  - id: 700
-    title: "Old Curiosity Shop"
-    author: "Charles Dickens"  # vol. 3
   - id: 751
     title: "Autocrat of the Breakfast-Table"
     author: "Oliver Wendell Holmes"  # vol. 20
@@ -116,9 +110,6 @@ books:
     author: "R.D. Blackmore"  # vol. 1
   - id: 883
     title: "Our Mutual Friend"
-    author: "Charles Dickens"  # vol. 3
-  - id: 917
-    title: "Barnaby Rudge"
     author: "Charles Dickens"  # vol. 3
   - id: 940
     title: "Last of the Mohicans"
@@ -156,9 +147,6 @@ books:
   - id: 1091
     title: "On Heroes and Hero Worship"
     author: "Thomas Carlyle"  # vol. 20
-  - id: 1200
-    title: "Gargantua and Pantagruel"
-    author: "Rabelais"  # vol. 7
   - id: 1209
     title: "History of the Conquest of Peru"
     author: "W.H. Prescott"  # vol. 12
@@ -171,9 +159,6 @@ books:
   - id: 1292
     title: "Way of the World, The"
     author: "William Congreve"  # vol. 16
-  - id: 1301
-    title: "History of the French Revolution"
-    author: "Thomas Carlyle"  # vol. 12
   - id: 1307
     title: "Magic Skin"
     author: "Honoré de Balzac"  # vol. 1
@@ -225,9 +210,6 @@ books:
   - id: 1929
     title: "School for Scandal, The"
     author: "Richard Brinsley Sheridan"  # vol. 18
-  - id: 2027
-    title: "Tartuffe"
-    author: "Molière"  # vol. 18
   - id: 2039
     title: "Evangeline"
     author: "Longfellow"  # vol. 17
@@ -243,9 +225,6 @@ books:
   - id: 2127
     title: "Paul and Virginia"
     author: "Bernardin de Saint-Pierre"  # vol. 7
-  - id: 2130
-    title: "Utopia Nowhere Land"
-    author: "Sir Thomas More"  # vol. 14
   - id: 2153
     title: "Mary Barton"
     author: "Elizabeth Gaskell"  # vol. 4
@@ -258,9 +237,6 @@ books:
   - id: 2351
     title: "John Halifax, Gentleman"
     author: "Dinah Craik"  # vol. 2
-  - id: 2428
-    title: "Essay on Man"
-    author: "Alexander Pope"  # vol. 18
   - id: 2432
     title: "Barchester Towers"
     author: "Anthony Trollope"  # vol. 8
@@ -312,9 +288,6 @@ books:
   - id: 2880
     title: "Blot in the 'Scutcheon, A"
     author: "Robert Browning"  # vol. 16
-  - id: 2995
-    title: "Germania"
-    author: "Tacitus"  # vol. 20
   - id: 3011
     title: "Lady of the Lake, The"
     author: "Sir Walter Scott"  # vol. 18
@@ -333,9 +306,6 @@ books:
   - id: 3465
     title: "Under Two Flags"
     author: "Ouida"  # vol. 6
-  - id: 3600
-    title: "Essays"
-    author: "Montaigne"  # vol. 14
   - id: 3637
     title: "The Garden of Allah"
     author: "Robert Hichens"  # vol. 5
@@ -591,9 +561,6 @@ books:
   - id: 10523
     title: "Alcestis"
     author: "Euripides"  # vol. 16
-  - id: 10706
-    title: "History of Rome"
-    author: "Theodor Mommsen"  # vol. 11
   - id: 10717
     title: "Odes of Pindar"
     author: "Pindar"  # vol. 18
@@ -609,9 +576,6 @@ books:
   - id: 11323
     title: "Caleb Williams"
     author: "William Godwin"  # vol. 4
-  - id: 12194
-    title: "A Nest of Nobles"
-    author: "Ivan Turgenev"  # vol. 8
   - id: 12587
     title: "The Man Who Laughs"
     author: "Victor Hugo"  # vol. 5
@@ -636,9 +600,6 @@ books:
   - id: 14474
     title: "The Chemical History of a Candle"
     author: "Michael Faraday"  # vol. 15
-  - id: 14565
-    title: "Cosmos, a Sketch of the Universe"
-    author: "Alexander von Humboldt"  # vol. 15
   - id: 14851
     title: "Uncle Silas"
     author: "Sheridan le Fanu"  # vol. 6
@@ -702,9 +663,6 @@ books:
   - id: 21628
     title: "Imaginary Conversations"
     author: "Walter Savage Landor"  # vol. 20
-  - id: 21700
-    title: "Don Juan"
-    author: "Lord Byron"  # vol. 16
   - id: 21817
     title: "Handy Andy"
     author: "Samuel Lover"  # vol. 6
@@ -756,9 +714,6 @@ books:
   - id: 29854
     title: "Oroonoko"
     author: "Aphra Behn"  # vol. 1
-  - id: 30201
-    title: "In Praise of Folly"
-    author: "Erasmus"  # vol. 20
   - id: 30274
     title: "Sandford and Merton"
     author: "Thomas Day"  # vol. 3
@@ -816,9 +771,6 @@ books:
   - id: 36071
     title: "Hesperus"
     author: "Jean Paul Richter"  # vol. 7
-  - id: 36120
-    title: "Essays, Moral and Political"
-    author: "David Hume"  # vol. 14
   - id: 36483
     title: "Wilhelm Meister"
     author: "Goethe"  # vol. 4
@@ -843,9 +795,6 @@ books:
   - id: 40227
     title: "Love-Letters"
     author: "Abélard and Héloïse"  # vol. 9
-  - id: 40813
-    title: "Smoke"
-    author: "Ivan Turgenev"  # vol. 8
   - id: 40882
     title: "Felix Holt"
     author: "George Eliot"  # vol. 4
@@ -921,9 +870,6 @@ books:
   - id: 47790
     title: "Letters"
     author: "William Cowper"  # vol. 9
-  - id: 47935
-    title: "Fathers and Sons"
-    author: "Ivan Turgenev"  # vol. 8
   - id: 48214
     title: "Rheingold"
     author: "Richard Wagner"  # vol. 18  # contains: Rheingold; Valkyrie
