@@ -65,6 +65,24 @@ ssh ktemata@ktemata-wifi 'sudo chown -R ktemata:kiwix /srv/kiwix/zim/book_<hash>
 `chromadb==1.5.9` is pinned because the index format must open on the device;
 the collection is always `kiwix_chunks`.
 
+## Syncing to the device
+
+`rsync.sh` mirrors the collection to the device in three selectable steps:
+ZIM files, RAG index directories, and the final `chgrp -R kiwix`. With no step
+argument all three run, preserving the previous behaviour.
+
+```bash
+./rsync.sh --zim                 # ZIMs only, skip the slow RAG/permission steps
+./rsync.sh --rag                 # RAG indexes only
+./rsync.sh --perms               # fix group ownership only
+./rsync.sh --rag --perms         # indexes, then permissions
+./rsync.sh --all                 # all three (default)
+./rsync.sh --zim SRC DEST        # explicit source and destination
+```
+
+`--help` prints the same list. `SRC` defaults to `/Volumes/Data/ZIM` and `DEST`
+to `ktemata@ktemata-wifi:/srv/kiwix/zim/`.
+
 ## Usage
 
 ```bash
