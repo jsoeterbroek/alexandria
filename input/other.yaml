@@ -24,3 +24,9 @@ books:
   - title: "The Principles of Mathematics"
     author: "Bertrand Russell"
     pdf: input/pdf/principles-of-mathematics-russell.pdf
+  - title: "Almagest"
+    author: "Ptolemy"
+    pdf: input/pdf/ptolemy_almagest_english.pdf
+  - title: "Opus Majus"
+    author: "Roger Bacon"
+    pdf: input/pdf/opusmajusrogerb02bridgoog.pdf
