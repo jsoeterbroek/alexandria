@@ -975,8 +975,44 @@ books:
   - id: 62704
     title: "The Natural History of Pliny, Volume 6 (of 6)"
     author: "Pliny the Elder"
-  - id: 6400
-    title: "The Lives of the Twelve Caesars"
+  - id: 6386
+    title: "The Lives of the Twelve Caesars, Volume 01: Julius Caesar"
+    author: "Suetonius"
+  - id: 6387
+    title: "The Lives of the Twelve Caesars, Volume 02: Augustus"
+    author: "Suetonius"
+  - id: 6388
+    title: "The Lives of the Twelve Caesars, Volume 03: Tiberius"
+    author: "Suetonius"
+  - id: 6389
+    title: "The Lives of the Twelve Caesars, Volume 04: Caligula"
+    author: "Suetonius"
+  - id: 6390
+    title: "The Lives of the Twelve Caesars, Volume 05: Claudius"
+    author: "Suetonius"
+  - id: 6391
+    title: "The Lives of the Twelve Caesars, Volume 06: Nero"
+    author: "Suetonius"
+  - id: 6392
+    title: "The Lives of the Twelve Caesars, Volume 07: Galba"
+    author: "Suetonius"
+  - id: 6393
+    title: "The Lives of the Twelve Caesars, Volume 08: Otho"
+    author: "Suetonius"
+  - id: 6394
+    title: "The Lives of the Twelve Caesars, Volume 09: Vitellius"
+    author: "Suetonius"
+  - id: 6395
+    title: "The Lives of the Twelve Caesars, Volume 10: Vespasian"
+    author: "Suetonius"
+  - id: 6396
+    title: "The Lives of the Twelve Caesars, Volume 11: Titus"
+    author: "Suetonius"
+  - id: 6397
+    title: "The Lives of the Twelve Caesars, Volume 12: Domitian"
+    author: "Suetonius"
+  - id: 6398
+    title: "The Lives of the Twelve Caesars, Volume 13: Grammarians and Rhetoricians"
     author: "Suetonius"
   - id: 6593
     title: "History of Tom Jones, a Foundling"  # top-100 #42
@@ -1842,7 +1878,19 @@ genres:
     - 2456
     - 2707
     - 4200
-    - 6400
+    - 6386
+    - 6387
+    - 6388
+    - 6389
+    - 6390
+    - 6391
+    - 6392
+    - 6393
+    - 6394
+    - 6395
+    - 6396
+    - 6397
+    - 6398
     - 7142
     - 10907
     - 12582
