@@ -66,7 +66,9 @@ class _MediaItem(Item):
         return {Hint.COMPRESS: self._asset.mimetype != "application/pdf"}
 
 
-def build_zim(target: Path, book: ParsedBook, category: str | None = None) -> BuildResult:
+def build_zim(
+    target: Path, book: ParsedBook, category: str | None = None, subject: str | None = None
+) -> BuildResult:
     """Write ``book`` to ``target``; the archive only appears once verified.
 
     ``category`` overrides the Library-of-Congress shelf label derived from the
@@ -83,7 +85,7 @@ def build_zim(target: Path, book: ParsedBook, category: str | None = None) -> Bu
 
     try:
         with creator:
-            _add_metadata(creator, book, category)
+            _add_metadata(creator, book, category, subject)
             for page in book.pages:
                 creator.add_item(_PageItem(page))
             for asset in book.assets:
@@ -118,7 +120,9 @@ def build_zim(target: Path, book: ParsedBook, category: str | None = None) -> Bu
     )
 
 
-def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = None) -> None:
+def _add_metadata(
+    creator: Creator, book: ParsedBook, category: str | None = None, subject: str | None = None
+) -> None:
     meta = book.meta
     creator.add_metadata(
         "Name",
@@ -133,7 +137,7 @@ def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = Non
     creator.add_metadata("Date", meta.issued)
     creator.add_metadata("Scraper", "alexandria")
     creator.add_metadata("Source", meta.source_url)
-    creator.add_metadata("Tags", tags_for_book(book, category))
+    creator.add_metadata("Tags", tags_for_book(book, category, subject))
     if book.license:
         creator.add_metadata("License", book.license)
     if meta.subjects:
@@ -142,7 +146,7 @@ def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = Non
         creator.add_metadata("Contributor", "; ".join(meta.contributors))
 
 
-def tags_for_book(book: ParsedBook, category: str | None = None) -> str:
+def tags_for_book(book: ParsedBook, category: str | None = None, subject: str | None = None) -> str:
     """Kiwix tag string for ``book``: shelf category, subject tag, then flags.
 
     ``tags_for_book`` is the single source of truth for the tag list, so the
@@ -158,15 +162,16 @@ def tags_for_book(book: ParsedBook, category: str | None = None) -> str:
         # Kiwix hides `_`-prefixed tags on book cards but builds its category
         # dropdown from `_category:`; the public tag makes the shelf visible.
         tags[0:0] = [category, f"_category:{category}"]
-        # A genre override replaces the LCC shelf, so keep the LCC class as a
-        # subject tag. Religion subclasses are tagged religion, not philosophy.
-        subject = natural if natural != category else ""
-        if is_religious(book.meta.lcc):
-            subject = "religion"
-        if subject == category:
-            subject = ""
-        if subject:
-            tags.insert(0, subject)
+    # A genre override replaces the LCC shelf, so keep the LCC class as a
+    # subject tag. An explicit subject wins; religion subclasses get religion.
+    chosen = subject
+    subject = chosen or (natural if natural != category else "")
+    if not chosen and is_religious(book.meta.lcc):
+        subject = "religion"
+    if subject == category:
+        subject = ""
+    if subject:
+        tags.insert(0, subject)
     return ";".join(tags)
 
 

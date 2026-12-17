@@ -9,6 +9,7 @@
 #   html      use a local HTML file instead of downloading the ebook
 #   rdf       use a local RDF metadata file instead of downloading it
 #   modernize rewrite archaic English into modern English (default false)
+#   subject   override the shelf subject tag derived from the RDF classification
 #   build     false keeps the entry but skips it (default true)
 #
 # Books are sorted by id so new entries are easy to place by hand.
@@ -100,6 +101,7 @@ books:
   - id: 132
     title: "The Art of War"  # top-100 #74
     author: "Sun Tzu"
+    subject: history
   - id: 135
     title: "Les Misérables"  # top-100 #80
     author: "Victor Hugo"
@@ -484,6 +486,7 @@ books:
   - id: 2812
     title: "Letters of Marcus Tullius Cicero"
     author: "Marcus Tullius Cicero"
+    subject: classical_literature
   - id: 2814
     title: "Dubliners"  # top-100 #98
     author: "James Joyce"
@@ -516,6 +519,7 @@ books:
   - id: 3330
     title: "The Analects of Confucius"  # rebuild list
     author: "Confucius"
+    subject: philosophy
   - id: 3435
     title: "The Book of the Thousand Nights and a Night — Volume 01 (of 10)"
     author: "Richard Francis Burton"
@@ -1028,6 +1032,7 @@ books:
   - id: 6763
     title: "Aristotle on the art of poetry"
     author: "Aristotle"
+    subject: classical_literature
   - id: 7142
     title: "The History of the Peloponnesian War"  # rebuild list
     author: "Thucydides"
@@ -1389,6 +1394,7 @@ books:
   - id: 46964
     title: "Of Gardens"
     author: "Francis Bacon"
+    subject: science
   - id: 47836
     title: "The Matron's Manual of Midwifery"  # rebuild list
     author: "Frederick Hollick"
@@ -1591,6 +1597,7 @@ books:
   - id: 79588
     title: "Plutarch's Essays and Miscellanies, Vol. 4 (of 5)"
     author: "Plutarch"
+    subject: classical_literature
   - id: 79877
     title: "Seven pillars of wisdom"
     author: "T. E. Lawrence"

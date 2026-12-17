@@ -331,7 +331,7 @@ class Workflow:
             )
             target = self.config.output / zim_filename(spec, meta.title)
             self.log(f"[{spec.book_id}] building {target.name} ({book.section_count} sections)")
-            result = build_zim(target, book, category=spec.genre)
+            result = build_zim(target, book, category=spec.genre, subject=spec.subject)
 
         return BookReport(
             book_id=spec.book_id,
@@ -352,7 +352,7 @@ class Workflow:
         book = _pdf_book(meta, source)
         target = self.config.output / zim_filename(spec, meta.title)
         self.log(f"[{spec.book_id}] building {target.name} from {source.name}")
-        result = build_zim(target, book, category=spec.genre)
+        result = build_zim(target, book, category=spec.genre, subject=spec.subject)
         return BookReport(
             book_id=spec.book_id,
             title=meta.title,

@@ -201,6 +201,7 @@ Each entry accepts optional keys:
 | `rdf`      | Use a local RDF metadata file instead of downloading it                       |
 | `build`    | `false` keeps the entry in the file but skips it (default `true`)             |
 | `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`, `history`, `medicine`, `social_sciences`, `political_science`, `science`, `technology`, `philosophy`, `religion`); overrides the top-level map |
+| `subject`  | Override the subject tag derived from the RDF classification, e.g. fold a one-book class into `classical_literature` |
 
 Entries with `html` or `pdf` may omit `id`; the id is then slugified from
 `title`, and metadata comes from the descriptor instead of RDF. This is how

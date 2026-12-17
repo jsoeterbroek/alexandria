@@ -67,6 +67,7 @@ class BookSpec:
     modernize: bool = False
     build: bool = True
     genre: str | None = None
+    subject: str | None = None
 
 
 @dataclass(frozen=True)
@@ -127,6 +128,11 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
         genre = str(genre).strip()
         if genre not in GENRES:
             raise ConfigError(f"book #{index + 1}: unknown genre {genre!r} (choose from {', '.join(GENRES)})")
+    subject = raw.get("subject")
+    if subject is not None:
+        subject = str(subject).strip()
+        if not subject:
+            raise ConfigError(f"book #{index + 1}: 'subject' must not be empty")
     return BookSpec(
         book_id=book_id,
         title=title_text,
@@ -138,6 +144,7 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
         modernize=modernize,
         build=build,
         genre=genre,
+        subject=subject,
     )
 
 

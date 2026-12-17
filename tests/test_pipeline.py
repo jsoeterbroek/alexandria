@@ -262,6 +262,18 @@ class ClassificationTest(unittest.TestCase):
             "philosophy;_category:philosophy;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
         )
 
+    def test_explicit_subject_overrides_the_lcc_class(self) -> None:
+        book = SimpleNamespace(meta=make_meta(lcc=("PA",)))
+        self.assertEqual(
+            tags_for_book(book, "history", "classical_literature"),
+            "classical_literature;history;_category:history;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+        )
+        uncategorised = SimpleNamespace(meta=make_meta(lcc=()))
+        self.assertEqual(
+            tags_for_book(uncategorised, subject="philosophy"),
+            "philosophy;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
+        )
+
     def test_religious_works_get_a_religion_subject_tag(self) -> None:
         for code in ("BM", "BP", "BQ", "BR", "BS", "BT", "BV", "BX"):
             book = SimpleNamespace(meta=make_meta(lcc=(code,)))
