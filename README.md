@@ -116,6 +116,9 @@ make ocw_list                       # list the courses and their PDF counts
 make sacred                         # convert missing sacred-texts.com books
 make sacred_all                     # rebuild every sacred-texts book
 make sacred_list                    # list the books in input/sacred-texts.yaml
+make resistance                     # pack the resistance reading list into ZIMs
+make resistance_all                 # rebuild every resistance ZIM
+make resistance_list                # list the documents in input/resistance.yaml
 make verify                         # integrity-check output/*.zim
 make check-toc                      # audit every archive's table of contents
 make test                           # offline test suite
@@ -137,6 +140,7 @@ uv run python yt2zim.py --list --descriptor input/youtube.yaml
 uv run python ocw2zim.py --descriptor input/ocw.yaml
 uv run python ocw2zim.py --list --descriptor input/ocw.yaml
 uv run python sacred2zim.py --descriptor input/sacred-texts.yaml
+uv run python resistance2zim.py --descriptor input/resistance.yaml
 ```
 
 ZIM files are written to `output/`, one per book; downloads are cached in
