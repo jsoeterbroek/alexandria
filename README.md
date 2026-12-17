@@ -62,6 +62,15 @@ rsync -a output/book_<hash>_rag_index/ ktemata@ktemata-wifi:/srv/kiwix/zim/book_
 ssh ktemata@ktemata-wifi 'sudo chown -R ktemata:kiwix /srv/kiwix/zim/book_<hash>_rag_index'
 ```
 
+`input/rag-skip.txt` is the do-not-index list: the three giants (survivorlibrary,
+khanacademy, wikipedia_en_all) and the mid-size reference archives (wikisource,
+wikibooks, ifixit, wikiversity, wikipedia medicine). `make rag` and
+`alexandria --rag` refuse those names with a `skip …` line instead of spending
+hours or days embedding them; name one deliberately with
+`RAGFLAGS=--rag-include-skipped` to override. Entries are ZIM file names and
+may be globs (`wikipedia_en_*_maxi_*.zim`); `#` starts a comment. An unreadable
+or missing file disables the list.
+
 `chromadb==1.5.9` is pinned because the index format must open on the device;
 the collection is always `kiwix_chunks`.
 
@@ -101,6 +110,12 @@ make youtube                        # convert missing YouTube playlists (input/y
 make youtube_all                    # rebuild every YouTube playlist ZIM
 make youtube_list                   # list the playlists and their lectures
 make youtube_one URL=<playlist>     # build one playlist or video
+make ocw                            # convert missing MIT OCW courses (input/ocw.yaml)
+make ocw_all                        # rebuild every OCW course ZIM
+make ocw_list                       # list the courses and their PDF counts
+make sacred                         # convert missing sacred-texts.com books
+make sacred_all                     # rebuild every sacred-texts book
+make sacred_list                    # list the books in input/sacred-texts.yaml
 make verify                         # integrity-check output/*.zim
 make check-toc                      # audit every archive's table of contents
 make test                           # offline test suite
@@ -119,6 +134,9 @@ uv run alexandria --library    # writes the eleven genre libraries
 uv run alexandria --verify output/*.zim
 uv run python yt2zim.py --descriptor input/youtube.yaml
 uv run python yt2zim.py --list --descriptor input/youtube.yaml
+uv run python ocw2zim.py --descriptor input/ocw.yaml
+uv run python ocw2zim.py --list --descriptor input/ocw.yaml
+uv run python sacred2zim.py --descriptor input/sacred-texts.yaml
 ```
 
 ZIM files are written to `output/`, one per book; downloads are cached in
@@ -127,6 +145,29 @@ ZIM files are written to `output/`, one per book; downloads are cached in
 YouTube refuses anonymous downloads ("Sign in to confirm you're not a bot"),
 so `input/youtube.yaml` sets `cookies_from_browser` to a browser profile that
 is signed in; `--cookies-from-browser` overrides it.
+
+### Course sites and sacred texts
+
+Three descriptor-driven scripts feed the same `output/` directory and library
+files as the book pipeline:
+
+- `yt2zim.py` — one ZIM per YouTube playlist: a lecture page per video with an
+  embedded `<video>`, thumbnail and subtitles (480p default, `--quality`
+  overrides), plus a course index. `input/youtube.yaml` holds the playlists and
+  their Kiwix shelf.
+- `ocw2zim.py` — MIT OpenCourseWare. Reads the course's download page, fetches
+  the static-site ZIP, rewrites `/courses/<slug>/…` and `/static_shared/…`
+  links to archive paths, adds directory redirects, then downloads the YouTube
+  and archive.org videos the pages reference and swaps them for local players.
+  `cookies_from_browser` in `input/ocw.yaml` is used for the video downloads.
+- `sacred2zim.py` — sacred-texts.com books. The site sits behind Cloudflare, so
+  pages are fetched through curl-cffi's Chrome impersonation; a book is crawled
+  from its landing page, the text article extracted from each page, chapter
+  links rewritten, and the pages packed with a generated index.
+
+Every archive carries `_category:<shelf>` tags, so `make library` groups them
+with the books. `input/rag-skip.txt` lists the multi-GiB reference archives that
+`make rag` refuses to index unless `--rag-include-skipped` is passed.
 
 ### Descriptor
 
