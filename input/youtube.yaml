@@ -49,3 +49,90 @@ playlists:
   - url: "https://www.youtube.com/playlist?list=PLpGHT1n4-mAuVGJ2E1uF9GSwLsx7p1xtm"
     title: "Stanford - Cosmology with Susskind"
     category: science
+  - url: "https://www.youtube.com/playlist?list=PLDhJ2215dEQo"
+    title: "HTME - Will It Sword?"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTS7qCu_rIRjehSivqTE6za"
+    title: "HTME - Marathon Edits"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qS7SGHwdrAMK17fG_Dj-Vz8"
+    title: "HTME - Electronics"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQQnHhs9wwg2jQIYnhHyKrV"
+    title: "HTME - Da Vinci"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qRC_MAQZcVxpjtF7I1-H6Gw"
+    title: "HTME - The Reset"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQMyuzZSZwZdac-oKiRaNj5"
+    title: "HTME - Upcycle"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qSxE7DFGFbUAsNZWAKUFXh8"
+    title: "HTME - Practical: Season 1"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQzekEOqvmLNP10IOpMBggB"
+    title: "HTME - Minisodes"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qSbY3gr_vZnt7iuiVGSUvXX"
+    title: "HTME - Simply Complex Podcast"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qT2wGT1YeUTDoQjmQoQg-S7"
+    title: "HTME - Glass Making Anthology"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qR_JrFZWIIVgYeJg2zukPOE"
+    title: "HTME - Camera"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQr23ZkrjWyMHW2zXoawtan"
+    title: "HTME - Weapons"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQikRyd7lp9Rp5b5PGRAukU"
+    title: "HTME - Toiletries & Cleaners"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qRaf7aH-JV3JqZ_wr-5BaSR"
+    title: "HTME - Cosmetics"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qSOkkXUApOY9D3s4r2D6Iji"
+    title: "HTME - Making Glass with Grant and Cody"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTRDsYPF10t-UCUQT5N_8Hh"
+    title: "HTME - How to Preserve Food"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTNtxjby5Rl_82MLJNN8ZwG"
+    title: "HTME - DIY Tutorials"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQ7fCGvfQk1K6ozMkgHhKRi"
+    title: "HTME - Microscope and Telescope"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQBB0WULFHp3PbFa9csInId"
+    title: "HTME - Eyeglasses"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qR6e9t83tubKpH9Aia-nFRB"
+    title: "HTME - Coffee"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQprWSTyb0uIGu0dTZQpRab"
+    title: "HTME - Mezcal and Tequila"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTv6Tqq5yo1au_iDtJULnAa"
+    title: "HTME - How to Brew Everything"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qRrAZK7eHqso7F4OY3jjXAJ"
+    title: "HTME - Chocolate Bar"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qThAlf5o7WS0fTz1SiNQERf"
+    title: "HTME - Condensed Videos"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQkngX0_oNPTGCW5HKfauQf"
+    title: "HTME - Book"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQ_2dUV-jiQz-DQtZXdeK_d"
+    title: "HTME - Bottle"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTOjFzTMp4-lrQDcjXK9zVR"
+    title: "HTME - Tools"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qSO5XzEa0pOJyXlNVZJBupK"
+    title: "HTME - Sandwich"
+    category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTsKAzCF-GzUn9eoivD8eZL"
+    title: "HTME - Formal Suit"
+    category: technology
