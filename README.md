@@ -165,6 +165,13 @@ files as the book pipeline:
   from its landing page, the text article extracted from each page, chapter
   links rewritten, and the pages packed with a generated index.
 
+`input/resistance.yaml` is a source list only: ten manuals, handbooks and case
+studies with verified PDF or web URLs — the Whole Earth Catalog, The Anarchist
+Cookbook, Steal This Book, Recipes for Disaster, Beautiful Trouble,
+Civilian-Based Defense, Total Resistance, the Minimanual of the Urban Guerrilla,
+the Resistance Operating Concept and MSB's advice page. Each entry records
+format, source, and a note on editions or licensing; no converter reads it yet.
+
 Every archive carries `_category:<shelf>` tags, so `make library` groups them
 with the books. `input/rag-skip.txt` lists the multi-GiB reference archives that
 `make rag` refuses to index unless `--rag-include-skipped` is passed.

@@ -10,7 +10,7 @@ output: output
 cache: cache/resistance
 
 documents:
-  - id: 0001
+  - id: "0001"
     title: "Whole Earth Catalog"
     author: "Stewart Brand"
     year: "1968–1972"
@@ -19,7 +19,7 @@ documents:
     source: archive.org
     note: "Fall 1968 issue, the first; later editions (Last Whole Earth Catalog 1971, supplements 1969–1970) are separate archive.org items."
 
-  - id: 0002
+  - id: "0002"
     title: "The Anarchist Cookbook"
     author: "William Powell"
     year: "1971"
@@ -28,7 +28,7 @@ documents:
     source: archive.org
     note: "Scan of the 1971 edition; the 2015 See Sharp Press rewrite by Keith McHenry is a different book."
 
-  - id: 0003
+  - id: "0003"
     title: "Steal This Book"
     author: "Abbie Hoffman"
     year: "1971"
@@ -37,7 +37,7 @@ documents:
     source: instinct.org
     note: "Pirate Editions text, mirrored from the 1971 original; the host serves plain HTTP."
 
-  - id: 0004
+  - id: "0004"
     title: "Recipes for Disaster: An Anarchist Cookbook"
     author: "CrimethInc. Ex-Workers' Collective"
     year: "2004"
@@ -46,7 +46,7 @@ documents:
     source: archive.org
     note: "Text-layer PDF, 18 MiB; the 158 MiB scan is the same item."
 
-  - id: 0005
+  - id: "0005"
     title: "Beautiful Trouble: A Toolbox for Revolution"
     author: "Andrew Boyd & Dave Oswald Mitchell (eds.)"
     year: "2012"
@@ -55,7 +55,7 @@ documents:
     source: archive.org
     note: "CC BY-NC-SA; the beautifultrouble.org toolbox is the living, revised edition."
 
-  - id: 0006
+  - id: "0006"
     title: "Civilian-Based Defense: A Post-Military Weapons System"
     author: "Gene Sharp, with Bruce Jenkins"
     year: "1990"
@@ -64,7 +64,7 @@ documents:
     source: nonviolent-conflict.org
     note: "Full Princeton University Press text from the Albert Einstein Institution's successor."
 
-  - id: 0007
+  - id: "0007"
     title: "Total Resistance: Swiss Army Guide to Guerrilla Warfare and Underground Operations"
     author: "Major Hans von Dach"
     year: "1957"
@@ -73,7 +73,7 @@ documents:
     source: archive.org
     note: "Paladin Press English translation; 28 MiB scan."
 
-  - id: 0008
+  - id: "0008"
     title: "Minimanual of the Urban Guerrilla"
     author: "Carlos Marighella"
     year: "1969"
@@ -82,7 +82,7 @@ documents:
     source: archive.org
     note: "English translation; the same item also carries French and Portuguese editions."
 
-  - id: 0009
+  - id: "0009"
     title: "Resistance Operating Concept (ROC)"
     author: "Otto C. Fiala (ed.), U.S. Special Operations Command Europe"
     year: "2019"
@@ -91,7 +91,7 @@ documents:
     source: Swedish Defence University (DiVA)
     note: "SOCEUR publication printed by the Swedish Defence University; the colophon reserves reproduction rights, so treat as reference only."
 
-  - id: 0010
+  - id: "0010"
     title: "Advice for Individuals"
     author: "Myndigheten för samhällsskydd och beredskap (MSB)"
     year: "2024"
