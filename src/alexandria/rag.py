@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 
 KIWIXRAG_URL = "https://github.com/brunuff/KiwixRAG"
@@ -28,10 +29,21 @@ CONSTRAINTS = """chromadb<2
 sentence-transformers<7
 tiktoken<1
 """
+SKIP_FILE = Path(__file__).resolve().parents[2] / "input" / "rag-skip.txt"
 
 
 class RagError(RuntimeError):
     """The index could not be built."""
+
+
+def skipped(zim: Path) -> bool:
+    """True when the ZIM is listed in input/rag-skip.txt (globs allowed)."""
+    try:
+        lines = SKIP_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return False
+    patterns = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
+    return any(fnmatch(zim.name, pattern) for pattern in patterns)
 
 
 def index_dir_name(zim: Path, zim_dir: str = DEVICE_ZIM_DIR) -> str:

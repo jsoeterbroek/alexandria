@@ -1,0 +1,18 @@
+# ZIM archives deliberately left out of the RAG index.
+#
+# Each line is a ZIM file name (globs allowed). `alexandria --rag` and
+# `make rag` refuse these unless `--rag-include-skipped` is passed, so a bulk
+# or accidental run cannot spend days embedding a reference archive. Naming
+# one of them with that flag is the "specifically intended" path.
+#
+# The three giants and the mid-size reference sets have hundreds of thousands
+# of articles each; a full pass ran 36 hours and still had not finished.
+
+survivorlibrary.com_en_all_2026-09.zim
+khanacademy_en_all_2023-03.zim
+wikipedia_en_all_maxi_2026-08.zim
+wikisource_en_all_maxi_2026-09.zim
+wikibooks_en_all_maxi_2026-10.zim
+ifixit_en_all_2025-12.zim
+wikiversity_en_all_maxi_2026-11.zim
+wikipedia_en_medicine_maxi_2026-10.zim

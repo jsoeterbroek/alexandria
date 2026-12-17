@@ -13,7 +13,7 @@ from .collections import GENRES
 from .config import ConfigError, load_config
 from .library import write_library
 from .net import Fetcher
-from .rag import RagError, index_dir_name, install, install_hint
+from .rag import RagError, index_dir_name, install, install_hint, skipped
 from .rag import build as build_rag
 from .toc import TocIssue, audit_archive, compare_with_online, entries_from_archive, online_contents
 from .workflow import Workflow
@@ -99,6 +99,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="with --rag: only entries whose extracted text contains SUBSTR (repeatable)",
     )
     parser.add_argument("--rag-limit", type=int, default=0, metavar="N", help="with --rag: index at most N entries")
+    parser.add_argument(
+        "--rag-include-skipped",
+        action="store_true",
+        help="with --rag: index a ZIM listed in input/rag-skip.txt",
+    )
     parser.add_argument(
         "--rag-host",
         metavar="[USER@]HOST",
@@ -207,6 +212,9 @@ def _rag(args) -> int:
     cache = args.rag_cache or Path("cache/rag")
     failures = 0
     for zim in args.rag:
+        if skipped(Path(zim)) and not args.rag_include_skipped:
+            print(f"skip {zim}: listed in input/rag-skip.txt (add --rag-include-skipped to build it)")
+            continue
         try:
             built = build_rag(
                 zim,

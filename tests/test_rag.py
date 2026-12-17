@@ -66,6 +66,31 @@ class ListingTests(unittest.TestCase):
         self.assertEqual(entries[0][2], "application/pdf")
 
 
+class SkipListTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.skip_file = Path(self.tmp.name) / "rag-skip.txt"
+        self.skip_file.write_text(
+            "# comment\nsurvivorlibrary.com_en_all_2026-09.zim\nwikipedia_en_*_maxi_*.zim\n",
+            encoding="utf-8",
+        )
+        self.patch = mock.patch.object(rag, "SKIP_FILE", self.skip_file)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+
+    def test_exact_and_glob_names_are_skipped(self):
+        self.assertTrue(rag.skipped(Path("output/survivorlibrary.com_en_all_2026-09.zim")))
+        self.assertTrue(rag.skipped(Path("output/wikipedia_en_all_maxi_2026-08.zim")))
+
+    def test_other_archives_are_not_skipped(self):
+        self.assertFalse(rag.skipped(Path("output/gutenberg-11-the-king-james-bible.zim")))
+
+    def test_missing_file_means_nothing_is_skipped(self):
+        self.skip_file.unlink()
+        self.assertFalse(rag.skipped(Path("output/survivorlibrary.com_en_all_2026-09.zim")))
+
+
 class VttTextTests(unittest.TestCase):
     def test_cues_become_plain_text_without_repeats(self):
         raw = (
