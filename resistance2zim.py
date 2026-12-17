@@ -170,6 +170,7 @@ def index_html(doc: Document, text: str = "", has_pdf: bool = False) -> str:
 {link}
 <p><small>{escape(doc.source)} — <a href="{escape(doc.url)}">{escape(urlparse(doc.url).netloc)}</a></small></p>
 <p><small>{escape(doc.note)}</small></p>
+{paragraphs(text) if text else "<p><em>No text layer in this PDF.</em></p>"}
 </body></html>
 """
 

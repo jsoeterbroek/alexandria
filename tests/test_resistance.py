@@ -11,6 +11,12 @@ import resistance2zim
 class NamingTests(unittest.TestCase):
     def test_slug_and_archive_name(self):
         doc = resistance2zim.Document(
+            id="0003",
+            title="Steal This Book",
+            author="Abbie Hoffman",
+            year="1971",
+            format="pdf",
+            url="http://example/x.pdf",
         )
         self.assertEqual(resistance2zim.zim_name(doc), "resistance-0003-steal-this-book.zim")
         self.assertEqual(resistance2zim.slug("The Anarchist Cookbook (1971)"), "the-anarchist-cookbook-1971")
