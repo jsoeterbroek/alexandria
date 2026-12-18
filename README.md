@@ -174,7 +174,9 @@ studies with verified PDF or web URLs — the Whole Earth Catalog, The Anarchist
 Cookbook, Steal This Book, Recipes for Disaster, Beautiful Trouble,
 Civilian-Based Defense, Total Resistance, the Minimanual of the Urban Guerrilla,
 the Resistance Operating Concept and MSB's advice page. Each entry records
-format, source, and a note on editions or licensing; no converter reads it yet.
+format, source, and a note on editions or licensing. `resistance2zim.py` packs
+each entry as `resistance-<id>-<slug>.zim`: the PDF plus an index page carrying
+its extracted text, or the fetched web page.
 
 Every archive carries `_category:<shelf>` tags, so `make library` groups them
 with the books. `input/rag-skip.txt` lists the multi-GiB reference archives that
