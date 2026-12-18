@@ -1192,6 +1192,9 @@ books:
   - id: 19950
     title: "Summa Theologica, Part 3, Tertia Pars"
     author: "Thomas Aquinas"
+  - id: 20122
+    title: "The Queen's Necklace"
+    author: "Alexandre Dumas and Auguste Maquet"
   - id: 20203
     title: "Autobiography of Benjamin Franklin"  # top-100 #77
     author: "Benjamin Franklin"
@@ -1236,6 +1239,9 @@ books:
   - id: 26095
     title: "The Athenian Constitution"
     author: "Aristotle"
+  - id: 26159
+    title: "Past and Present"
+    author: "Thomas Carlyle"
   - id: 26471
     title: "Spoon River Anthology"  # top-100 #71
     author: "Edgar Lee Masters"
@@ -1519,6 +1525,9 @@ books:
   - id: 70652
     title: "At the mountains of madness"
     author: "H. P. Lovecraft"
+  - id: 70719
+    title: "Memoirs of Arsène Lupin"
+    author: "Maurice Leblanc"
   - id: 70850
     title: "Ptolemy's Tetrabiblos"
     author: "Ptolemy"
@@ -1831,8 +1840,11 @@ genres:
     - 2027
     - 2428
     - 12194
+    - 20122
     - 40813
     - 47935
+    - 70719
+    - 26159
   gothic_scifi:
     - 35
     - 36
