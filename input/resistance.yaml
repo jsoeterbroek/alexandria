@@ -99,3 +99,30 @@ documents:
     url: "https://www.mcf.se/en/advice-for-individuals/"
     source: mcf.se
     note: "Web page, no PDF edition; MSB's crisis-preparedness advice for households, in English."
+
+  - id: "0011"
+    title: "FM 31-21: Organization and Conduct of Guerrilla Warfare"
+    author: "U.S. Department of the Army"
+    year: "1951"
+    format: pdf
+    url: "https://archive.org/download/fm-31-21-organization-and-conduct-of-guerilla-warfare-1951/FM%2031-21%20Organization%20And%20Conduct%20Of%20Guerilla%20Warfare%20%201951.pdf"
+    source: archive.org
+    note: "1.5 MiB field manual, 1951; superseded by later doctrine but the classic U.S. text."
+
+  - id: "0012"
+    title: "The Reluctant Partisan, Vol. 1: The Guerrilla"
+    author: "John Mosby"
+    year: "2014"
+    format: pdf
+    url: "https://archive.org/download/the-reluctant-partisan-vol.-1-2-john-mosby/The%20Reluctant%20Partisan%20Vol.1-%20The%20Guerrilla%20-%20John%20Mosby.pdf"
+    source: archive.org
+    note: "78 MiB scan; both volumes share one archive.org item."
+
+  - id: "0013"
+    title: "The Reluctant Partisan, Vol. 2: The Underground"
+    author: "John Mosby"
+    year: "2017"
+    format: pdf
+    url: "https://archive.org/download/the-reluctant-partisan-vol.-1-2-john-mosby/The%20Reluctant%20Partisan%20Vol.%202-%20The%20Underground%20An%20unconventional%20Approach%20to%20Surviving%20the%20collapse%20of%20Society%20-%20John%20Mosby.pdf"
+    source: archive.org
+    note: "81 MiB scan; the two PDFs sit beside each other in the item."
