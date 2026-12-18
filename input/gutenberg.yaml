@@ -1293,6 +1293,9 @@ books:
   - id: 36034
     title: "White nights, and other stories"  # top-100 #91
     author: "Fyodor Dostoevsky"
+  - id: 36098
+    title: "The Flowers of Evil"
+    author: "Charles Baudelaire"
   - id: 37090
     title: "Our Knowledge of the External World as a Field for Scientific Method in Philosophy"
     author: "Bertrand Russell"
@@ -1845,6 +1848,7 @@ genres:
     - 47935
     - 70719
     - 26159
+    - 36098
   gothic_scifi:
     - 35
     - 36
