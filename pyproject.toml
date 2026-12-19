@@ -17,6 +17,7 @@ dependencies = [
     "pylatexenc>=2.11",
     "pypdf>=6.21.4",
     "pyyaml>=6.0.3",
+    "secretstorage>=3.5.0",
 ]
 
 [project.scripts]
