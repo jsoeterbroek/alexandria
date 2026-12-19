@@ -10,7 +10,7 @@ cache: cache/ocw
 
 # Videos referenced by the course pages (YouTube embeds, archive.org MP4s) are
 # downloaded and embedded; YouTube needs a signed-in browser profile.
-cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
+cookies_from_browser: chromium+gnomekeyring
 
 courses:
   - url: "https://ocw.mit.edu/courses/sts-310-history-of-science-fall-2015/"

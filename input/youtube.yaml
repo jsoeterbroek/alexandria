@@ -16,7 +16,7 @@
 
 output: output
 cache: cache/youtube
-cookies_from_browser: "chrome:~/Library/Application Support/Google/Chrome Canary"
+cookies_from_browser: chromium+gnomekeyring
 
 playlists:
   - url: "https://www.youtube.com/playlist?list=PL6EF60E1027E1A10B"
