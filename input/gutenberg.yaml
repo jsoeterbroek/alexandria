@@ -1471,6 +1471,9 @@ books:
   - id: 62858
     title: "Selected Essays of Plutarch, Vol. 2"
     author: "Plutarch"
+  - id: 63300
+    title: "Life of Pythagoras"
+    author: "Iamblichus"
   - id: 63532
     title: "Within a Budding Grove"
     author: "Marcel Proust"
@@ -2069,6 +2072,7 @@ genres:
     - 3600
     - 30201
     - 36120
+    - 63300
   science:
     - 1228
     - 7825
