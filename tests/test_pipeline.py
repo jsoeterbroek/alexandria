@@ -33,7 +33,18 @@ from alexandria.classification import category_for, category_from_tags
 from alexandria.cli import main
 from alexandria.collections import COLLECTIONS
 from alexandria.config import BookSpec, Config, ConfigError, load_config
-from alexandria.document import MAX_ARTICLE_BYTES, MAX_TITLE_LENGTH, ContentsBlock, ContentsEntry, parse_book
+from alexandria.document import (
+    MAX_ARTICLE_BYTES,
+    MAX_TITLE_LENGTH,
+    ContentsBlock,
+    ContentsEntry,
+    _assign_paths,
+    _collect_toc,
+    _content_nodes,
+    _declared_contents,
+    _split_sections,
+    parse_book,
+)
 from alexandria.fallback import FallbackEdition, _pick, parse_pga_catalog
 from alexandria.formats import epub_to_html, tex_to_html, text_to_html
 from alexandria.gutenberg import GutenbergError, iso639_3, load_rdf, site_status
@@ -747,6 +758,56 @@ class ContentsPageTest(unittest.TestCase):
         self.assertEqual(chapters[0].title, "I How the hero was born")
         self.assertIn("Born under a lucky star", chapters[0].body)
         self.assertNotIn("He travelled far", chapters[0].body)
+
+    def _toc_titles(self, html: str) -> list[str]:
+        soup = BeautifulSoup(html, "html.parser")
+        nodes = _content_nodes(soup)
+        contents = _declared_contents(soup, nodes)
+        sections = _split_sections(nodes, contents)
+        _assign_paths(sections)
+        return [entry.title for entry in _collect_toc(sections, contents)]
+
+    def test_two_entry_contents_with_one_long_chapter(self) -> None:
+        """Germania (2995): two entries, the last starting early in the book."""
+        html = (
+            """<html><body><h1>Germany</h1><h2>Contents</h2>
+        <p><a href="#n">INTRODUCTORY NOTE</a></p><p><a href="#t"><b>TACITUS ON GERMANY</b></a></p>
+        <p><a id="n"></a></p><h2>INTRODUCTORY NOTE</h2><p>The dates are uncertain.</p>
+        <p><a id="t"></a></p><h2>TACITUS ON GERMANY</h2>"""
+            + "<p>Long text.</p>" * 60
+            + "</body></html>"
+        )
+        self.assertEqual(self._toc_titles(html), ["Front matter", "INTRODUCTORY NOTE", "TACITUS ON GERMANY"])
+
+    def test_contents_label_set_as_plain_text(self) -> None:
+        """Kierkegaard (60333): CONTENTS is a line of a paragraph, chapters have numbered parts."""
+        html = """<html><body><h2>SELECTIONS</h2>
+        <p><a id="CONTENTS"></a>CONTENTS<br><a href="#i">INTRODUCTION I</a><br>
+        <a href="#d">DIAPSALMATA</a><br><a href="#f">FEAR AND TREMBLING</a></p>
+        <h4><a id="i">INTRODUCTION I</a></h4><p>Creditable.</p>
+        <h4><a id="d">DIAPSALMATA</a></h4><p>What is a poet?</p>
+        <h4><a id="f">FEAR AND TREMBLING</a></h4><h4>INTRODUCTION II</h4><p>Our age.</p>
+        <h4>I</h4><p>And God tempted Abraham.</p><h4>II</h4><p>Early morning.</p></body></html>"""
+        self.assertEqual(
+            self._toc_titles(html), ["Front matter", "INTRODUCTION I", "DIAPSALMATA", "FEAR AND TREMBLING"]
+        )
+
+    def test_contents_links_to_the_heading_itself(self) -> None:
+        """Human, All Too Human (38145): the heading carries the id."""
+        html = """<html><body><h2>CONTENTS</h2><p><a href="#a">MORALS</a></p><p><a href="#b">RELIGION</a></p>
+        <h2 id="a">MORALS</h2><h3>1</h3><p>One.</p><h2 id="b">RELIGION</h2><h3>2</h3><p>Two.</p></body></html>"""
+        self.assertEqual(self._toc_titles(html), ["Front matter", "MORALS", "RELIGION"])
+
+    def test_loose_text_survives_splitting_a_wrapper(self) -> None:
+        """Phaedo (13726): the speakers are bare text inside the chapter wrapper."""
+        soup = BeautifulSoup(
+            """<html><body><div>loose opening <h2>Chapter I</h2>SPEAKERS, SOCRATES.<p>One.</p>
+            <h2>Chapter II</h2><p>Two.</p></div></body></html>""",
+            "html.parser",
+        )
+        sections = _split_sections(_content_nodes(soup))
+        text = " ".join(node.get_text(" ", strip=True) for section in sections for node in section.nodes)
+        self.assertEqual(text, "loose opening Chapter I SPEAKERS, SOCRATES. One. Chapter II Two.")
 
     def test_nested_volume_wrappers_split_at_the_volumes_chapters(self) -> None:
         html = """<html><body><h1>Stories</h1>

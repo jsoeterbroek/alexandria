@@ -10,7 +10,8 @@ when the ebook has one. This module checks the result:
   anchor inside it when the entry names one;
 * no entry is a placeholder (``[Pg 12]``, ``ibid``, ``Untitled``) and no two
   entries are identical;
-* the index covers every article after the front matter, once each;
+* the index covers every article after the front matter, once each (an oversized
+  chapter's continuation pages count as part of the chapter);
 * nesting never skips a level;
 * the entries match the edition currently published on gutenberg.org, so a
   stale cached download cannot silently produce the wrong structure.
@@ -105,9 +106,16 @@ def audit_archive(archive: Archive) -> list[TocIssue]:
         if count > 1:
             issues.append(TocIssue("error", f"{title!r} listed {count} times ({href})"))
 
-    for path, entry in pages.items():
-        if path == "index.html" or path in linked:
+    previous_title: str | None = None
+    for path, entry in sorted(pages.items()):
+        if path == "index.html":
             continue
+        # A chapter too large for one article continues under the same title;
+        # the printed contents lists it once.
+        if path in linked or entry.title == previous_title:
+            previous_title = entry.title
+            continue
+        previous_title = None
         issues.append(TocIssue("error", f"article {path} ({entry.title!r}) is missing from the table of contents"))
     return issues
 

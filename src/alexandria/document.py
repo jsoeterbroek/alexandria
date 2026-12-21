@@ -22,7 +22,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 from PIL import Image, ImageOps
 
 from .archaic import modernize_soup
@@ -71,6 +71,13 @@ _ROMAN_RE = re.compile(r"^\s*[IVXLCDM]+\.?\s*$", re.IGNORECASE)
 # "CONTENTS", "CONTENTS.", "BOOKS", "Contents of the First Volume",
 # "Table of Contents for Ebooks 731-736".
 _CONTENTS_RE = re.compile(r"^\s*(?:table\s+of\s+)?(?:contents|books)\b", re.IGNORECASE)
+# A contents label set as ordinary text ("<p><b>CONTENTS</b>") must be the whole
+# line; prose that merely starts with the word is not a contents page.
+_CONTENTS_LINE_RE = re.compile(
+    r"^\s*(?:the\s+)?(?:table\s+of\s+)?contents(?:\s+of\s+(?:the\s+)?[\w\s.]{1,40})?[\s.:]*$",
+    re.IGNORECASE,
+)
+_LISTING_END_RE = re.compile(r"^\s*(?:list\s+of\s+)?(?:illustrations|plates|maps|footnotes)[\s.:]*$", re.IGNORECASE)
 _DEPTH = {"part": 0, "volume": 0, "book": 1, "section": 1}
 _TOC_DEPTH = {
     "part": 0,
@@ -330,11 +337,26 @@ def _is_contents_heading(node: Tag) -> bool:
     return node.name in _HEADINGS and bool(_CONTENTS_RE.match(_heading_text(node)))
 
 
+def _contents_markers(soup: BeautifulSoup) -> list[Tag]:
+    """Elements that label a contents page, in document order.
+
+    Most ebooks use a heading, but many set the label as styled text
+    (``<p><b>CONTENTS</b></p>``, or a bare first line above the links).
+    """
+    markers: dict[int, Tag] = {id(node): node for node in soup.find_all(_HEADINGS) if _is_contents_heading(node)}
+    for text in soup.find_all(string=_CONTENTS_LINE_RE):
+        parent = text.parent
+        if parent is None or text.find_parent([*_HEADINGS, "title"]) or text.find_parent("a", href=True):
+            continue
+        markers.setdefault(id(parent), parent)
+    return list(markers.values())
+
+
 def _clean_label(text: str) -> str:
     text = re.sub(r"\[Pg[^\]]*\]", " ", text)
     text = re.sub(r"\bPage\s+[\divxlcdm]+\b", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"\s+", " ", text).strip()
-    return re.sub(r"[\s.,;:—–-]+$", "", text)
+    return re.sub(r"[\s.,;:•—–-]+$", "", text)
 
 
 _TOC_CELL_RE = re.compile(
@@ -377,6 +399,18 @@ def _inline_tail(link: Tag) -> str:
     return _clean_label(" ".join(parts))
 
 
+def _inline_lead(link: Tag) -> str:
+    """Text before a page-number link on the same line ("Preface . . . <a>5</a>")."""
+    parts: list[str] = []
+    for sibling in link.previous_siblings:
+        if isinstance(sibling, Tag) and (sibling.name in ("br", "a") or sibling.find("a", href=True)):
+            break
+        parts.insert(0, sibling.get_text(" ", strip=True) if isinstance(sibling, Tag) else str(sibling))
+        if sum(len(part) for part in parts) > MAX_TITLE_LENGTH:
+            return ""
+    return _clean_label(" ".join(parts))
+
+
 def _is_division_link(link: Tag, title: str) -> bool:
     """True when a contents line labels a part/volume rather than a chapter.
 
@@ -390,8 +424,14 @@ def _is_division_link(link: Tag, title: str) -> bool:
 
 
 def _entries_between(heading: Tag) -> tuple[list[tuple[str, str, int, bool]], set[int]]:
-    """``(fragment, title, depth, division)`` for the links under ``heading``."""
-    level = int(heading.name[1])
+    """``(fragment, title, depth, division)`` for the links under ``heading``.
+
+    The listing ends at the next heading of the same rank or at the first linked
+    chapter. A label set as plain text has no rank; its listing also ends at a
+    list of illustrations.
+    """
+    level = int(heading.name[1]) if heading.name in _HEADINGS else 0
+    linked: set[str] = set()
     found: list[tuple[str, str, int, bool]] = []
     region: set[int] = set()
     for element in heading.find_all_next():
@@ -399,26 +439,45 @@ def _entries_between(heading: Tag) -> tuple[list[tuple[str, str, int, bool]], se
             continue
         if element.name in _HEADINGS and int(element.name[1]) <= level:
             break
+        if element.get("id") in linked or element.get("name") in linked:
+            break
+        if (
+            not level
+            and found
+            and element.name in (*_HEADINGS, "p", "div", "b")
+            and not element.find("a", href=True)
+            and not element.find_parent("a", href=True)
+            and _LISTING_END_RE.match(element.get_text(" "))
+        ):
+            break
         region.add(id(element))
         href = (element.get("href") or "").strip() if element.name == "a" else ""
         if not href.startswith("#"):
             continue
+        if {"fnanchor", "footnote"} & set(element.get("class") or []):
+            continue
         fragment = href[1:]
+        if _NOTE_ANCHOR_RE.match(fragment):
+            continue
         label = _row_label(element)
+        if re.fullmatch(r"\d+|[ivxlc]+", label):
+            label = _inline_lead(element)
         if len(re.findall(r"[A-Za-z]", label)) < 3:
             # "I. </a> THE THREE METAMORPHOSES." puts the title outside the link.
             tail = _inline_tail(element)
             if tail:
                 label = _clean_label(f"{label} {tail}" if label else tail)
-        if not fragment or not label or _PLACEHOLDER_RE.match(label):
+        if not fragment or not label or _PLACEHOLDER_RE.match(label) or _CONTENTS_LINE_RE.match(label):
             continue
         if re.fullmatch(r"[IVXLCDM]+\.?", label):
             # "III. </a> BACKWORLDSMEN." on a separate line: the title follows.
             label = _clean_label(f"{label} {_inline_tail(element)}")
+        linked.add(fragment)
         found.append((fragment, label, _title_depth(label), _is_division_link(element, label)))
     return found, region
 
 
+_NOTE_ANCHOR_RE = re.compile(r"^(?:link)?(?:footnote|fnanchor|fn|note)[\W_]*\d", re.IGNORECASE)
 _PLACEHOLDER_RE = re.compile(r"^(?:ibid|page\s+[\divxlcdm]+|\d+|\[\d+\])$", re.IGNORECASE)
 
 
@@ -461,7 +520,7 @@ def _resolve_entry(
     anchor = anchors.get(fragment)
     if anchor is None:
         return None
-    for parent in anchor.parents:
+    for parent in [anchor, *anchor.parents]:
         if parent.name in _HEADINGS:
             return parent
     # The anchor often sits below its chapter heading, inside the same wrapper
@@ -487,7 +546,40 @@ def _resolve_entry(
                 return current
             if fallback is None and _is_section_head(current):
                 fallback = current
-    return fallback
+    return fallback or _plain_target(anchor, fragment, title)
+
+
+_PAGE_ANCHOR_RE = re.compile(r"^(?:page|pg|p)[_-]?[\divxlcdm]+$", re.IGNORECASE)
+_PAGE_LABEL_RE = re.compile(r"^\W*(?:page|pg|p)?\W*[\divxlcdm]+\W*$", re.IGNORECASE)
+_BLOCKS = ("p", "div", "blockquote", "center", "table", "pre")
+
+
+def _plain_target(anchor: Tag, fragment: str, title: str) -> Tag | None:
+    """Block that opens a chapter whose title is not marked up as a heading.
+
+    The anchor's own block, or one of the next few, qualifies when it starts
+    with the entry's title. Failing that the link is trusted when its anchor
+    wraps a label or opens its block; a page-number anchor only says which page
+    the chapter is on, and splitting there could cut mid-text.
+    """
+    block = anchor if anchor.name in _BLOCKS else anchor.find_parent(_BLOCKS)
+    candidates = [block] if block is not None else []
+    candidates.extend(anchor.find_all_next([*_HEADINGS, *_BLOCKS], limit=4))
+    wanted = _norm_title(title)
+    for candidate in candidates:
+        text = candidate.get_text(" ", strip=True)[: len(title) * 2 + 80]
+        if wanted and _norm_title(text).startswith(wanted):
+            return candidate
+    if block is None:
+        return None
+    label = anchor.get_text(" ", strip=True)
+    opening = block.get_text(" ", strip=True)
+    if anchor.name == "a" and re.search(r"[A-Za-z]{2}", label) and not _PAGE_LABEL_RE.match(label):
+        return block if opening.startswith(label) else None
+    if _PAGE_ANCHOR_RE.match(fragment):
+        return None
+    before = anchor.find_previous(string=lambda text: bool(text.strip()))
+    return block if before is None or block not in before.parents else None
 
 
 def _declared_contents(soup: BeautifulSoup, nodes: list[Tag]) -> ContentsBlock | None:
@@ -513,15 +605,16 @@ def _declared_contents(soup: BeautifulSoup, nodes: list[Tag]) -> ContentsBlock |
         return id(element) in content or any(id(parent) in content for parent in element.parents)
 
     blocks: list[ContentsBlock] = []
-    for heading in soup.find_all(_HEADINGS):
-        if not _is_contents_heading(heading):
-            continue
+    for heading in _contents_markers(soup):
         raw, region = _entries_between(heading)
-        if len(raw) < 3:
+        raw = [row for row in raw if row[0] in anchors]
+        if len(raw) < 2:
             continue
-        bounds = [order.get(id(anchors[row[0]]), -1) for row in raw]
-        if any(bound < 0 for bound in bounds):
+        # An A–Z jump bar over an alphabetical list is not a list of chapters.
+        letters = [row[1] for row in raw if re.fullmatch(r"[A-Z]", row[1])]
+        if len(letters) * 2 > len(raw) and not all(_ROMAN_RE.match(letter) for letter in letters):
             continue
+        bounds = [order[id(anchors[row[0]])] for row in raw]
         entries: list[ContentsEntry] = []
         for index, (fragment, title, depth, division) in enumerate(raw):
             window = (bounds[index], bounds[index + 1] if index + 1 < len(bounds) else len(order))
@@ -531,30 +624,40 @@ def _declared_contents(soup: BeautifulSoup, nodes: list[Tag]) -> ContentsBlock |
             if target is None or not in_body(target) or any(entry.target is target for entry in entries):
                 continue
             entries.append(ContentsEntry(title=title, depth=depth, target=target, division=division))
-        if len(entries) < 3:
+        # A list that mostly fails to resolve would leave holes in the index.
+        if len(entries) < 2 or len(entries) * 2 < len({row[0] for row in raw}):
             continue
         positions = [order[id(entry.target)] for entry in entries]
-        if any(later < earlier for earlier, later in zip(positions, positions[1:], strict=False)):
+        # Tolerate a stray line out of place (a half-title listed after the
+        # preface it precedes), but not a list in some other order.
+        backward = sum(later < earlier for earlier, later in zip(positions, positions[1:], strict=False))
+        if backward * 3 > len(positions):
             continue
         # Links that all point inside the listing itself are an index of its own
         # page numbers, not a table of contents (Gutenberg prints an alphabetical
         # index beside Maupassant's real contents).
         if all(id(entry.target) in region for entry in entries):
             continue
-        if positions[-1] < len(order) * 0.4:
+        if max(positions) < len(order) * 0.4 and _headings_follow(entries, nodes, order):
             continue
         blocks.append(ContentsBlock(heading=_heading_text(heading), entries=entries))
 
     # A multi-volume ebook prints one contents page per volume (Don Quixote);
     # together they describe the book, and they must not overlap.
-    blocks.sort(key=lambda block: order[id(block.entries[0].target)])
+    def span(block: ContentsBlock) -> tuple[int, int]:
+        places = [order[id(entry.target)] for entry in block.entries]
+        return min(places), max(places)
+
+    blocks.sort(key=lambda block: (span(block)[0], -len(block.entries)))
     merged: list[ContentsEntry] = []
+    covered = -1
     for block in blocks:
-        first = order[id(block.entries[0].target)]
-        if merged and first <= order[id(merged[-1].target)]:
+        first, last = span(block)
+        if first <= covered:
             continue
+        covered = last
         merged.extend(block.entries)
-    if len(merged) < 3:
+    if len(merged) < 2:
         return None
     seen: set[int] = set()
     unique: list[ContentsEntry] = []
@@ -564,6 +667,25 @@ def _declared_contents(soup: BeautifulSoup, nodes: list[Tag]) -> ContentsBlock |
         seen.add(id(entry.target))
         unique.append(entry)
     return ContentsBlock(heading=blocks[0].heading if blocks else "", entries=_depth_entries(unique))
+
+
+def _headings_follow(entries: list[ContentsEntry], nodes: list[Tag], order: dict[int, int]) -> bool:
+    """True when chapters continue after the last entry of a contents page.
+
+    A list that stops early while chapters of the same rank go on covers only
+    the front matter; one whose last entry is simply long (Germania) is whole.
+    """
+    last = max((entry.target for entry in entries), key=lambda target: order[id(target)])
+    rank = last.name if last.name in _HEADINGS else _HEADINGS[-1]
+    following = sum(
+        node.name in _HEADINGS
+        and node.name <= rank
+        and order[id(node)] > order[id(last)]
+        and _is_section_head(node)
+        and not _ROMAN_RE.match(_heading_text(node))
+        for node in _descendants(nodes)
+    )
+    return following > 1  # a lone appendix after the last entry is no chapter run
 
 
 def _depth_entries(entries: list[ContentsEntry]) -> list[ContentsEntry]:
@@ -598,7 +720,7 @@ def _article_starts(nodes: list[Tag], contents: ContentsBlock | None) -> dict[in
         for entry in contents.entries:
             owner = _chapter_owner(entry.target, declared)
             starts[id(owner)] = owner
-        first = _document_order(contents.entries[0].target)
+        first = min(_document_order(entry.target) for entry in contents.entries)
         for node in _descendants(nodes):
             if not _is_chapter_div(node) or id(node) in starts:
                 continue
@@ -858,6 +980,14 @@ def _node_size(node: Tag) -> int:
 
 
 def _element_children(node: Tag) -> list[Tag]:
+    """Child elements of a node about to be split, with loose text kept.
+
+    Text set directly inside a wrapper has no element of its own and would be
+    lost when the wrapper is rebuilt around its children, so it gets a span.
+    """
+    for child in list(node.children):
+        if type(child) is NavigableString and child.strip():
+            child.wrap(Tag(name="span"))
     return [child for child in node.children if isinstance(child, Tag)]
 
 
