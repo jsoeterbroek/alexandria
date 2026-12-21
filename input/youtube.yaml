@@ -82,9 +82,9 @@ playlists:
   #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qR_JrFZWIIVgYeJg2zukPOE"
   #  title: "HTME - Camera"
   #  category: technology
-  #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQr23ZkrjWyMHW2zXoawtan"
-  #  title: "HTME - Weapons"
-  #  category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQr23ZkrjWyMHW2zXoawtan"
+    title: "HTME - Weapons"
+    category: technology
   #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQikRyd7lp9Rp5b5PGRAukU"
   #  title: "HTME - Toiletries & Cleaners"
   #  category: technology
@@ -97,9 +97,9 @@ playlists:
   - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTRDsYPF10t-UCUQT5N_8Hh"
     title: "HTME - How to Preserve Food"
     category: technology
-  #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTNtxjby5Rl_82MLJNN8ZwG"
-  #  title: "HTME - DIY Tutorials"
-  #  category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTNtxjby5Rl_82MLJNN8ZwG"
+    title: "HTME - DIY Tutorials"
+    category: technology
   #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQ7fCGvfQk1K6ozMkgHhKRi"
   #  title: "HTME - Microscope and Telescope"
   #  category: technology
@@ -127,9 +127,9 @@ playlists:
   #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qQ_2dUV-jiQz-DQtZXdeK_d"
   #  title: "HTME - Bottle"
   #  category: technology
-  #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTOjFzTMp4-lrQDcjXK9zVR"
-  #  title: "HTME - Tools"
-  #  category: technology
+  - url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qTOjFzTMp4-lrQDcjXK9zVR"
+    title: "HTME - Tools"
+    category: technology
   #- url: "https://www.youtube.com/playlist?list=PLLXfVEsLI-qSO5XzEa0pOJyXlNVZJBupK"
   #  title: "HTME - Sandwich"
   #  category: technology
