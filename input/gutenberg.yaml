@@ -1466,6 +1466,9 @@ books:
   - id: 55731
     title: "The Philosophy of Fine Art, Volume 4 of 4"
     author: "Georg Wilhelm Friedrich Hegel"
+  - id: 55738
+    title: "The Genetic Effects of Radiation"
+    author: "Isaac Asimov & Theodosius Dobzhansky"
   - id: 57333
     title: "Short Stories"
     author: "Anton Chekhov"
@@ -2111,6 +2114,7 @@ genres:
     - 76392
     - 944
     - 14565
+    - 55738
   technology:
     - 20763
     - 24076
