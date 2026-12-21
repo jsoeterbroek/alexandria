@@ -1378,6 +1378,15 @@ books:
   - id: 44318
     title: "The History of Rome, Books 37 to the End"
     author: "Livy"
+  - id: 44884
+    title: "The Geography of Strabo, Volume 1 (of 3)"
+    author: "Strabo"
+  - id: 44885
+    title: "The Geography of Strabo, Volume 2 (of 3)"
+    author: "Strabo"
+  - id: 44886
+    title: "The Geography of Strabo, Volume 3 (of 3)"
+    author: "Strabo"
   - id: 45188
     title: "The International Development of China"  # top-100 #84
     author: "Sun Yat-sen"
@@ -1940,6 +1949,9 @@ genres:
     - 44126
     - 44315
     - 44318
+    - 44884
+    - 44885
+    - 44886
     - 48870
     - 57513
     - 65404
