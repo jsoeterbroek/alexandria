@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Pack the documents in input/resistance.yaml into one ZIM each.
 
-PDFs are stored as `document.pdf` and, when a text layer exists, rendered into
-the archive's `index.html` so the prose is searchable and readable offline. A
-`format: web` entry is fetched and packed as `index.html`. Both paths get an
-index page with title, author, year, source and note.
+PDFs are stored as `document.pdf`, linked from the archive's `index.html`. Text
+extracted from a PDF has no usable layout, so it is never shown; it only feeds
+the full-text index, which keeps the document searchable. A `format: web`
+entry is fetched and packed as `index.html`. Both paths get an index page with
+title, author, year, source and note.
 
     python resistance2zim.py --descriptor input/resistance.yaml
     python resistance2zim.py --list --descriptor input/resistance.yaml
@@ -25,7 +26,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
-from libzim.writer import Creator, FileProvider, Hint, Item, StringProvider
+from libzim.writer import Creator, FileProvider, Hint, IndexData, Item, StringProvider
 from pypdf import PdfReader
 
 CATEGORY = "political_science"
@@ -59,9 +60,37 @@ class DocumentError(ValueError):
     pass
 
 
+class _SearchText(IndexData):
+    """Full-text index content that is not part of the displayed page."""
+
+    def __init__(self, title: str, text: str) -> None:
+        super().__init__()
+        self._title, self._text = title, text
+
+    def has_indexdata(self) -> bool:
+        return True
+
+    def get_title(self) -> str:
+        return self._title
+
+    def get_content(self) -> str:
+        return self._text
+
+    def get_keywords(self) -> str:
+        return ""
+
+    def get_wordcount(self) -> int:
+        return len(self._text.split())
+
+
 class _HtmlItem(Item):
-    def __init__(self, path: str, title: str, body: str) -> None:
+    def __init__(self, path: str, title: str, body: str, search_text: str = "") -> None:
+        super().__init__()
         self._path, self._title, self._body = path, title, body
+        if search_text:
+            visible = BeautifulSoup(body, "html.parser").body
+            shown = visible.get_text(" ", strip=True) if visible else ""
+            self.get_indexdata = lambda: _SearchText(title, f"{shown}\n{search_text}")
 
     def get_path(self) -> str:
         return self._path
@@ -133,16 +162,6 @@ def pdf_text(path: Path) -> str:
     return "\n".join(pages).strip()
 
 
-def paragraphs(text: str) -> str:
-    blocks = re.split(r"\n\s*\n", text)
-    rendered = []
-    for block in blocks:
-        line = re.sub(r"[ \t]+", " ", " ".join(part.strip() for part in block.splitlines() if part.strip()))
-        if line:
-            rendered.append(f"<p>{escape(line)}</p>")
-    return "".join(rendered)
-
-
 def web_body(url: str, cache: Path) -> str:
     target = cache / "page.html"
     if not target.is_file():
@@ -158,7 +177,7 @@ def web_body(url: str, cache: Path) -> str:
     return str(body)
 
 
-def index_html(doc: Document, text: str = "", has_pdf: bool = False) -> str:
+def index_html(doc: Document, has_pdf: bool = False) -> str:
     meta = " · ".join(part for part in (doc.author, doc.year) if part)
     link = '<p><a href="document.pdf">Download the PDF</a></p>' if has_pdf else ""
     return f"""<!doctype html>
@@ -170,12 +189,11 @@ def index_html(doc: Document, text: str = "", has_pdf: bool = False) -> str:
 {link}
 <p><small>{escape(doc.source)} — <a href="{escape(doc.url)}">{escape(urlparse(doc.url).netloc)}</a></small></p>
 <p><small>{escape(doc.note)}</small></p>
-{paragraphs(text) if text else "<p><em>No text layer in this PDF.</em></p>"}
 </body></html>
 """
 
 
-def build_zim(doc: Document, index: str, pdf: Path | None, target: Path) -> None:
+def build_zim(doc: Document, index: str, pdf: Path | None, target: Path, search_text: str = "") -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".part")
     partial.unlink(missing_ok=True)
@@ -191,7 +209,7 @@ def build_zim(doc: Document, index: str, pdf: Path | None, target: Path) -> None
             creator.add_metadata("Scraper", SCRAPER)
             creator.add_metadata("Source", doc.url)
             creator.add_metadata("Tags", f"{CATEGORY};_category:{CATEGORY};_ftindex:yes")
-            creator.add_item(_HtmlItem(INDEX, doc.title, index))
+            creator.add_item(_HtmlItem(INDEX, doc.title, index, search_text))
             if pdf is not None:
                 creator.add_item(_FileItem("document.pdf", pdf, f"{doc.title} (PDF)", "application/pdf"))
             creator.set_mainpath(INDEX)
@@ -246,6 +264,7 @@ def run_document(doc: Document, options: Options) -> None:
     folder = options.cache / f"{doc.id}-{slug(doc.title)}"
     if doc.format == "web":
         print(f"{name}: fetching {doc.url}")
+        text = ""
         index = index_html(doc)  # header only; body appended below
         body = web_body(doc.url, folder)
         index = index.replace("</body></html>", f"{body}</body></html>")
@@ -256,9 +275,9 @@ def run_document(doc: Document, options: Options) -> None:
             print(f"{name}: downloading {doc.url}")
             fetch(doc.url, pdf)
         text = pdf_text(pdf)
-        print(f"{name}: packing ({len(text.split())} words of text)")
-        index = index_html(doc, text, has_pdf=True)
-    build_zim(doc, index, pdf, target)
+        print(f"{name}: packing ({len(text.split())} words indexed for search)")
+        index = index_html(doc, has_pdf=True)
+    build_zim(doc, index, pdf, target, text)
     print(f"wrote {target}")
 
 

@@ -3,6 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from libzim.reader import Archive
+from libzim.search import Query, Searcher
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import resistance2zim
@@ -34,14 +37,27 @@ class PageTests(unittest.TestCase):
             source="example",
             note="note",
         )
-        html = resistance2zim.index_html(doc, "first line\n\nsecond <line>", has_pdf=True)
+        html = resistance2zim.index_html(doc, has_pdf=True)
         self.assertIn("<title>A &lt;B&gt;</title>", html)
         self.assertIn("An &amp; Author", html)
         self.assertIn('href="document.pdf"', html)
-        self.assertIn("<p>first line</p><p>second &lt;line&gt;</p>", html)
 
-    def test_paragraphs_keep_blank_line_boundaries(self):
-        self.assertEqual(resistance2zim.paragraphs("one\ntwo\n\nthree"), "<p>one two</p><p>three</p>")
+    def test_pdf_text_is_searchable_but_not_shown(self):
+        doc = resistance2zim.Document(
+            id="1", title="Manual", author="Author", year="1957", format="pdf", url="https://example.com/a.pdf"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "a.pdf"
+            pdf.write_bytes(b"%PDF-1.4")
+            target = Path(tmp) / "a.zim"
+            index = resistance2zim.index_html(doc, has_pdf=True)
+            resistance2zim.build_zim(doc, index, pdf, target, "garbled xylophone text")
+            archive = Archive(target)
+            body = bytes(archive.get_entry_by_path("index.html").get_item().content).decode()
+            self.assertNotIn("xylophone", body)
+            for word in ("xylophone", "Author"):
+                search = Searcher(archive).search(Query().set_query(word))
+                self.assertEqual(list(search.get_results(0, 5)), ["index.html"])
 
 
 class DescriptorTests(unittest.TestCase):
