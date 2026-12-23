@@ -560,8 +560,62 @@ books:
     title: "The Book of the Thousand Nights and a Night — Volume 10 (of 10)"
     author: "Richard Francis Burton"
     modernize: true
-  - id: 3600
-    title: "Essays"
+  - id: 3581
+    title: "Essays of Michel de Montaigne — Volume 01"
+    author: "Michel de Montaigne"
+  - id: 3582
+    title: "Essays of Michel de Montaigne — Volume 02"
+    author: "Michel de Montaigne"
+  - id: 3583
+    title: "Essays of Michel de Montaigne — Volume 03"
+    author: "Michel de Montaigne"
+  - id: 3584
+    title: "Essays of Michel de Montaigne — Volume 04"
+    author: "Michel de Montaigne"
+  - id: 3585
+    title: "Essays of Michel de Montaigne — Volume 05"
+    author: "Michel de Montaigne"
+  - id: 3586
+    title: "Essays of Michel de Montaigne — Volume 06"
+    author: "Michel de Montaigne"
+  - id: 3587
+    title: "Essays of Michel de Montaigne — Volume 07"
+    author: "Michel de Montaigne"
+  - id: 3588
+    title: "Essays of Michel de Montaigne — Volume 08"
+    author: "Michel de Montaigne"
+  - id: 3589
+    title: "Essays of Michel de Montaigne — Volume 09"
+    author: "Michel de Montaigne"
+  - id: 3590
+    title: "Essays of Michel de Montaigne — Volume 10"
+    author: "Michel de Montaigne"
+  - id: 3591
+    title: "Essays of Michel de Montaigne — Volume 11"
+    author: "Michel de Montaigne"
+  - id: 3592
+    title: "Essays of Michel de Montaigne — Volume 12"
+    author: "Michel de Montaigne"
+  - id: 3593
+    title: "Essays of Michel de Montaigne — Volume 13"
+    author: "Michel de Montaigne"
+  - id: 3594
+    title: "Essays of Michel de Montaigne — Volume 14"
+    author: "Michel de Montaigne"
+  - id: 3595
+    title: "Essays of Michel de Montaigne — Volume 15"
+    author: "Michel de Montaigne"
+  - id: 3596
+    title: "Essays of Michel de Montaigne — Volume 16"
+    author: "Michel de Montaigne"
+  - id: 3597
+    title: "Essays of Michel de Montaigne — Volume 17"
+    author: "Michel de Montaigne"
+  - id: 3598
+    title: "Essays of Michel de Montaigne — Volume 18"
+    author: "Michel de Montaigne"
+  - id: 3599
+    title: "Essays of Michel de Montaigne — Volume 19"
     author: "Michel de Montaigne"
   - id: 3726
     title: "The Decameron, Volume I"  # rebuild list
@@ -2084,7 +2138,25 @@ genres:
     - 79398
     - 1656
     - 3743
-    - 3600
+    - 3581
+    - 3582
+    - 3583
+    - 3584
+    - 3585
+    - 3586
+    - 3587
+    - 3588
+    - 3589
+    - 3590
+    - 3591
+    - 3592
+    - 3593
+    - 3594
+    - 3595
+    - 3596
+    - 3597
+    - 3598
+    - 3599
     - 30201
     - 36120
     - 63300
