@@ -16,7 +16,7 @@ logo: input/logo/post-disaster.png
 
 books:
   - id: 1971-31-4-colonial-garden-plants
-    title: "1971-31-4-colonial-garden-plants"
+    title: "Colonial garden plants"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/1971-31-4-colonial-garden-plants.pdf
@@ -31,17 +31,17 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/3-month-supply-of-food.pdf
   - id: 173165
-    title: "_173165"
+    title: "Nuclear Winter: The Anthropology of Human Survival"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/173165.pdf
   - id: almanac-start-a-garden
-    title: "almanac-start-a-garden"
+    title: "How to Start a Vegetable Garden"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/almanac-start-a-garden.pdf
   - id: appnee-com-sas-survival-handbook-2nd-edition
-    title: "AppNee.com.SAS.Survival.Handbook.2nd.Edition"
+    title: "SAS Survival Handbook"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/appnee-com-sas-survival-handbook-2nd-edition.pdf
