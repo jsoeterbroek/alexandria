@@ -16,3 +16,9 @@ wikibooks_en_all_maxi_2026-10.zim
 ifixit_en_all_2025-12.zim
 wikiversity_en_all_maxi_2026-11.zim
 wikipedia_en_medicine_maxi_2026-10.zim
+
+# Video archives: their only text is the caption track, so the index ends up a
+# single chunk that can never answer a question.
+msb_en_run-hide-tell.zim
+msb_en_stop-the-bleed.zim
+msb_en_film-about-the-brochure-in-case-of-crisis-or-war.zim
