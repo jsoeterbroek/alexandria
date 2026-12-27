@@ -227,6 +227,30 @@ def fetch_playlist(url: str, cookies: str | None) -> Playlist:
     return Playlist(url=source, title=title, uploader=uploader, description=description, entries=tuple(entries))
 
 
+class UnavailableVideo(RuntimeError):
+    """The video is gone (private, removed, members-only): a playlist can skip it."""
+
+
+UNAVAILABLE_MARKERS = (
+    "video unavailable",
+    "private video",
+    "video is private",
+    "has been removed",
+    "removed by the uploader",
+    "members-only",
+    "has been terminated",
+)
+
+
+def _unavailable_error(stderr: str) -> str | None:
+    """The yt-dlp complaint when the video no longer exists, or None for other failures."""
+    for line in stderr.splitlines():
+        lowered = line.lower()
+        if any(marker in lowered for marker in UNAVAILABLE_MARKERS):
+            return line.strip()
+    return None
+
+
 def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None) -> Download:
     """Download one video with its English subtitles, thumbnail and info JSON."""
     folder = cache / entry.video_id
@@ -250,6 +274,9 @@ def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None)
     fmt = f"{selector}+ba[ext=m4a]/{selector}+ba/{progressive}"
     flags = [
         "--no-playlist",
+        # A rate-limited subtitle or thumbnail must not cost the video itself;
+        # the video's own failure is caught below.
+        "--ignore-errors",
         "--retries",
         "10",
         "--fragment-retries",
@@ -282,14 +309,19 @@ def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None)
             # aria2c preallocates the target, so a leftover part cannot be resumed safely.
             for stale in [*folder.glob(f"{entry.video_id}*.part"), *folder.glob(f"{entry.video_id}*.aria2")]:
                 stale.unlink()
-        result = subprocess.run(_yt_dlp(downloader + flags, cookies))
+        result = subprocess.run(_yt_dlp(downloader + flags, cookies), stderr=subprocess.PIPE, text=True)
+        # stderr is held back to tell a dead video from a download that can be retried.
+        sys.stderr.write(result.stderr)
         if result.returncode == 0:
             break
-    if result.returncode != 0:
-        raise RuntimeError(f"{entry.video_id}: yt-dlp failed with exit code {result.returncode}")
 
     if not video.exists():
-        raise RuntimeError(f"{entry.video_id}: yt-dlp did not produce {video.name}")
+        reason = _unavailable_error(result.stderr or "")
+        if reason is not None:
+            raise UnavailableVideo(reason)
+        raise RuntimeError(f"{entry.video_id}: yt-dlp failed with exit code {result.returncode}")
+    if result.returncode != 0:
+        print(f"{entry.video_id}: keeping the video, yt-dlp exited {result.returncode}", file=sys.stderr)
 
     return Download(
         video=video,
@@ -709,7 +741,11 @@ def build_parser() -> argparse.ArgumentParser:
 def _download_lectures(entries: tuple[Entry, ...], options: Options, source_title: str) -> list[Lecture]:
     lectures: list[Lecture] = []
     for entry in entries:
-        download = download_media(entry, options.cache, options.quality, options.cookies)
+        try:
+            download = download_media(entry, options.cache, options.quality, options.cookies)
+        except UnavailableVideo as exc:
+            print(f"skipping {entry.video_id}: {exc}", file=sys.stderr)
+            continue
         info = download.info
         title = clean_title(info.get("title") or entry.title, source_title)
         slug = f"{entry.position:02d}-{slugify(title)}"
@@ -761,6 +797,8 @@ def run_job(job: Job, options: Options) -> bool:
 
     try:
         lectures = _download_lectures(entries, options, source_title)
+        if not lectures:
+            raise RuntimeError("every lecture in the playlist is unavailable")
         build_zim(playlist, lectures, target, options.category)
     except Exception as exc:  # noqa: BLE001 - report the failure with its archive name
         print(f"error: {target}: {exc}", file=sys.stderr)
