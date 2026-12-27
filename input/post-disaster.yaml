@@ -1,0 +1,458 @@
+# Alexandria descriptor for the ZIM "zimgit-post-disaster_en_2024-05", split into
+# one archive per PDF so each document can be rebuilt, replaced or dropped on its
+# own instead of shipping the whole 615 MB collection. The PDFs were dumped from
+# output/zimgit-post-disaster_en_2024-05.zim (zimdump, 2026-12-27) and renamed to
+# their slug; `logo` is that archive's main-logo.png, packed as the illustration of
+# every archive built here.
+#
+# Build this collection with:
+#   uv run alexandria input/post-disaster.yaml
+
+output: output
+cache: cache
+prefix: post_disaster_en
+logo: input/logo/post-disaster.png
+
+books:
+  # Emergency Preparedness
+  - id: emergency-preparedness-1
+    title: "Emergency Preparedness (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-1.pdf
+  - id: emergency-preparedness-2
+    title: "Emergency Preparedness (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-2.pdf
+  - id: emergency-preparedness-3
+    title: "Emergency Preparedness (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-3.pdf
+  - id: emergency-preparedness-4
+    title: "Emergency Preparedness (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-4.pdf
+  - id: emergency-preparedness-5
+    title: "Emergency Preparedness (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-5.pdf
+  - id: emergency-preparedness-6
+    title: "Emergency Preparedness (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-6.pdf
+  - id: emergency-preparedness-7
+    title: "Emergency Preparedness (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-7.pdf
+  - id: emergency-preparedness-8
+    title: "Emergency Preparedness (8)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-8.pdf
+  - id: emergency-preparedness-9
+    title: "Emergency Preparedness (9)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-9.pdf
+  - id: emergency-preparedness-10
+    title: "Emergency Preparedness (10)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-10.pdf
+  - id: emergency-preparedness-11
+    title: "Emergency Preparedness (11)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-11.pdf
+  - id: emergency-preparedness-12
+    title: "Emergency Preparedness (12)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-12.pdf
+  - id: emergency-preparedness-13
+    title: "Emergency Preparedness (13)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-13.pdf
+  - id: emergency-preparedness-14
+    title: "Emergency Preparedness (14)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-14.pdf
+  - id: emergency-preparedness-15
+    title: "Emergency Preparedness (15)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-15.pdf
+  - id: emergency-preparedness-16
+    title: "Emergency Preparedness (16)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-16.pdf
+  - id: emergency-preparedness-17
+    title: "Emergency Preparedness (17)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/emergency-preparedness-17.pdf
+  # First Aid and Medicine
+  - id: first-aid-and-medicine-1
+    title: "First Aid and Medicine (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-1.pdf
+  - id: first-aid-and-medicine-2
+    title: "First Aid and Medicine (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-2.pdf
+  - id: first-aid-and-medicine-3
+    title: "First Aid and Medicine (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-3.pdf
+  - id: first-aid-and-medicine-4
+    title: "First Aid and Medicine (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-4.pdf
+  - id: first-aid-and-medicine-5
+    title: "First Aid and Medicine (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-5.pdf
+  - id: first-aid-and-medicine-6
+    title: "First Aid and Medicine (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-6.pdf
+  - id: first-aid-and-medicine-7
+    title: "First Aid and Medicine (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-7.pdf
+  - id: first-aid-and-medicine-8
+    title: "First Aid and Medicine (8)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-8.pdf
+  - id: first-aid-and-medicine-9
+    title: "First Aid and Medicine (9)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-9.pdf
+  - id: first-aid-and-medicine-10
+    title: "First Aid and Medicine (10)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-10.pdf
+  - id: first-aid-and-medicine-11
+    title: "First Aid and Medicine (11)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-11.pdf
+  - id: first-aid-and-medicine-12
+    title: "First Aid and Medicine (12)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/first-aid-and-medicine-12.pdf
+  # Food Preparation
+  - id: food-preparation-1
+    title: "Food Preparation (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-1.pdf
+  - id: food-preparation-2
+    title: "Food Preparation (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-2.pdf
+  - id: food-preparation-3
+    title: "Food Preparation (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-3.pdf
+  - id: food-preparation-4
+    title: "Food Preparation (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-4.pdf
+  - id: food-preparation-5
+    title: "Food Preparation (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-5.pdf
+  - id: food-preparation-6
+    title: "Food Preparation (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-6.pdf
+  - id: food-preparation-7
+    title: "Food Preparation (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-7.pdf
+  - id: food-preparation-8
+    title: "Food Preparation (8)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-8.pdf
+  - id: food-preparation-10
+    title: "Food Preparation (10)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-10.pdf
+  - id: food-preparation-11
+    title: "Food Preparation (11)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-11.pdf
+  - id: food-preparation-12
+    title: "Food Preparation (12)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-12.pdf
+  - id: food-preparation-13
+    title: "Food Preparation (13)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-13.pdf
+  - id: food-preparation-14
+    title: "Food Preparation (14)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-14.pdf
+  - id: food-preparation-15
+    title: "Food Preparation (15)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-15.pdf
+  - id: food-preparation-16
+    title: "Food Preparation (16)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-16.pdf
+  - id: food-preparation-17
+    title: "Food Preparation (17)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-17.pdf
+  - id: food-preparation-18
+    title: "Food Preparation (18)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-18.pdf
+  - id: food-preparation-19
+    title: "Food Preparation (19)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-19.pdf
+  - id: food-preparation-20
+    title: "Food Preparation (20)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-20.pdf
+  - id: food-preparation-21
+    title: "Food Preparation (21)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-21.pdf
+  - id: food-preparation-22
+    title: "Food Preparation (22)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-22.pdf
+  - id: food-preparation-23
+    title: "Food Preparation (23)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-23.pdf
+  - id: food-preparation-25
+    title: "Food Preparation (25)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/food-preparation-25.pdf
+  # Foraging
+  - id: foraging-1
+    title: "Foraging (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-1.pdf
+  - id: foraging-2
+    title: "Foraging (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-2.pdf
+  - id: foraging-3
+    title: "Foraging (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-3.pdf
+  - id: foraging-4
+    title: "Foraging (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-4.pdf
+  - id: foraging-5
+    title: "Foraging (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-5.pdf
+  - id: foraging-6
+    title: "Foraging (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-6.pdf
+  - id: foraging-7
+    title: "Foraging (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-7.pdf
+  - id: foraging-8
+    title: "Foraging (8)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-8.pdf
+  - id: foraging-9
+    title: "Foraging (9)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-9.pdf
+  - id: foraging-10
+    title: "Foraging (10)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-10.pdf
+  - id: foraging-11
+    title: "Foraging (11)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/foraging-11.pdf
+  # Hunting Trapping
+  - id: hunting-trapping-1
+    title: "Hunting Trapping (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-1.pdf
+  - id: hunting-trapping-2
+    title: "Hunting Trapping (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-2.pdf
+  - id: hunting-trapping-3
+    title: "Hunting Trapping (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-3.pdf
+  - id: hunting-trapping-4
+    title: "Hunting Trapping (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-4.pdf
+  - id: hunting-trapping-5
+    title: "Hunting Trapping (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-5.pdf
+  - id: hunting-trapping-6
+    title: "Hunting Trapping (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-6.pdf
+  - id: hunting-trapping-7
+    title: "Hunting Trapping (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-7.pdf
+  - id: hunting-trapping-8
+    title: "Hunting Trapping (8)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-8.pdf
+  - id: hunting-trapping-9
+    title: "Hunting Trapping (9)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-9.pdf
+  - id: hunting-trapping-10
+    title: "Hunting Trapping (10)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-10.pdf
+  - id: hunting-trapping-11
+    title: "Hunting Trapping (11)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-11.pdf
+  - id: hunting-trapping-12
+    title: "Hunting Trapping (12)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-12.pdf
+  - id: hunting-trapping-13
+    title: "Hunting Trapping (13)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/hunting-trapping-13.pdf
+  # Knots
+  - id: knots-1
+    title: "Knots (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-1.pdf
+  - id: knots-2
+    title: "Knots (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-2.pdf
+  - id: knots-3
+    title: "Knots (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-3.pdf
+  - id: knots-4
+    title: "Knots (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-4.pdf
+  - id: knots-5
+    title: "Knots (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-5.pdf
+  - id: knots-6
+    title: "Knots (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-6.pdf
+  - id: knots-7
+    title: "Knots (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-7.pdf
+  - id: knots-8
+    title: "Knots (8)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-8.pdf
+  - id: knots-9
+    title: "Knots (9)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-9.pdf
+  - id: knots-10
+    title: "Knots (10)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-10.pdf
+  - id: knots-11
+    title: "Knots (11)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/knots-11.pdf
+  # Nuclear Threats
+  - id: nuclear-threats-1
+    title: "Nuclear Threats (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/nuclear-threats-1.pdf
+  - id: nuclear-threats-2
+    title: "Nuclear Threats (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/nuclear-threats-2.pdf
+  - id: nuclear-threats-3
+    title: "Nuclear Threats (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/nuclear-threats-3.pdf
+  - id: nuclear-threats-4
+    title: "Nuclear Threats (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/nuclear-threats-4.pdf
+  - id: nuclear-threats-5
+    title: "Nuclear Threats (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/nuclear-threats-5.pdf
+  # Shelters
+  - id: shelters-1
+    title: "Shelters (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/shelters-1.pdf
+  - id: shelters-2
+    title: "Shelters (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/shelters-2.pdf
+  # Traditional Ways
+  - id: traditional-ways-1
+    title: "Traditional Ways (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-1.pdf
+  - id: traditional-ways-2
+    title: "Traditional Ways (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-2.pdf
+  - id: traditional-ways-3
+    title: "Traditional Ways (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-3.pdf
+  - id: traditional-ways-4
+    title: "Traditional Ways (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-4.pdf
+  - id: traditional-ways-5
+    title: "Traditional Ways (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-5.pdf
+  - id: traditional-ways-6
+    title: "Traditional Ways (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-6.pdf
+  - id: traditional-ways-7
+    title: "Traditional Ways (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/traditional-ways-7.pdf
+  # Water
+  - id: water-1
+    title: "Water (1)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-1.pdf
+  - id: water-2
+    title: "Water (2)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-2.pdf
+  - id: water-3
+    title: "Water (3)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-3.pdf
+  - id: water-4
+    title: "Water (4)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-4.pdf
+  - id: water-5
+    title: "Water (5)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-5.pdf
+  - id: water-6
+    title: "Water (6)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-6.pdf
+  - id: water-7
+    title: "Water (7)"
+    genre: preparedness
+    pdf: input/pdf/post-disaster/water-7.pdf

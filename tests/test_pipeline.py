@@ -1018,6 +1018,7 @@ class GenreLibraryTest(unittest.TestCase):
             ("1007", "Politics Tale", "political_science"),
             ("1008", "Society Tale", "social_sciences"),
             ("1009", "Medicine Tale", "medicine"),
+            ("1010", "Preparedness Tale", "preparedness"),
         ):
             media_dir = root / book_id
             media_dir.mkdir()
@@ -1067,6 +1068,7 @@ class GenreLibraryTest(unittest.TestCase):
             "political_science": ["gutenberg-1007-politics-tale.zim"],
             "social_sciences": ["gutenberg-1008-society-tale.zim"],
             "medicine": ["gutenberg-1009-medicine-tale.zim"],
+            "preparedness": ["gutenberg-1010-preparedness-tale.zim"],
         }
         for collection in COLLECTIONS:
             tree = ET.parse(output / collection.library_filename)

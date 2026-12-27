@@ -1,4 +1,4 @@
-"""The eleven shelf categories the descriptor's books are grouped into.
+"""The twelve shelf categories the descriptor's books are grouped into.
 
 A book's ``genre`` in the descriptor selects one of :data:`COLLECTIONS`. The
 value drives the per-book ZIM's plain category tag and its ``_category:`` tag
@@ -84,6 +84,15 @@ COLLECTIONS = (
         title="Political Science",
         library_filename="library-political-science.xml",
         description=("Political theory and constitutional thought: the Library of Congress class J."),
+    ),
+    Collection(
+        key="preparedness",
+        title="Civil Defence & Preparedness",
+        library_filename="library-preparedness.xml",
+        description=(
+            "Civil defence, emergency preparedness and survival manuals: shelter, water, "
+            "food, fire, first aid, and self-reliance away from the grid."
+        ),
     ),
     Collection(
         key="technology",

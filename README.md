@@ -24,6 +24,7 @@ the book:
 | `political_science` | `output/library-political-science.xml`  |
 | `social_sciences`   | `output/library-social-sciences.xml`    |
 | `medicine`          | `output/library-medicine.xml`           |
+| `preparedness`      | `output/library-preparedness.xml`       |
 
 ZIMs built outside the descriptor still join a shelf when their tags carry its
 plain name; `make library` picks up, for example, a YouTube playlist built with
@@ -104,7 +105,7 @@ make other_all                      # rebuild every scanned work, overwriting ex
 make other_list                     # list the scanned works in input/other.yaml
 make only ID=11                     # (re)build one book
 make collection GENRE=classical     # rebuild every book on one shelf
-make library                        # rewrite the eleven genre library files
+make library                        # rewrite the twelve genre library files
 make serve LIBRARY=classical        # kiwix-serve on :8080 for that shelf
 make youtube                        # convert missing YouTube playlists (input/youtube.yaml)
 make youtube_all                    # rebuild every YouTube playlist ZIM
@@ -133,7 +134,7 @@ uv run alexandria              # uses input/gutenberg.yaml
 uv run alexandria --list
 uv run alexandria --only 11 --only 28054
 uv run alexandria --collection gothic_scifi
-uv run alexandria --library    # writes the eleven genre libraries
+uv run alexandria --library    # writes the twelve genre libraries
 uv run alexandria --verify output/*.zim
 uv run python yt2zim.py --descriptor input/youtube.yaml
 uv run python yt2zim.py --list --descriptor input/youtube.yaml
@@ -251,7 +252,7 @@ call of Cthulhu*) ships a metadata record belonging to a different book, and the
 
 ### Genres
 
-Every buildable book must belong to exactly one of the eleven shelves. List the
+Every buildable book must belong to exactly one of the twelve shelves. List the
 ebook ids under the top-level `genres:` map:
 
 ```yaml
@@ -449,12 +450,10 @@ replaces a good file.
 
 ## Library files
 
-Every run rewrites three Kiwix library files
-([FeedFormat](https://wiki.kiwix.org/wiki/FeedFormat)):
-
-- `output/library-classical.xml`
-- `output/library-literature.xml`
-- `output/library-gothic-scifi.xml`
+Every run rewrites one Kiwix library file per shelf
+([FeedFormat](https://wiki.kiwix.org/wiki/FeedFormat)), named
+`output/library-<shelf>.xml` after the shelf that lists the book (see the table
+under *Genres*).
 
 Each file lists only the books assigned to that shelf, sorted by title, with one
 `<book>` element per ZIM — id, title, description, language, creator, publisher,

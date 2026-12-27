@@ -13,10 +13,10 @@ up in the local ZIM collection::
 ``modernize: true`` rewrites archaic English ("thou knowest", "he cometh",
 "quoth", "hath") into present-day English before the book is split and packed.
 
-A top-level ``genres:`` map assigns every buildable book to one of the eleven
+A top-level ``genres:`` map assigns every buildable book to one of the twelve
 shelf categories (``classical``, ``literature``, ``gothic_scifi``, ``history``,
-``medicine``, ``social_sciences``, ``political_science``, ``technology``,
-``science``, ``philosophy``, ``religion``); a per-book ``genre`` key overrides
+``medicine``, ``social_sciences``, ``political_science``, ``preparedness``,
+``technology``, ``science``, ``philosophy``, ``religion``); a per-book ``genre`` key overrides
 it. The category becomes the archive's plain category tag and its
 ``_category:`` tag, and selects the library file that lists it.
 
