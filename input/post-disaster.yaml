@@ -51,52 +51,52 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/backyard-composting-basics.pdf
   - id: basic-hunting-booklet
-    title: "basic hunting booklet"
+    title: "Basic hunting booklet"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/basic-hunting-booklet.pdf
   - id: basics-of-waterfowling
-    title: "Basics_of_Waterfowling"
+    title: "Basics of Waterfowling"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/basics-of-waterfowling.pdf
   - id: boy-scout-cookbook-pdf
-    title: "Boy Scout cookbook PDF"
+    title: "Boy Scout cookbook"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/boy-scout-cookbook-pdf.pdf
   - id: bushcraft-leather-work-pdf
-    title: "bushcraft leather work PDF"
+    title: "Bushcraft leather work"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/bushcraft-leather-work-pdf.pdf
   - id: camping-recipes
-    title: "Camping-Recipes"
+    title: "Camping Recipes"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/camping-recipes.pdf
   - id: canning
-    title: "canning"
+    title: "Canning"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/canning.pdf
   - id: checklist-1-72-hr-kit
-    title: "checklist_1_72_hr._kit"
+    title: "Checklist 1 72 hr kit"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/checklist-1-72-hr-kit.pdf
   - id: colonial-new-england-recipes
-    title: "Colonial-New-England-Recipes"
+    title: "Colonial New-England Recipes"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/colonial-new-england-recipes.pdf
   - id: dead-falls-snares-b00harduoft
-    title: "dead falls snares b00harduoft"
+    title: "Dead falls snares"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/dead-falls-snares-b00harduoft.pdf
   - id: deer-hunt-basics
-    title: "deer hunt basics"
+    title: "Deer hunt basics"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/deer-hunt-basics.pdf
@@ -106,73 +106,63 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/distillation-for-home-water-treatment.pdf
   - id: doh-pub-821-031-purifying-water-during-an-emergency
-    title: "DOH Pub 821-031 Purifying Water During an Emergency"
+    title: "Purifying Water During an Emergency"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/doh-pub-821-031-purifying-water-during-an-emergency.pdf
   - id: dove-hunting-for-beginners-lesson-plan
-    title: "Dove-Hunting-for-Beginners-Lesson-Plan"
+    title: "Dove Hunting for Beginners Lesson Plan"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/dove-hunting-for-beginners-lesson-plan.pdf
   - id: duck-hunting-tips-for-beginners
-    title: "Duck-Hunting-Tips-for-Beginners"
+    title: "Duck-Hunting Tips for Beginners"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/duck-hunting-tips-for-beginners.pdf
   - id: dutch-oven-cookbook-pdf
-    title: "Dutch oven cookbook PDF"
+    title: "Dutch oven cookbook"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/dutch-oven-cookbook-pdf.pdf
   - id: dutch-oven-grill-bar-bq-recipes
-    title: "Dutch Oven Grill Bar BQ recipes"
+    title: "Dutch Oven Grill BBQ recipes"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/dutch-oven-grill-bar-bq-recipes.pdf
   - id: emergency-war-surgery
-    title: "Emergency-War-Surgery"
+    title: "Emergency War Surgery"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/emergency-war-surgery.pdf
   - id: encyclopedia-of-knots
-    title: "Encyclopedia-of-Knots"
+    title: "Encyclopedia of Knots"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/encyclopedia-of-knots.pdf
   - id: enewer-us-army-fm-21-76-survival-2002
-    title: "ENEWER US ARMY FM-21-76-Survival-2002"
+    title: "US ARMY Survival 2002"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/enewer-us-army-fm-21-76-survival-2002.pdf
   - id: essential-fishing-knots
-    title: "Essential-Fishing-knots"
+    title: "Essential Fishing knots"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/essential-fishing-knots.pdf
-  - id: family-list1
-    title: "family list1"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/family-list1.pdf
-  - id: famous-recipes-from-old-virginia
-    title: "Famous Recipes from Old Virginia"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/famous-recipes-from-old-virginia.pdf
   - id: fema-nuclear-survival
-    title: "FEMA-nuclear-survival"
-    author: "Various"
+    title: "FEMA nuclear survival"
+    author: "FEMA"
     genre: preparedness
     pdf: input/pdf/post-disaster/fema-nuclear-survival.pdf
   - id: fema-emergency-preparedness-guidelines-for-levees-2018
-    title: "fema_emergency- preparedness-guidelines-for-levees_2018"
-    author: "Various"
+    title: "FEMA emergency preparedness guidelines for levees 2018"
+    author: "FEMA"
     genre: preparedness
     pdf: input/pdf/post-disaster/fema-emergency-preparedness-guidelines-for-levees-2018.pdf
   - id: fema-rep-program-manual-dec-2019
-    title: "FEMA_REP_Program_Manual_Dec_2019"
-    author: "Various"
+    title: "FEMA REP Program Manual Dec 2019"
+    author: "FEMA"
     genre: preparedness
     pdf: input/pdf/post-disaster/fema-rep-program-manual-dec-2019.pdf
   - id: fermentation
@@ -181,7 +171,7 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/fermentation.pdf
   - id: fermenting-guide-recipe-book
-    title: "FERMENTING GUIDE_ RECIPE BOOK"
+    title: "FERMENTING GUIDE RECIPE BOOK"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/fermenting-guide-recipe-book.pdf
@@ -191,130 +181,85 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/field-guide-to-mushrooms.pdf
   - id: first-aid-and-medicine-midwife-2011-full-book
-    title: "First Aid and Medicine_midwife_2011_Full_Book"
+    title: "First Aid and Medicine midwife"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/first-aid-and-medicine-midwife-2011-full-book.pdf
   - id: forage-guide
-    title: "forage-guide"
+    title: "Forage guide"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/forage-guide.pdf
   - id: foraging-guide
-    title: "foraging guide"
+    title: "Foraging guide"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/foraging-guide.pdf
   - id: foxfire-one
-    title: "Foxfire-One"
+    title: "Foxfire One"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/foxfire-one.pdf
   - id: foxfire-three
-    title: "Foxfire-Three"
+    title: "Foxfire Three"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/foxfire-three.pdf
   - id: foxfire-two
-    title: "Foxfire-Two"
+    title: "Foxfire Two"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/foxfire-two.pdf
   - id: full-first-aid-manual-fm-2111
-    title: "Full-First-Aid-Manual-FM-2111"
+    title: "Full First Aid Manual"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/full-first-aid-manual-fm-2111.pdf
   - id: giardia-factsheet
-    title: "giardia-factsheet"
+    title: "Giardia factsheet"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/giardia-factsheet.pdf
-  - id: gift-mixes-jar-recipes
-    title: "gift mixes jar recipes"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/gift-mixes-jar-recipes.pdf
-  - id: gsa-child-care-emergency-preparedness-toolbox-june-2014
-    title: "GSA Child Care Emergency Preparedness  Toolbox_June_2014"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/gsa-child-care-emergency-preparedness-toolbox-june-2014.pdf
-  - id: guide06-homecan-rev0715
-    title: "GUIDE06_HomeCan_rev0715"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/guide06-homecan-rev0715.pdf
-  - id: handbook-of-knots-splices
-    title: "Handbook-of-Knots-Splices"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/handbook-of-knots-splices.pdf
   - id: hhs-pandemic-influenza-plan
     title: "HHS Pandemic Influenza Plan"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/hhs-pandemic-influenza-plan.pdf
   - id: how-to-build-a-debris-hut
-    title: "How-to-Build-a-Debris-Hut"
+    title: "How to Build a Debris Hut"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/how-to-build-a-debris-hut.pdf
   - id: how-to-find-your-way
-    title: "How-to-Find-Your-Way"
+    title: "How to Find Your Way"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/how-to-find-your-way.pdf
   - id: how-to-make-black-powder
-    title: "How-to-make-Black-Powder"
+    title: "How to make Black Powder"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/how-to-make-black-powder.pdf
   - id: jg-complete-guide-to-home-composting
-    title: "JG-Complete-Guide-to-Home-Composting"
+    title: "JG Complete Guide to Home Composting"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/jg-complete-guide-to-home-composting.pdf
   - id: knots-and-string
-    title: "Knots-and-String"
+    title: "Knots and String"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/knots-and-string.pdf
-  - id: knots-by-andrew-adamides
-    title: "Knots-by-Andrew-Adamides"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/knots-by-andrew-adamides.pdf
-  - id: knots-for-mountaineering-camping-climbing-utility-rescue-etc
-    title: "Knots-for-Mountaineering-Camping-Climbing-Utility-Rescue-Etc"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/knots-for-mountaineering-camping-climbing-utility-rescue-etc.pdf
-  - id: knots-splices-and-rope-work
-    title: "Knots-Splices-and-Rope-Work-"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/knots-splices-and-rope-work.pdf
-  - id: knots-splices-attachments
-    title: "Knots-Splices-Attachments"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/knots-splices-attachments.pdf
   - id: medical-survival-wound-closure-manual
-    title: "Medical-Survival-Wound-Closure-Manual"
+    title: "Medical Survival Wound Closure"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/medical-survival-wound-closure-manual.pdf
   - id: morejerky
-    title: "MoreJerky"
+    title: "More Jerky"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/morejerky.pdf
-  - id: mp-15-fam-1959
-    title: "MP-15.fam_.1959"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/mp-15-fam-1959.pdf
   - id: mushroom-from-forest-to-plate
     title: "Mushroom from Forest to Plate"
     author: "Various"
@@ -325,28 +270,18 @@ books:
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/mushroom-guide.pdf
-  - id: nordic-ware-unusual-old-world-and-american-recipes-1972
-    title: "nordic-ware-unusual-old-world-and-american-recipes-1972"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/nordic-ware-unusual-old-world-and-american-recipes-1972.pdf
   - id: nuclear-survival-skills
     title: "Nuclear Survival Skills"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/nuclear-survival-skills.pdf
-  - id: ontario-nature-forest-foraging-guide-official
-    title: "Ontario_Nature_Forest_Foraging_Guide_official"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/ontario-nature-forest-foraging-guide-official.pdf
   - id: plants-as-indicator-of-ground-water
     title: "Plants as Indicator of Ground Water"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/plants-as-indicator-of-ground-water.pdf
   - id: pocket-guide-to-urban-foraging
-    title: "Pocket-Guide-to-Urban-Foraging"
+    title: "Pocket Guide to Urban Foraging"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/pocket-guide-to-urban-foraging.pdf
@@ -375,23 +310,18 @@ books:
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/samuel-1995-beer.pdf
-  - id: sea-scout-knots
-    title: "Sea-Scout-Knots"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/sea-scout-knots.pdf
   - id: seed-saving-guide
-    title: "seed_saving_guide"
+    title: "Seed saving guide"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/seed-saving-guide.pdf
   - id: shellfish-foraging-guide-1-5-14-final
-    title: "shellfish-foraging-guide-1-5-14-final"
+    title: "Shellfish foraging guide"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/shellfish-foraging-guide-1-5-14-final.pdf
   - id: smallscale-food-drying-technologies
-    title: "SmallScale-Food-Drying-Technologies"
+    title: "SmallScale Food Drying Technologies"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/smallscale-food-drying-technologies.pdf
@@ -401,27 +331,22 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/solar-dehydrator.pdf
   - id: stitches-sutures-ethicon-wound-closure-manual-2004
-    title: "Stitches_Sutures_ETHICON_Wound_Closure_Manual_2004"
+    title: "Stitches Sutures ETHICON Wound Closure Manual 2004"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/stitches-sutures-ethicon-wound-closure-manual-2004.pdf
-  - id: student-manual-2005
-    title: "Student_manual_2005"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/student-manual-2005.pdf
   - id: survival-and-austere-medicine
-    title: "Survival-and-Austere-Medicine"
+    title: "Survival and Austere Medicine"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/survival-and-austere-medicine.pdf
   - id: survival-personal-wilderness-medical-kit
-    title: "survival-personal-wilderness-medical-kit"
+    title: "Survival personal wilderness medical kit"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/survival-personal-wilderness-medical-kit.pdf
   - id: survival-water-purification
-    title: "Survival-Water-Purification"
+    title: "Survival Water Purification"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/survival-water-purification.pdf
@@ -431,7 +356,7 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/survive-unexpected-emergency.pdf
   - id: taking-shelter-building-a-safe-room
-    title: "taking-shelter-building-a-safe-room"
+    title: "Taking shelter building a safe room"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/taking-shelter-building-a-safe-room.pdf
@@ -441,12 +366,12 @@ books:
     genre: preparedness
     pdf: input/pdf/post-disaster/the-sas-self-defense-handbook.pdf
   - id: the-prepper-phone-210808-101519
-    title: "The-Prepper-Phone_210808_101519"
+    title: "The Prepper Phone"
     author: "The Urban Prepper"
     genre: preparedness
     pdf: input/pdf/post-disaster/the-prepper-phone-210808-101519.pdf
   - id: the-ten-bushcraft-books
-    title: "the-ten-bushcraft-books"
+    title: "The ten bushcraft books"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/the-ten-bushcraft-books.pdf
@@ -455,18 +380,13 @@ books:
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/three-days-emergency-preparedness.pdf
-  - id: trapping-history
-    title: "trapping history"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/trapping-history.pdf
   - id: traps
     title: "Traps"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/traps.pdf
   - id: tricks-of-trapping
-    title: "Tricks-of-Trapping"
+    title: "Tricks of Trapping"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/tricks-of-trapping.pdf
@@ -475,11 +395,6 @@ books:
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/tying-farm-knots.pdf
-  - id: under-the-tongue-diagnosis-2009
-    title: "Under_The_Tongue_Diagnosis_2009"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/under-the-tongue-diagnosis-2009.pdf
   - id: urban-foraging
     title: "Urban Foraging"
     author: "Various"
@@ -515,38 +430,28 @@ books:
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/wdfw01807.pdf
-  - id: wfsriverside10
-    title: "wfsriverside10"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/wfsriverside10.pdf
   - id: where-there-is-no-dentist-murray-dickson
-    title: "Where-There-is-No-Dentist-Murray-Dickson"
-    author: "Various"
+    title: "Where There is No Dentist"
+    author: "Murray Dickson"
     genre: preparedness
     pdf: input/pdf/post-disaster/where-there-is-no-dentist-murray-dickson.pdf
   - id: where-there-is-no-doctor-book
-    title: "Where-there-is-no-Doctor-book"
+    title: "Where there is no Doctor"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/where-there-is-no-doctor-book.pdf
-  - id: whitetail-deer-hunting
-    title: "whitetail-deer-hunting"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/whitetail-deer-hunting.pdf
   - id: wilderness-medicine-course
-    title: "Wilderness-Medicine-Course"
+    title: "Wilderness Medicine Course"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/wilderness-medicine-course.pdf
   - id: wilderness-survival-fm-2176
-    title: "Wilderness-Survival-FM-2176"
+    title: "Wilderness Survival FM-2176"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/wilderness-survival-fm-2176.pdf
   - id: worm-factory-360-manual
-    title: "Worm-Factory-360-Manual"
+    title: "Worm Factory 360 Manual"
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/worm-factory-360-manual.pdf
