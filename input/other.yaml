@@ -30,3 +30,7 @@ books:
   - title: "Opus Majus"
     author: "Roger Bacon"
     pdf: input/pdf/opusmajusrogerb02bridgoog.pdf
+  - title: "Genasun GV-5 Manual"
+    author: "Genasun"
+    pdf: input/pdf/Genasun_GV-5_Manual-rev.2-2018.pdf
+
