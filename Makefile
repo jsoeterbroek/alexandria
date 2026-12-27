@@ -8,6 +8,8 @@ SACRED ?= input/sacred-texts.yaml
 RESISTANCE ?= input/resistance.yaml
 LIBRARY ?= classical
 LIBRARYPATH = output/library-$(LIBRARY).xml
+PORT ?= 8080
+KIWIX_SERVE ?= kiwix-serve
 PDFFLAGS ?=
 YTFLAGS ?=
 PYTHON ?= $(UV) run python
@@ -129,8 +131,10 @@ check: lint fmt-check test ## Lint, format check and test
 refresh: sync ## Re-download cached Gutenberg resources and rebuild everything
 	$(UV) run alexandria $(DESCRIPTOR) --refresh --force
 
-serve: ## Serve one genre library on :8080: make serve LIBRARY=classical
-	kiwix-serve --port=8080 --monitorLibrary --library $(LIBRARYPATH)
+serve: ## Serve one genre library: make serve LIBRARY=classical (PORT=8080)
+	@test -f $(LIBRARYPATH) || { echo "error: no $(LIBRARYPATH); shelves: $$(cd output 2>/dev/null && ls library-*.xml | sed 's/^library-//;s/\.xml$$//' | tr '\n' ' ')" >&2; exit 2; }
+	@command -v $(KIWIX_SERVE) >/dev/null || { echo "error: $(KIWIX_SERVE) not found; kiwix-tools 3.x provides it and still reads the library XML (4.x dropped FeedFormat)" >&2; exit 2; }
+	$(KIWIX_SERVE) --port=$(PORT) --monitorLibrary --library $(LIBRARYPATH)
 
 clean: ## Remove generated ZIM files, library files and bytecode
 	rm -f output/zim/*.zim output/zim/*.zim.part output/library*.xml

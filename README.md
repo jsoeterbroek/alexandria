@@ -473,20 +473,30 @@ favicon:
 
 ```xml
 <library version="20110515">
-  <book id="0c2d1f59-…" path="gutenberg-11-alice-s-adventures-in-wonderland.zim"
+  <book id="0c2d1f59-…" path="zim/gutenberg-11-alice-s-adventures-in-wonderland.zim"
         title="Alice's Adventures in Wonderland" language="eng" category="literature" … />
 </library>
 ```
 
+Paths are relative to the library file, so `zim/…` in each entry resolves through
+the `output/zim` symlink; the same files work on the device from `/srv/kiwix/`
+with the archives in `/srv/kiwix/zim/`.
+
 Point Kiwix at one shelf at a time:
 
 ```bash
-make library                              # rewrite the three files without rebuilding
+make library                              # rewrite the shelf files without rebuilding
 make serve LIBRARY=classical              # kiwix-serve :8080, --monitorLibrary
+make serve LIBRARY=preparedness PORT=9000 # another shelf, another port
 kiwix-serve --library output/library-classical.xml
-uv run alexandria --library               # same three files from the CLI
+uv run alexandria --library               # the same shelf files from the CLI
 uv run alexandria --library all.xml       # one combined library for every ZIM
 ```
+
+`make serve` wants `kiwix-serve` on `PATH` (override with `KIWIX_SERVE=…`) from
+kiwix-tools **3.x** — 4.x dropped the XML `FeedFormat` and loads OPDS catalogs
+only. It stops before starting when the shelf has no library file, listing the
+shelves that do.
 
 Unreadable files are skipped rather than aborting the write.
 
