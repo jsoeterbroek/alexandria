@@ -250,6 +250,10 @@ That matters for records whose RDF is wrong or incomplete — ebook #68282 (*The
 call of Cthulhu*) ships a metadata record belonging to a different book, and the
 *Thousand Nights* volumes list Burton only as translator.
 
+An `id` may appear only once per descriptor: the archive is named after it, so a
+second entry would overwrite the first. A repeated id is rejected and named in the
+error, so the duplicate can be removed rather than hiding one archive.
+
 ### Genres
 
 Every buildable book must belong to exactly one of the twelve shelves. List the

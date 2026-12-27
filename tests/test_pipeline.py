@@ -315,7 +315,7 @@ class ConfigTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "input.yaml"
             path.write_text(
-                "output: out\ncache: cache\nbooks:\n  - 11\n  - id: 28054\n    title: Custom\n  - id: 11\n",
+                "output: out\ncache: cache\nbooks:\n  - 11\n  - id: 28054\n    title: Custom\n",
                 encoding="utf-8",
             )
             config = load_config(path)
@@ -432,6 +432,18 @@ class ConfigTest(unittest.TestCase):
             )
             with self.assertRaises(ConfigError):
                 load_config(path)
+
+    def test_a_repeated_id_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.yaml"
+            path.write_text(
+                "books:\n  - title: One\n    pdf: a.pdf\n  - title: One\n    pdf: b.pdf\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ConfigError) as raised:
+                load_config(path)
+
+        self.assertIn("duplicate book id(s): one", str(raised.exception))
 
 
 class CliTest(unittest.TestCase):

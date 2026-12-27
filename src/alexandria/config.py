@@ -206,12 +206,19 @@ def load_config(path: Path) -> Config:
     logo = _logo(data.get("logo"))
     books: list[BookSpec] = []
     seen: set[str] = set()
+    repeated: set[str] = set()
     for index, raw in enumerate(raw_books):
         spec = _book_spec(raw, index, prefix, logo)
         if spec.book_id in seen:
+            repeated.add(spec.book_id)
             continue
         seen.add(spec.book_id)
         books.append(spec)
+    if repeated:
+        raise ConfigError(
+            f"duplicate book id(s): {', '.join(sorted(repeated))} "
+            "(the archive is named after the id, so a repeat would overwrite it; remove one of them)"
+        )
     if not books:
         raise ConfigError("descriptor does not contain any usable books")
 

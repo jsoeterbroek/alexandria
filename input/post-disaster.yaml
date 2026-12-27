@@ -419,11 +419,6 @@ books:
     author: "Various"
     genre: preparedness
     pdf: input/pdf/post-disaster/survival-personal-wilderness-medical-kit.pdf
-  - id: survival-personal-wilderness-medical-kit-2
-    title: "survival-personal-wilderness-medical-kit"
-    author: "Various"
-    genre: preparedness
-    pdf: input/pdf/post-disaster/survival-personal-wilderness-medical-kit-2.pdf
   - id: survival-water-purification
     title: "Survival-Water-Purification"
     author: "Various"
