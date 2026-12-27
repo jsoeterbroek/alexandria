@@ -230,11 +230,24 @@ def fetch_playlist(url: str, cookies: str | None) -> Playlist:
 def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None) -> Download:
     """Download one video with its English subtitles, thumbnail and info JSON."""
     folder = cache / entry.video_id
+    video = folder / f"{entry.video_id}.mp4"
+    info_path = folder / f"{entry.video_id}.info.json"
+    info = _read_info(info_path)
+    # yt-dlp writes the info JSON last, so a video plus its JSON means the earlier run
+    # got through the subtitles and thumbnail too; rebuilding only re-reads the cache.
+    if info is not None and video.is_file():
+        return Download(
+            video=video,
+            subtitle=_pick_subtitle(folder, entry.video_id),
+            thumbnail=_pick_thumbnail(folder, entry.video_id),
+            info=info,
+        )
+
     folder.mkdir(parents=True, exist_ok=True)
     # Video-only DASH first: the progressive fallback stalls on YouTube's range limits.
-    video = f"bv[height<={quality}][ext=mp4]" if quality > 0 else "bv[ext=mp4]"
+    selector = f"bv[height<={quality}][ext=mp4]" if quality > 0 else "bv[ext=mp4]"
     progressive = f"b[height<={quality}]/b" if quality > 0 else "b"
-    fmt = f"{video}+ba[ext=m4a]/{video}+ba/{progressive}"
+    fmt = f"{selector}+ba[ext=m4a]/{selector}+ba/{progressive}"
     flags = [
         "--no-playlist",
         "--retries",
@@ -275,18 +288,23 @@ def download_media(entry: Entry, cache: Path, quality: int, cookies: str | None)
     if result.returncode != 0:
         raise RuntimeError(f"{entry.video_id}: yt-dlp failed with exit code {result.returncode}")
 
-    video = folder / f"{entry.video_id}.mp4"
     if not video.exists():
         raise RuntimeError(f"{entry.video_id}: yt-dlp did not produce {video.name}")
 
-    info_path = folder / f"{entry.video_id}.info.json"
-    info = json.loads(info_path.read_text(encoding="utf-8")) if info_path.exists() else {}
     return Download(
         video=video,
         subtitle=_pick_subtitle(folder, entry.video_id),
         thumbnail=_pick_thumbnail(folder, entry.video_id),
-        info=info,
+        info=_read_info(info_path) or {},
     )
+
+
+def _read_info(path: Path) -> dict | None:
+    """Parsed info JSON, or None when the file is missing or unreadable."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 def _pick_subtitle(folder: Path, video_id: str) -> Path | None:
