@@ -24,7 +24,7 @@ from .gutenberg import (
     language_label,
     site_status,
 )
-from .library import LIBRARY_NAME, write_library
+from .library import LIBRARY_NAME, Catalogue, write_library
 from .models import Asset, BookMeta, Page
 from .net import Fetcher
 from .util import human_size, slugify, url_cache_key
@@ -238,11 +238,15 @@ class Workflow:
             raise ValueError(f"cannot read logo {spec.logo}")
         return payload
 
-    def built_zim(self, spec: BookSpec) -> Path | None:
+    def built_zim(self, spec: BookSpec, catalogue: Catalogue | None = None) -> Path | None:
         """Return the existing, readable ZIM for ``spec`` if there is one."""
         stem = f"{spec.book_id}-*" if spec.book_id.isdigit() else spec.book_id
         pattern = _zim_name(spec, stem)
         for candidate in sorted(self.config.output.glob(pattern)):
+            if catalogue is not None:
+                if catalogue.attributes(candidate) is None:
+                    continue
+                return candidate
             try:
                 open_archive(candidate)
             except Exception:  # noqa: BLE001 - an unreadable file is rebuilt
@@ -261,14 +265,15 @@ class Workflow:
         if not any(spec.genre for spec in self.config.books):
             return [self.write_library()]
 
-        shelved = _shelved_zims(self.config.output)
+        catalogue = Catalogue(self.config.output)
+        shelved = _shelved_zims(self.config.output, catalogue)
         targets: list[Path] = []
         for collection in COLLECTIONS:
             zims: list[Path] = []
             for spec in self.config.books:
                 if not spec.build or spec.genre != collection.key:
                     continue
-                existing = self.built_zim(spec)
+                existing = self.built_zim(spec, catalogue)
                 if existing is not None:
                     zims.append(existing)
             seen = set(zims)
@@ -277,7 +282,7 @@ class Workflow:
                     zims.append(zim)
                     seen.add(zim)
             target = self.config.output / collection.library_filename
-            count = write_library(target, sorted(zims))
+            count = write_library(target, sorted(zims), catalogue)
             self.log(f"library: {target} ({count} book(s), {collection.title})")
             targets.append(target)
 
@@ -471,7 +476,7 @@ class Workflow:
         return Asset(url=url, zim_path=COVER_PATH, mimetype="image/jpeg", filepath=target)
 
 
-def _shelved_zims(output: Path) -> dict[str, set[Path]]:
+def _shelved_zims(output: Path, catalogue: Catalogue) -> dict[str, set[Path]]:
     """Map shelf key -> output ZIMs whose tags name that shelf.
 
     Only the plain shelf tag counts (``history``, not ``_category:history``):
@@ -480,11 +485,7 @@ def _shelved_zims(output: Path) -> dict[str, set[Path]]:
     """
     shelves: dict[str, set[Path]] = {}
     for zim in output.glob("*.zim"):
-        try:
-            tags = open_archive(zim).get_metadata("Tags")
-        except Exception:  # noqa: BLE001 - an unreadable file must not break the library
-            continue
-        names = {tag.strip() for tag in tags.decode("utf-8", "replace").split(";")}
+        names = catalogue.tags(zim)
         for collection in COLLECTIONS:
             if collection.key in names:
                 shelves.setdefault(collection.key, set()).add(zim)

@@ -1064,9 +1064,11 @@ class GenreLibraryTest(unittest.TestCase):
             cache=root / "cache",
             source=root / "input.yaml",
         )
-        paths = Workflow(config, log=lambda *_: None).write_libraries()
+        with mock.patch("alexandria.library.open_archive", side_effect=open_archive) as opened:
+            paths = Workflow(config, log=lambda *_: None).write_libraries()
         self.assertEqual([path.name for path in paths], [collection.library_filename for collection in COLLECTIONS])
         self.assertFalse((output / LIBRARY_NAME).exists())
+        self.assertEqual(opened.call_count, len(list(output.glob("*.zim"))))
 
         expected = {
             "classical": ["gutenberg-999-classical-tale.zim"],

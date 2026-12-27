@@ -16,6 +16,7 @@ so both are written and stay in sync.
 from __future__ import annotations
 
 import base64
+from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -29,7 +30,52 @@ LIBRARY_VERSION = "20110515"
 FAVICON_SIZE = 48
 
 
-def write_library(path: Path, zim_paths: list[Path]) -> int:
+@dataclass(frozen=True)
+class _Record:
+    """What one open of an archive yields: its shelf tags and its library entry."""
+
+    tags: frozenset[str]
+    attributes: dict[str, str]
+
+
+class Catalogue:
+    """Attributes read from each archive at most once, for one output directory.
+
+    Shelving, the skip check and the library XML all need the same archive
+    metadata, and a cold archive costs a seek per open; sharing one read keeps a
+    full ``make library`` to a single open per ZIM.
+    """
+
+    def __init__(self, base: Path) -> None:
+        self.base = base
+        self._records: dict[Path, _Record] = {}
+
+    def tags(self, zim: Path) -> frozenset[str]:
+        """The tag names in the archive's raw ``Tags`` metadata."""
+        return self._record(zim).tags
+
+    def attributes(self, zim: Path) -> dict[str, str] | None:
+        """The ``<book>`` attributes, or None when the archive cannot be opened."""
+        return self._record(zim).attributes or None
+
+    def _record(self, zim: Path) -> _Record:
+        record = self._records.get(zim)
+        if record is None:
+            record = self._read(zim)
+            self._records[zim] = record
+        return record
+
+    def _read(self, zim: Path) -> _Record:
+        try:
+            archive = open_archive(zim)
+        except Exception:  # noqa: BLE001 - a corrupt file must not break the library
+            return _Record(frozenset(), {})
+        raw = _metadata(archive, "Tags")
+        names = frozenset(tag.strip() for tag in raw.split(";") if tag.strip())
+        return _Record(names, _book_attributes(archive, zim, self.base))
+
+
+def write_library(path: Path, zim_paths: list[Path], catalogue: Catalogue | None = None) -> int:
     """(Re)write ``path`` describing every readable ZIM in ``zim_paths``.
 
     Returns the number of books written. Entries are sorted by title so the
@@ -37,16 +83,13 @@ def write_library(path: Path, zim_paths: list[Path]) -> int:
     """
     root = ET.Element("library", {"version": LIBRARY_VERSION})
     entries: list[tuple[str, dict[str, str]]] = []
+    catalogue = catalogue or Catalogue(path.parent)
 
     for zim in zim_paths:
         if not zim.is_file():
             continue
-        try:
-            archive = open_archive(zim)
-        except Exception:  # noqa: BLE001 - a corrupt file must not break the library
-            continue
-        attributes = _book_attributes(archive, zim, path.parent)
-        if attributes is None:
+        attributes = catalogue.attributes(zim)
+        if not attributes:
             continue
         entries.append((attributes.get("title", zim.name), attributes))
 
