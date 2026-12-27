@@ -227,5 +227,6 @@ __marimo__/
 .DS_Store
 TruePrepper/
 input/pdf/
+input/video/
 
 uv.lock

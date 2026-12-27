@@ -31,10 +31,28 @@ An entry may also point at local files instead of the network::
       rdf: ~/Downloads/pg1342.rdf
 
 ``pdf:`` embeds a local PDF as the archive's document instead of converting it
-to text, which is the only sensible form for a scanned edition. A ``pdf``
-entry needs a ``title``; it may omit ``id``, in which case the id is slugified
-from the title, and its metadata then comes from ``title``/``author`` rather
-than RDF. ``html`` and ``pdf`` are mutually exclusive.
+to text, which is the only sensible form for a scanned edition. ``video:``
+embeds a local MP4/WebM file, played from a one-page index with an HTML5
+player. Either entry needs a ``title``; it may omit ``id``, in which case the id
+is slugified from the title, and its metadata then comes from
+``title``/``author`` rather than RDF. ``html``, ``pdf`` and ``video`` are
+mutually exclusive.
+
+Archives are named after the book id — ``gutenberg-<id>-<title>.zim`` for a
+numbered ebook, ``<id>.zim`` for a local document. A top-level ``prefix:``
+replaces that with ``<prefix>_<id>-<title>.zim`` for every entry, so a document
+collection stays recognisable next to the Gutenberg archives::
+
+    prefix: msb_en
+
+    books:
+      - id: 23061
+        title: Water and other extinguishing agents
+        pdf: input/pdf/msb/23061.pdf
+
+A top-level ``logo:`` names a PNG/JPEG/WebP image that becomes the archive
+illustration of every entry built from a local ``pdf``/``video`` file, so a
+document collection carries its publisher's mark instead of a blank card.
 """
 
 from __future__ import annotations
@@ -62,12 +80,15 @@ class BookSpec:
     author: str | None = None
     html: Path | None = None
     pdf: Path | None = None
+    video: Path | None = None
     rdf: Path | None = None
     language: str | None = None
     modernize: bool = False
     build: bool = True
     genre: str | None = None
     subject: str | None = None
+    prefix: str = ""
+    logo: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -80,7 +101,7 @@ class Config:
     source: Path
 
 
-def _book_spec(raw: Any, index: int) -> BookSpec:
+def _book_spec(raw: Any, index: int, prefix: str = "", logo: Path | None = None) -> BookSpec:
     if isinstance(raw, bool):
         raise ConfigError(f"book #{index + 1}: expected a book id, got {raw!r}")
     if isinstance(raw, int):
@@ -98,22 +119,26 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
 
     html = optional_path("html")
     pdf = optional_path("pdf")
-    if html is not None and pdf is not None:
-        raise ConfigError(f"book #{index + 1}: use either 'html' or 'pdf', not both")
+    video = optional_path("video")
+    local = [key for key, value in (("html", html), ("pdf", pdf), ("video", video)) if value is not None]
+    if len(local) > 1:
+        raise ConfigError(
+            f"book #{index + 1}: 'html', 'pdf' and 'video' are mutually exclusive (got {', '.join(local)})"
+        )
 
     title = raw.get("title")
     title_text = str(title).strip() if title else None
     raw_id = str(raw.get("id", "")).strip()
     if raw_id.isdigit():
         book_id = raw_id
-    elif html is not None or pdf is not None:
+    elif html is not None or pdf is not None or video is not None:
         if not raw_id and not title_text:
-            raise ConfigError(f"book #{index + 1}: a local 'html'/'pdf' entry needs an 'id' or 'title'")
+            raise ConfigError(f"book #{index + 1}: a local 'html'/'pdf'/'video' entry needs an 'id' or 'title'")
         book_id = raw_id or slugify(title_text, 50)
     else:
         raise ConfigError(f"book #{index + 1}: 'id' must be a numeric Gutenberg id, got {raw_id!r}")
-    if pdf is not None and not title_text:
-        raise ConfigError(f"book #{index + 1}: a 'pdf' entry needs a 'title'")
+    if (pdf is not None or video is not None) and not title_text:
+        raise ConfigError(f"book #{index + 1}: a 'pdf' or 'video' entry needs a 'title'")
 
     author = raw.get("author")
     language = raw.get("language")
@@ -139,12 +164,15 @@ def _book_spec(raw: Any, index: int) -> BookSpec:
         author=str(author).strip() if author else None,
         html=html,
         pdf=pdf,
+        video=video,
         rdf=optional_path("rdf"),
         language=str(language).strip() if language else None,
         modernize=modernize,
         build=build,
         genre=genre,
         subject=subject,
+        prefix=prefix,
+        logo=logo,
     )
 
 
@@ -174,10 +202,12 @@ def load_config(path: Path) -> Config:
     if not isinstance(raw_books, list) or not raw_books:
         raise ConfigError("descriptor must contain a non-empty 'books' list")
 
+    prefix = _prefix(data.get("prefix"))
+    logo = _logo(data.get("logo"))
     books: list[BookSpec] = []
     seen: set[str] = set()
     for index, raw in enumerate(raw_books):
-        spec = _book_spec(raw, index)
+        spec = _book_spec(raw, index, prefix, logo)
         if spec.book_id in seen:
             continue
         seen.add(spec.book_id)
@@ -201,6 +231,34 @@ def load_config(path: Path) -> Config:
         cache=cache,
         source=path,
     )
+
+
+def _prefix(value: Any) -> str:
+    """Read the top-level ``prefix`` filename token."""
+    if value in (None, ""):
+        return ""
+    if not isinstance(value, str):
+        raise ConfigError(f"'prefix' must be a string, got {type(value).__name__}")
+    prefix = value.strip()
+    if not prefix:
+        return ""
+    if "/" in prefix or "\\" in prefix or any(char.isspace() for char in prefix):
+        raise ConfigError(f"'prefix' must be a plain filename token, got {value!r}")
+    return prefix
+
+
+def _logo(value: Any) -> Path | None:
+    """Read the top-level ``logo`` illustration image."""
+    if value in (None, ""):
+        return None
+    if not isinstance(value, str):
+        raise ConfigError(f"'logo' must be an image path, got {type(value).__name__}")
+    path = Path(value).expanduser()
+    if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+        raise ConfigError(f"'logo' must be a PNG/JPEG/WebP/GIF image, got {value!r}")
+    if not path.is_file():
+        raise ConfigError(f"'logo' not found: {path}")
+    return path
 
 
 def _genre_overrides(data: dict[str, Any], books: list[BookSpec]) -> dict[str, str]:

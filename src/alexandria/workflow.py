@@ -11,7 +11,7 @@ from .archive import open_archive
 from .canada import CanadaError, CanadaSession
 from .collections import COLLECTIONS
 from .config import BookSpec, Config
-from .document import COVER_PATH, INDEX_PATH, ParsedBook, parse_book
+from .document import COVER_PATH, INDEX_PATH, ParsedBook, parse_book, png_thumbnail
 from .fallback import FallbackFinder, FallbackUnavailable
 from .formats import pdf_to_html, text_to_html
 from .gutenberg import (
@@ -30,11 +30,21 @@ from .net import Fetcher
 from .util import human_size, slugify, url_cache_key
 from .zim import build_zim
 
-_PDF_STYLESHEET = """body { font-family: system-ui, sans-serif; line-height: 1.5;
+# Pages that only wrap one embedded file (a PDF or a video) share this sheet.
+_FILE_STYLESHEET = """body { font-family: system-ui, sans-serif; line-height: 1.5;
   margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
 h1 { margin-bottom: 0.25rem; }
 p.meta { margin-top: 0; opacity: 0.7; }
+video { width: 100%; height: auto; background: #000; }
 """
+
+_VIDEO_MIMETYPES = {
+    ".mp4": "video/mp4",
+    ".m4v": "video/mp4",
+    ".webm": "video/webm",
+    ".ogv": "video/ogg",
+    ".mov": "video/quicktime",
+}
 
 
 @dataclass
@@ -54,11 +64,19 @@ class BookReport:
         )
 
 
+def _zim_name(spec: BookSpec, stem: str) -> str:
+    """Archive name from a filename stem; a descriptor ``prefix`` wins."""
+    if spec.prefix:
+        return f"{spec.prefix}_{stem}.zim"
+    if spec.book_id.isdigit():
+        return f"gutenberg-{stem}.zim"
+    return f"{stem}.zim"
+
+
 def zim_filename(spec: BookSpec, title: str) -> str:
     """Archive name; only Gutenberg ebooks carry the ``gutenberg-`` prefix."""
-    if spec.book_id.isdigit():
-        return f"gutenberg-{spec.book_id}-{slugify(title, 50)}.zim"
-    return f"{spec.book_id}.zim"
+    stem = f"{spec.book_id}-{slugify(title, 50)}" if spec.book_id.isdigit() else spec.book_id
+    return _zim_name(spec, stem)
 
 
 def _local_meta(spec: BookSpec, source_url: str | None = None) -> BookMeta:
@@ -91,7 +109,7 @@ def _local_meta(spec: BookSpec, source_url: str | None = None) -> BookMeta:
     )
 
 
-def _pdf_book(meta: BookMeta, source: Path) -> ParsedBook:
+def _pdf_book(meta: BookMeta, source: Path, favicon: bytes | None = None) -> ParsedBook:
     """A one-page archive whose only article links to the embedded PDF."""
     zim_path = f"media/{source.name}"
     byline = f'<p class="meta">by {html_lib.escape(", ".join(meta.creators))}</p>' if meta.creators else ""
@@ -109,11 +127,43 @@ def _pdf_book(meta: BookMeta, source: Path) -> ParsedBook:
         meta=meta,
         pages=[Page(path=INDEX_PATH, title=meta.title, body=body)],
         assets=[Asset(url=meta.source_url, zim_path=zim_path, mimetype="application/pdf", filepath=source)],
-        stylesheet=_PDF_STYLESHEET,
+        stylesheet=_FILE_STYLESHEET,
         index_path=INDEX_PATH,
         section_count=1,
         publisher="",
         license="",
+        favicon=favicon,
+    )
+
+
+def _video_book(meta: BookMeta, source: Path, favicon: bytes | None = None) -> ParsedBook:
+    """A one-page archive whose only article plays the embedded video."""
+    zim_path = f"media/{source.name}"
+    mimetype = _VIDEO_MIMETYPES.get(source.suffix.lower(), "video/mp4")
+    size = human_size(source.stat().st_size)
+    byline = f'<p class="meta">by {html_lib.escape(", ".join(meta.creators))}</p>' if meta.creators else ""
+    body = (
+        "<!DOCTYPE html>\n"
+        '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{html_lib.escape(meta.title)}</title>"
+        '<link rel="stylesheet" href="style.css"></head>\n<body>'
+        f"<h1>{html_lib.escape(meta.title)}</h1>{byline}"
+        f'<video controls playsinline preload="metadata"><source src="{html_lib.escape(zim_path)}" type="{mimetype}">'
+        f'<a href="{html_lib.escape(zim_path)}">Open the video</a> ({size})</video>'
+        f'<p><a href="{html_lib.escape(zim_path)}">Download the video</a> ({size})</p>'
+        "</body></html>\n"
+    )
+    return ParsedBook(
+        meta=meta,
+        pages=[Page(path=INDEX_PATH, title=meta.title, body=body)],
+        assets=[Asset(url=meta.source_url, zim_path=zim_path, mimetype=mimetype, filepath=source)],
+        stylesheet=_FILE_STYLESHEET,
+        index_path=INDEX_PATH,
+        section_count=1,
+        publisher="",
+        license="",
+        favicon=favicon,
     )
 
 
@@ -179,9 +229,19 @@ class Workflow:
         self.write_libraries()
         return reports, failures, skipped
 
+    def _logo(self, spec: BookSpec) -> bytes | None:
+        """The descriptor ``logo`` as the archive's 48 px illustration."""
+        if spec.logo is None:
+            return None
+        payload = png_thumbnail(spec.logo, 48)
+        if payload is None:
+            raise ValueError(f"cannot read logo {spec.logo}")
+        return payload
+
     def built_zim(self, spec: BookSpec) -> Path | None:
         """Return the existing, readable ZIM for ``spec`` if there is one."""
-        pattern = f"gutenberg-{spec.book_id}-*.zim" if spec.book_id.isdigit() else f"{spec.book_id}.zim"
+        stem = f"{spec.book_id}-*" if spec.book_id.isdigit() else spec.book_id
+        pattern = _zim_name(spec, stem)
         for candidate in sorted(self.config.output.glob(pattern)):
             try:
                 open_archive(candidate)
@@ -232,6 +292,8 @@ class Workflow:
         return target
 
     def convert(self, spec: BookSpec) -> BookReport:
+        if spec.video is not None:
+            return self._convert_video(spec)
         if spec.pdf is not None:
             return self._convert_pdf(spec)
         if spec.html is not None and not spec.book_id.isdigit():
@@ -349,7 +411,27 @@ class Workflow:
         if source is None or not source.is_file():
             raise FileNotFoundError(f"local PDF not found: {source}")
         meta = self.metadata(spec) if spec.rdf is not None else _local_meta(spec)
-        book = _pdf_book(meta, source)
+        book = _pdf_book(meta, source, self._logo(spec))
+        target = self.config.output / zim_filename(spec, meta.title)
+        self.log(f"[{spec.book_id}] building {target.name} from {source.name}")
+        result = build_zim(target, book, category=spec.genre, subject=spec.subject)
+        return BookReport(
+            book_id=spec.book_id,
+            title=meta.title,
+            output=result.path,
+            pages=result.pages,
+            media=result.media,
+            words=0,
+            size=result.size,
+        )
+
+    def _convert_video(self, spec: BookSpec) -> BookReport:
+        """Pack a local video verbatim; its index page is an HTML5 player."""
+        source = spec.video
+        if source is None or not source.is_file():
+            raise FileNotFoundError(f"local video not found: {source}")
+        meta = self.metadata(spec) if spec.rdf is not None else _local_meta(spec)
+        book = _video_book(meta, source, self._logo(spec))
         target = self.config.output / zim_filename(spec, meta.title)
         self.log(f"[{spec.book_id}] building {target.name} from {source.name}")
         result = build_zim(target, book, category=spec.genre, subject=spec.subject)

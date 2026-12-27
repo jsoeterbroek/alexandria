@@ -1,0 +1,213 @@
+# Alexandria descriptor for scanned documents from the Swedish Civil Defence and
+# Resilience Agency (mcf.se), formerly MSB. English-language editions only: the
+# publication catalogue (mcf.se/sv/publikationer, cards tagged lang="en") and the
+# English publications folder (mcf.se/en/publications/), scraped 2026-12-27.
+#
+# A `pdf` entry embeds the file verbatim inside its ZIM; `id` is the RIB document
+# number (rib.msb.se/filer/pdf/<id>.pdf) or, where the agency serves the file from
+# its own site, the slugified title.
+#
+# `video` entries are the Screen9 films embedded on the English pages, taken at
+# the 720p rendition (1080p/1440p exist upstream); they play from a one-page
+# HTML5 <video> index instead of a PDF link.
+#
+# Build this collection with:
+#   uv run alexandria input/msb.yaml
+
+output: output
+cache: cache
+prefix: msb_en
+logo: input/logo/msb.png
+
+books:
+  - id: 28401
+    title: "Method Booklet - Exercise Evaluation"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/28401.pdf
+  - id: 28402
+    title: "An Introduction to the Fundamentals of Exercise Planning"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/28402.pdf
+  - id: 31523
+    title: "In case of crisis or war"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31523.pdf
+  - id: 31404
+    title: "The strategic environment and planning assumptions for Swedish total defence 2025–2030"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31404.pdf
+  - id: 30951
+    title: "Developing Sweden’s civil defence: Lessons from Ukraine"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30951.pdf
+  - id: 29824
+    title: "Strengthening civil preparedness"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29824.pdf
+  - id: 29970
+    title: "Nordic Civil Protection and Host Nation Support : Solidarity put into Practice"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29970.pdf
+  - id: 31178
+    title: "Preparedness for businesses : In case of crisis or war"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31178.pdf
+  - id: 31279
+    title: "Seven Days"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31279.pdf
+  - id: 31458
+    title: "Important Public Announcement – on your phone"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31458.pdf
+  - id: 30973
+    title: "Critical infrastructure protection : Increased resilience through risk management, business continuity management, information and cybersecurity, and managing unwanted events"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30973.pdf
+  - id: 30895
+    title: "Critical flows and infrastructure under changing threats"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30895.pdf
+  - id: 30449
+    title: "Building resilience for the future – lessons from Ukraine"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30449.pdf
+  - id: 30860
+    title: "The public and private sector in collaboration for a resilient society : Development projects for supply preparedness of goods and services in crisis and war"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30860.pdf
+  - id: 29100
+    title: "Critical Nordic Flows : Collaboration between Finland, Norway and Sweden on Security of Supply and Critical Infrastructure Protection"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29100.pdf
+  - id: 31094
+    title: "Learnings for Critical Nordic Flows: Fuel and Food Packaging"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31094.pdf
+  - id: 30856
+    title: "Assessment of multiple natural hazards coupled to capacity and preparedness"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30856.pdf
+  - id: 30705
+    title: "Crisis Communication and Trust in the Multi-Public Society"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30705.pdf
+  - id: 29087
+    title: "Risk Communication : A Comparative Study of Eight EU Countries"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29087.pdf
+  - id: 31288
+    title: "SWEN : The Swedish Emergency Network"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31288.pdf
+  - id: 30734
+    title: "WIS – a digital system for comprehensive situational awareness"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30734.pdf
+  - id: 31138
+    title: "The preparEU Pilot Project"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31138.pdf
+  - title: "Evaluation of Exercises"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/evaluation-of-exercises.pdf
+  - title: "National exercise plan"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/national-exercise-plan.pdf
+  - title: "Training Material Development Guide"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/training-material-development-guide.pdf
+  - title: "Five challenging future scenarios for societal security"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/five-challenging-future-scenarios-for-societal-security.pdf
+  - title: "Strategic challenges for societal security"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/strategic-challenges-for-societal-security.pdf
+  - title: "Protection of vital societal functions & critical infrastructure"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/protection-of-vital-societal-functions--critical-infrastructure.pdf
+  - title: "Reflections on civil protection and emergency preparedness during major IT incidents"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/reflections-on-civil-protection-and-emergency-preparedness-during-major-it-incidents.pdf
+  - id: 20782
+    title: "Enclosure fires"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/20782.pdf
+  - id: 28858
+    title: "Capacity Development Guide"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/28858.pdf
+  - id: 29238
+    title: "Cascading Natural Hazards: Visualizing, Learning and Understanding (CAZULU), 2019-2023"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29238.pdf
+  - id: 29812
+    title: "Coping with stress and crises during missions"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29812.pdf
+  - id: 29975
+    title: "Data and methods related to major accidents and crises : Empirical and predictive approaches focused on disaster risk management, critical infrastructure resilience & GIS"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29975.pdf
+  - id: 29010
+    title: "Guideline on protection of public spaces : Protection against terrorism in crowded places, guidance"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29010.pdf
+  - id: 29061
+    title: "Managing vulnerabilities to multiple water hazards in Sweden"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29061.pdf
+  - id: 29223
+    title: "Fire ventilation"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29223.pdf
+  - id: 29884
+    title: "Field staff handbook : before, during and after operations"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/29884.pdf
+  - id: 30343
+    title: "Guidelines : Cybersecurity in Heavy Rescue Vehicles"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30343.pdf
+  - id: 30592
+    title: "From the frontlines: studying hospital evacuation through the staff’s experience"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/30592.pdf
+  - id: 31129
+    title: "Facts: HydroHazards"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31129.pdf
+  - id: 31130
+    title: "HydroHazards - Popular Science Report"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31130.pdf
+  - id: 31246
+    title: "Fires in buildings"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31246.pdf
+  - id: 31267
+    title: "Lighting Fires and the Right of Public Access"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31267.pdf
+  - id: 31268
+    title: "Lighting Fires and the Right of Public Access : Kort"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31268.pdf
+  - id: 31376
+    title: "Fire protection at home"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/31376.pdf
+  - id: 23061
+    title: "Water and other extinguishing agents"
+    author: "Swedish Civil Defence and Resilience Agency"
+    pdf: input/pdf/msb/23061.pdf
+  - title: "Run hide tell"
+    author: "Swedish Civil Defence and Resilience Agency"
+    video: input/video/msb/run-hide-tell.mp4
+  - title: "Stop the bleed"
+    author: "Swedish Civil Defence and Resilience Agency"
+    video: input/video/msb/stop-the-bleed.mp4
+  - title: "Film about the brochure In case of crisis or war"
+    author: "Swedish Civil Defence and Resilience Agency"
+    video: input/video/msb/film-about-the-brochure-in-case-of-crisis-or-war.mp4
+

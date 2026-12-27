@@ -205,19 +205,29 @@ Each entry accepts optional keys:
 
 | Key        | Meaning                                                                      |
 |------------|------------------------------------------------------------------------------|
-| `id`       | Gutenberg ebook number; required unless the entry has `html`/`pdf` (otherwise slugified from `title`) |
+| `id`       | Gutenberg ebook number; required unless the entry has `html`/`pdf`/`video` (otherwise slugified from `title`) |
 | `title`    | Display title; used by `make gutenberg_list` and as the archive title (RDF when absent) |
 | `author`   | Display author; replaces the RDF creator in the archive and library (RDF when absent) |
 | `language` | Replace the RDF language (ISO 639-1 or 639-3)                                 |
 | `modernize`| Rewrite archaic English ("thou knowest", "quoth") into modern English (default `false`) |
 | `html`     | Use a local HTML file instead of downloading the ebook                       |
 | `pdf`      | Use a local PDF file; the archive embeds the PDF as-is and opens it from a one-page index |
+| `video`    | Use a local MP4/WebM file; the archive embeds it as-is and plays it from a one-page HTML5 player |
 | `rdf`      | Use a local RDF metadata file instead of downloading it                       |
 | `build`    | `false` keeps the entry in the file but skips it (default `true`)             |
 | `genre`    | Shelf for this book (`classical`, `literature`, `gothic_scifi`, `history`, `medicine`, `social_sciences`, `political_science`, `science`, `technology`, `philosophy`, `religion`); overrides the top-level map |
 | `subject`  | Override the subject tag derived from the RDF classification, e.g. fold a one-book class into `classical_literature` |
 
-Entries with `html` or `pdf` may omit `id`; the id is then slugified from
+A top-level `prefix:` renames every archive to `<prefix>_<id>-<slug>.zim`
+(`<prefix>_<slug>.zim` for entries without a numeric id), which keeps a document
+collection distinct from the `gutenberg-` ones; `input/msb.yaml` sets
+`prefix: msb_en`.
+
+A top-level `logo:` (PNG/JPEG/WebP) is packed as the illustration of every
+archive built from a local `pdf`/`video`, so document shelves show the
+publisher's mark on Kiwix's book cards instead of an empty placeholder.
+
+Entries with `html`, `pdf` or `video` may omit `id`; the id is then slugified from
 `title`, and metadata comes from the descriptor instead of RDF. This is how
 `input/other.yaml` builds scanned works that are not on Project Gutenberg
 (`make other`, or `uv run alexandria input/other.yaml`): each PDF is embedded verbatim and

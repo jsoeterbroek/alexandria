@@ -62,13 +62,11 @@ class _MediaItem(Item):
         return FileProvider(self._asset.filepath)
 
     def get_hints(self) -> dict[Hint, bool]:
-        # PDFs are already compressed; recompressing only costs time.
-        return {Hint.COMPRESS: self._asset.mimetype != "application/pdf"}
+        # PDFs and AV media are already compressed; recompressing only costs time.
+        return {Hint.COMPRESS: not self._asset.mimetype.startswith(("application/pdf", "video/", "audio/"))}
 
 
-def build_zim(
-    target: Path, book: ParsedBook, category: str | None = None, subject: str | None = None
-) -> BuildResult:
+def build_zim(target: Path, book: ParsedBook, category: str | None = None, subject: str | None = None) -> BuildResult:
     """Write ``book`` to ``target``; the archive only appears once verified.
 
     ``category`` overrides the Library-of-Congress shelf label derived from the
@@ -120,9 +118,7 @@ def build_zim(
     )
 
 
-def _add_metadata(
-    creator: Creator, book: ParsedBook, category: str | None = None, subject: str | None = None
-) -> None:
+def _add_metadata(creator: Creator, book: ParsedBook, category: str | None = None, subject: str | None = None) -> None:
     meta = book.meta
     creator.add_metadata(
         "Name",
@@ -155,7 +151,8 @@ def tags_for_book(book: ParsedBook, category: str | None = None, subject: str | 
     genre override replaces the LCC class, that class stays as a subject tag;
     religion subclasses get ``religion`` instead of ``philosophy``.
     """
-    tags = ["_ftindex:yes", "_pictures:yes", "_videos:no", "_details:yes"]
+    has_video = any(asset.mimetype.startswith("video/") for asset in book.assets)
+    tags = ["_ftindex:yes", "_pictures:yes", "_videos:yes" if has_video else "_videos:no", "_details:yes"]
     natural = category_for(book.meta.lcc)
     category = category or natural
     if category:

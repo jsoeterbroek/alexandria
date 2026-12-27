@@ -116,7 +116,9 @@ def ensure_toolchain(cache: Path, *, log=print) -> Path:
     if not (venv / "bin/python").is_file():
         _run([sys.executable, "-m", "venv", str(venv)])
 
-    marker = root / ".rag-requirements"
+    # The marker lives inside the venv: a recreated virtualenv must be refilled,
+    # which a marker in the checkout root would miss (empty venv, stale marker).
+    marker = venv / ".rag-requirements"
     wanted = f"{KIWIXRAG_COMMIT}\n{CHROMADB_VERSION}\n{CONSTRAINTS}"
     if not marker.is_file() or marker.read_text() != wanted:
         pip = str(venv / "bin/pip")

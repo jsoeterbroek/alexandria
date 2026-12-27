@@ -253,8 +253,8 @@ def parse_book(
         pages=pages,
         assets=list(assets.values()),
         stylesheet=gutenberg_css + "\n" + VIEWER_CSS,
-        cover=_cover_png(cover.filepath, 192) if cover else None,
-        favicon=_cover_png(cover.filepath, 48) if cover else None,
+        cover=png_thumbnail(cover.filepath, 192) if cover else None,
+        favicon=png_thumbnail(cover.filepath, 48) if cover else None,
         section_count=len(sections),
         word_count=words,
     )
@@ -1563,8 +1563,8 @@ def render_index(meta: BookMeta, toc: list[TocEntry], cover_path: str | None) ->
     return Page(path=INDEX_PATH, title=meta.title, body=body)
 
 
-def _cover_png(path: Path, size: int) -> bytes | None:
-    """Render the downloaded cover as a square PNG of ``size`` pixels."""
+def png_thumbnail(path: Path, size: int) -> bytes | None:
+    """Render an image file as a square PNG of ``size`` pixels."""
     if not path.is_file():
         return None
     try:

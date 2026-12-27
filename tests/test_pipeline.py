@@ -263,7 +263,7 @@ class ClassificationTest(unittest.TestCase):
         self.assertEqual(category_from_tags("_category:science"), "science")
 
     def test_philosophy_survives_a_genre_override(self) -> None:
-        book = SimpleNamespace(meta=make_meta(lcc=("B",)))
+        book = SimpleNamespace(meta=make_meta(lcc=("B",)), assets=())
         self.assertEqual(
             tags_for_book(book, "classical"),
             "philosophy;classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
@@ -274,12 +274,12 @@ class ClassificationTest(unittest.TestCase):
         )
 
     def test_explicit_subject_overrides_the_lcc_class(self) -> None:
-        book = SimpleNamespace(meta=make_meta(lcc=("PA",)))
+        book = SimpleNamespace(meta=make_meta(lcc=("PA",)), assets=())
         self.assertEqual(
             tags_for_book(book, "history", "classical_literature"),
             "classical_literature;history;_category:history;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
         )
-        uncategorised = SimpleNamespace(meta=make_meta(lcc=()))
+        uncategorised = SimpleNamespace(meta=make_meta(lcc=()), assets=())
         self.assertEqual(
             tags_for_book(uncategorised, subject="philosophy"),
             "philosophy;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
@@ -287,13 +287,13 @@ class ClassificationTest(unittest.TestCase):
 
     def test_religious_works_get_a_religion_subject_tag(self) -> None:
         for code in ("BM", "BP", "BQ", "BR", "BS", "BT", "BV", "BX"):
-            book = SimpleNamespace(meta=make_meta(lcc=(code,)))
+            book = SimpleNamespace(meta=make_meta(lcc=(code,)), assets=())
             self.assertEqual(
                 tags_for_book(book, "classical"),
                 "religion;classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
                 code,
             )
-        bible = SimpleNamespace(meta=make_meta(lcc=("BS",)))
+        bible = SimpleNamespace(meta=make_meta(lcc=("BS",)), assets=())
         self.assertEqual(
             tags_for_book(bible, "religion"),
             "religion;_category:religion;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
@@ -302,7 +302,7 @@ class ClassificationTest(unittest.TestCase):
     def test_other_lcc_classes_survive_a_genre_override(self) -> None:
         cases = {"D": "history", "DG": "history", "Q": "science", "QA": "science", "T": "technology"}
         for code, subject in cases.items():
-            book = SimpleNamespace(meta=make_meta(lcc=(code,)))
+            book = SimpleNamespace(meta=make_meta(lcc=(code,)), assets=())
             self.assertEqual(
                 tags_for_book(book, "classical"),
                 f"{subject};classical;_category:classical;_ftindex:yes;_pictures:yes;_videos:no;_details:yes",
