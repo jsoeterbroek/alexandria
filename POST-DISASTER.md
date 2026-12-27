@@ -1,1 +1,0 @@
-zimgit-post-disaster_en_2024-05 is currently one (big) ZIM file containing multiple PDF files.I want to have one ZIM file per PDF in stead. Add them to their own yaml input file so they can be re-generated seperatly.
