@@ -75,7 +75,11 @@ def build(
     root = ensure_toolchain(cache, log=log)
     python = root / "venv/bin/python"
     payload = Path(__file__).with_name("zimrag_index.py")
-    shutil.copyfile(payload, root / "zimrag_index.py")
+    script = payload.read_bytes()
+    target = root / "zimrag_index.py"
+    # Rewriting the script under a running indexer would swap the file it reads.
+    if not target.is_file() or target.read_bytes() != script:
+        target.write_bytes(script)
 
     command = [str(python), str(root / "zimrag_index.py"), "--zim", str(zim), "--rebuild"]
     if limit:
@@ -103,6 +107,17 @@ def newest_index_dir(zim: Path) -> Path | None:
     return max(candidates, key=lambda path: path.stat().st_mtime) if candidates else None
 
 
+def _git_head(root: Path) -> str:
+    """Current commit of the KiwixRAG checkout, or an empty string."""
+    result = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.stdout.strip()
+
+
 def ensure_toolchain(cache: Path, *, log=print) -> Path:
     """Create or refresh the KiwixRAG checkout and its virtualenv; return its root."""
     root = cache / "kiwixrag"
@@ -110,7 +125,10 @@ def ensure_toolchain(cache: Path, *, log=print) -> Path:
         log(f"cloning KiwixRAG into {root}")
         root.parent.mkdir(parents=True, exist_ok=True)
         _run(["git", "clone", "--quiet", KIWIXRAG_URL, str(root)])
-    _run(["git", "-C", str(root), "checkout", "--quiet", KIWIXRAG_COMMIT])
+    # Concurrent builds share this checkout; touching it only when HEAD moved
+    # keeps parallel indexers out of git's ref locks.
+    if _git_head(root) != KIWIXRAG_COMMIT:
+        _run(["git", "-C", str(root), "checkout", "--quiet", KIWIXRAG_COMMIT])
 
     venv = root / "venv"
     if not (venv / "bin/python").is_file():
