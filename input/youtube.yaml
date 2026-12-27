@@ -14,7 +14,7 @@
 # spec works (`firefox`, `chrome`, `chrome:<profile-dir>`); it can also be set
 # per playlist to use a different account.
 
-output: output
+output: output/zim
 cache: cache/youtube
 cookies_from_browser: firefox
 

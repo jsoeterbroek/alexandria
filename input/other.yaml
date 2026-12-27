@@ -5,7 +5,8 @@
 # Build this collection with:
 #   uv run alexandria input/other.yaml
 
-output: output
+output: output/zim
+library: output
 cache: cache
 
 books:

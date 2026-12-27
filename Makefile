@@ -19,7 +19,7 @@ help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
-rag: sync ## Build a KiwixRAG vector index for a ZIM: make rag ZIM=output/book.zim (RAGFLAGS=--rag-match-text X)
+rag: sync ## Build a KiwixRAG vector index for a ZIM: make rag ZIM=output/zim/book.zim (RAGFLAGS=--rag-match-text X)
 	@test -n "$(ZIM)" || { echo "usage: make rag ZIM=<path.zim>" >&2; exit 2; }
 	$(PYTHON) -m alexandria --rag "$(ZIM)" $(RAGFLAGS)
 
@@ -61,10 +61,10 @@ library: sync ## (Re)write the three genre library files
 	$(UV) run alexandria $(DESCRIPTOR) --library
 
 verify: sync ## Check the integrity of every built archive
-	$(UV) run alexandria --verify output/*.zim
+	$(UV) run alexandria --verify output/zim/*.zim
 
 check-toc: sync ## Audit the table of contents of every built archive
-	$(UV) run alexandria --check-toc output/*.zim
+	$(UV) run alexandria --check-toc output/zim/*.zim
 
 pdfs: sync ## Pack TruePrepper PDFs into ZIMs (PDFFLAGS=--force rebuilds)
 	$(UV) run python pdf2zim.py $(PDFFLAGS)
@@ -133,7 +133,7 @@ serve: ## Serve one genre library on :8080: make serve LIBRARY=classical
 	kiwix-serve --port=8080 --monitorLibrary --library $(LIBRARYPATH)
 
 clean: ## Remove generated ZIM files, library files and bytecode
-	rm -f output/*.zim output/*.zim.part output/library*.xml
+	rm -f output/zim/*.zim output/zim/*.zim.part output/library*.xml
 	find src tests -name __pycache__ -type d -prune -exec rm -rf {} +
 
 distclean: clean ## Also remove the download cache and build metadata

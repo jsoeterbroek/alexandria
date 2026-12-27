@@ -8,7 +8,8 @@
 # Build this collection with:
 #   uv run alexandria input/post-disaster.yaml
 
-output: output
+output: output/zim
+library: output
 cache: cache
 prefix: post_disaster_en
 logo: input/logo/post-disaster.png

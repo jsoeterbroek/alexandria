@@ -15,7 +15,8 @@
 # Books are sorted by id so new entries are easy to place by hand.
 # Titles come from input/top_100.txt; comments show the top-100 rank.
 
-output: output
+output: output/zim
+library: output
 cache: cache
 
 books:

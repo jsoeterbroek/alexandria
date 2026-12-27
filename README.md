@@ -59,7 +59,7 @@ index. The command prints the copy, ownership and status-check commands. The
 device directory is named from the *device* ZIM path, so build anywhere:
 
 ```bash
-rsync -a output/book_<hash>_rag_index/ ktemata@ktemata-wifi:/srv/kiwix/zim/book_<hash>_rag_index/
+rsync -a output/zim/book_<hash>_rag_index/ ktemata@ktemata-wifi:/srv/kiwix/zim/book_<hash>_rag_index/
 ssh ktemata@ktemata-wifi 'sudo chown -R ktemata:kiwix /srv/kiwix/zim/book_<hash>_rag_index'
 ```
 
@@ -120,7 +120,7 @@ make sacred_list                    # list the books in input/sacred-texts.yaml
 make resistance                     # pack the resistance reading list into ZIMs
 make resistance_all                 # rebuild every resistance ZIM
 make resistance_list                # list the documents in input/resistance.yaml
-make verify                         # integrity-check output/*.zim
+make verify                         # integrity-check output/zim/*.zim
 make check-toc                      # audit every archive's table of contents
 make test                           # offline test suite
 make check                          # lint + format check + tests
@@ -135,7 +135,7 @@ uv run alexandria --list
 uv run alexandria --only 11 --only 28054
 uv run alexandria --collection gothic_scifi
 uv run alexandria --library    # writes the twelve genre libraries
-uv run alexandria --verify output/*.zim
+uv run alexandria --verify output/zim/*.zim
 uv run python yt2zim.py --descriptor input/youtube.yaml
 uv run python yt2zim.py --list --descriptor input/youtube.yaml
 uv run python ocw2zim.py --descriptor input/ocw.yaml
@@ -144,7 +144,7 @@ uv run python sacred2zim.py --descriptor input/sacred-texts.yaml
 uv run python resistance2zim.py --descriptor input/resistance.yaml
 ```
 
-ZIM files are written to `output/`, one per book; downloads are cached in
+ZIM files are written to `output/zim/`, one per book; downloads are cached in
 `cache/`.
 
 YouTube refuses anonymous downloads ("Sign in to confirm you're not a bot"),
@@ -153,7 +153,7 @@ is signed in; `--cookies-from-browser` overrides it.
 
 ### Course sites and sacred texts
 
-Three descriptor-driven scripts feed the same `output/` directory and library
+Three descriptor-driven scripts feed the same `output/zim/` directory and library
 files as the book pipeline:
 
 - `yt2zim.py` — one ZIM per YouTube playlist: a lecture page per video with an
@@ -189,7 +189,8 @@ with the books. `input/rag-skip.txt` lists the multi-GiB reference archives that
 `input/gutenberg.yaml` lists the books to convert, sorted by ebook id:
 
 ```yaml
-output: output
+output: output/zim
+library: output
 cache: cache
 
 books:
@@ -201,6 +202,12 @@ books:
     title: "David Copperfield"
     author: "Charles Dickens"
 ```
+
+`output:` is the directory the ZIM files are written to — on this workstation
+`output/zim/`, a symlink to the collection volume. `library:` (default: the
+output directory) is where the Kiwix library files go, which keeps them in the
+repository while the archives stay on the data volume; a ZIM's `path` in the XML
+is written relative to that directory, so it reads `zim/<name>.zim`.
 
 Each entry accepts optional keys:
 
@@ -367,7 +374,7 @@ a session is reported and skipped rather than failed.
 
 ### Incremental builds
 
-`make gutenberg` skips a book when `output/gutenberg-<id>-*.zim` already exists and
+`make gutenberg` skips a book when `output/zim/gutenberg-<id>-*.zim` already exists and
 opens cleanly, so a rerun only converts what is new (a book you disabled with
 `build: false` and later re-enabled is built again). Unreadable or partial
 archives are rebuilt instead of trusted. `make gutenberg_all` (`--force`) rebuilds
@@ -394,7 +401,7 @@ ebook has no such page. Nested wrappers are descended into, and the printed
 chapter lists that follow a contents page stay with the article they introduce
 instead of becoming stub pages.
 
-`make check-toc` (`uv run alexandria --check-toc output/*.zim`) audits the
+`make check-toc` (`uv run alexandria --check-toc output/zim/*.zim`) audits the
 result: every entry must resolve to an existing article and anchor, titles
 must not be placeholders (`[Pg 12]`, `ibid`, `Untitled`), no entry may repeat,
 nesting may not skip a level, and every article has to appear once. Each index

@@ -220,7 +220,8 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Alexandria
-/output
+/output/*
+!/output/library-*.xml
 /cache/
 /input/top_100.txt
 

@@ -99,6 +99,7 @@ class Config:
     output: Path
     cache: Path
     source: Path
+    library: Path | None = None
 
 
 def _book_spec(raw: Any, index: int, prefix: str = "", logo: Path | None = None) -> BookSpec:
@@ -232,11 +233,13 @@ def load_config(path: Path) -> Config:
 
     output = Path(str(data.get("output") or "output")).expanduser()
     cache = Path(str(data.get("cache") or "cache")).expanduser()
+    library = data.get("library")
     return Config(
         books=tuple(books),
         output=output,
         cache=cache,
         source=path,
+        library=Path(str(library)).expanduser() if library else None,
     )
 
 

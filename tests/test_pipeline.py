@@ -1589,6 +1589,32 @@ class LibraryTest(unittest.TestCase):
         self.assertTrue(entry.get("id"))
         self.assertTrue(int(entry.get("size")) >= 1)
 
+    def test_library_key_moves_the_file_beside_the_zim_directory(self) -> None:
+        media_dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        zim_dir = media_dir / "output" / "zim"
+        zim_dir.mkdir(parents=True)
+        book = parse_book(
+            MODERN_HTML,
+            make_meta(title="Zebra Tales"),
+            "https://example.test/book.html",
+            media_dir,
+            fake_fetch({}),
+        )
+        build_zim(zim_dir / "gutenberg-999-zebra-tales.zim", book)
+
+        config = Config(
+            books=(),
+            output=zim_dir,
+            cache=media_dir / "cache",
+            source=media_dir / "input.yaml",
+            library=media_dir / "output",
+        )
+        written = Workflow(config, log=lambda *_: None).write_libraries()
+
+        self.assertEqual([path.name for path in written], [LIBRARY_NAME])
+        entries = ET.parse(written[0]).getroot().findall("book")
+        self.assertEqual([entry.get("path") for entry in entries], ["zim/gutenberg-999-zebra-tales.zim"])
+
     def test_write_library_skips_unreadable(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)

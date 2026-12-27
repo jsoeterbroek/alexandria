@@ -1,7 +1,7 @@
 # Alexandria descriptor: every book listed here is downloaded from
 # sacred-texts.com and converted into a ZIM file in `output/`.
 #
-output: output
+output: output/zim
 cache: cache
 
 books:

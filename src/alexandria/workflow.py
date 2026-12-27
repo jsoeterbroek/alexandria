@@ -254,6 +254,11 @@ class Workflow:
             return candidate
         return None
 
+    @property
+    def library_dir(self) -> Path:
+        """Where the Kiwix library files go: the descriptor's ``library``, else the ZIM directory."""
+        return self.config.library or self.config.output
+
     def write_libraries(self) -> list[Path]:
         """Write one Kiwix library per genre, or the single legacy library.
 
@@ -265,7 +270,7 @@ class Workflow:
         if not any(spec.genre for spec in self.config.books):
             return [self.write_library()]
 
-        catalogue = Catalogue(self.config.output)
+        catalogue = Catalogue(self.library_dir)
         shelved = _shelved_zims(self.config.output, catalogue)
         targets: list[Path] = []
         for collection in COLLECTIONS:
@@ -281,17 +286,17 @@ class Workflow:
                 if zim not in seen:
                     zims.append(zim)
                     seen.add(zim)
-            target = self.config.output / collection.library_filename
+            target = self.library_dir / collection.library_filename
             count = write_library(target, sorted(zims), catalogue)
             self.log(f"library: {target} ({count} book(s), {collection.title})")
             targets.append(target)
 
-        (self.config.output / LIBRARY_NAME).unlink(missing_ok=True)
+        (self.library_dir / LIBRARY_NAME).unlink(missing_ok=True)
         return targets
 
     def write_library(self) -> Path:
-        """Refresh ``<output>/library.xml`` from every ZIM in the output directory."""
-        target = self.config.output / LIBRARY_NAME
+        """Refresh ``library.xml`` from every ZIM in the output directory."""
+        target = self.library_dir / LIBRARY_NAME
         count = write_library(target, sorted(self.config.output.glob("*.zim")))
         self.log(f"library: {target} ({count} book(s))")
         return target

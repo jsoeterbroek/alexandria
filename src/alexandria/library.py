@@ -106,14 +106,10 @@ def write_library(path: Path, zim_paths: list[Path], catalogue: Catalogue | None
 
 def _book_attributes(archive: Archive, zim: Path, base: Path) -> dict[str, str] | None:
     title = _metadata(archive, "Title") or zim.stem
-    resolved_base = base.resolve()
-    resolved_zim = zim.resolve()
     tags = _metadata(archive, "Tags") or _synthesized_tags(archive)
     attributes = {
         "id": str(archive.uuid),
-        "path": resolved_zim.relative_to(resolved_base).as_posix()
-        if resolved_zim.is_relative_to(resolved_base)
-        else str(resolved_zim),
+        "path": _book_path(zim, base),
         "title": title,
         "description": _metadata(archive, "Description"),
         "language": _metadata(archive, "Language") or "und",
@@ -133,6 +129,14 @@ def _book_attributes(archive: Archive, zim: Path, base: Path) -> dict[str, str] 
         attributes["favicon"] = base64.b64encode(payload).decode("ascii")
         attributes["faviconMimeType"] = mimetype
     return {key: value for key, value in attributes.items() if value}
+
+
+def _book_path(zim: Path, base: Path) -> str:
+    """The ZIM's path as the library file sees it, relative when it sits below it."""
+    try:
+        return zim.relative_to(base).as_posix()
+    except ValueError:
+        return str(zim.resolve())
 
 
 def _metadata(archive: Archive, name: str) -> str:

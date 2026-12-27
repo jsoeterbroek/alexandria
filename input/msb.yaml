@@ -14,7 +14,8 @@
 # Build this collection with:
 #   uv run alexandria input/msb.yaml
 
-output: output
+output: output/zim
+library: output
 cache: cache
 prefix: msb_en
 logo: input/logo/msb.png
